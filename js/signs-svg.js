@@ -1,6 +1,6 @@
 /* =========================================================
-   GRON SIGNAL - 29 SVENSKA VAGMARKEN I SKARP SVG
-   (js/signs-svg.js - 100% ASCII, enligt Vagmarkesforordningen)
+   GRON SIGNAL - SVENSKA VAGMARKEN I SKARP SVG (js/signs-svg.js)
+   100% ASCII-saker kod med autentiska farger och proportioner
    ========================================================= */
 
 (function () {
@@ -8,274 +8,264 @@
 
   function warnTri(inner) {
     return (
-      "<g>" +
-        '<polygon points="0,-42 44,34 -44,34" fill="#d91920" stroke="#d91920" stroke-width="10" stroke-linejoin="round"/>' +
-        '<polygon points="0,-31 35,29 -35,29" fill="#ffd100"/>' +
-        inner +
-      "</g>"
+      '<polygon points="0,-42 44,34 -44,34" fill="#d91920" stroke="#d91920" stroke-width="10" stroke-linejoin="round"/>' +
+      '<polygon points="0,-31 35,29 -35,29" fill="#ffd100"/>' +
+      inner
     );
   }
 
-  function forbidCirc(inner, bg) {
+  function prohibCircle(fillCol, inner) {
     return (
-      "<g>" +
-        '<circle cx="0" cy="0" r="42" fill="#d91920"/>' +
-        '<circle cx="0" cy="0" r="31" fill="' + (bg || "#ffd100") + '"/>' +
-        inner +
-      "</g>"
-    );
-  }
-
-  function blueCirc(inner) {
-    return (
-      "<g>" +
-        '<circle cx="0" cy="0" r="42" fill="#005aa0" stroke="#ffffff" stroke-width="3"/>' +
-        inner +
-      "</g>"
+      '<circle cx="0" cy="0" r="42" fill="#d91920"/>' +
+      '<circle cx="0" cy="0" r="31" fill="' + fillCol + '"/>' +
+      inner
     );
   }
 
   function getSignGroup(type, value) {
     if (type === "yield") {
       return (
-        "<g>" +
+        '<g aria-label="V\u00e4jningsplikt">' +
           '<polygon points="-44,-34 44,-34 0,42" fill="#d91920" stroke="#d91920" stroke-width="10" stroke-linejoin="round"/>' +
           '<polygon points="-35,-28 35,-28 0,32" fill="#ffd100"/>' +
         "</g>"
       );
     }
+
     if (type === "stop") {
       return (
-        "<g>" +
+        '<g aria-label="Stopplikt">' +
           '<polygon points="-18,-44 18,-44 44,-18 44,18 18,44 -18,44 -44,18 -44,-18" fill="#d91920" stroke="#ffffff" stroke-width="3.5"/>' +
           '<text x="0" y="9" text-anchor="middle" font-size="25" font-weight="900" fill="#ffffff" letter-spacing="1">STOP</text>' +
         "</g>"
       );
     }
-    if (type === "crosswalk-sign") {
-      return (
-        "<g>" +
-          '<rect x="-38" y="-38" width="76" height="76" rx="8" fill="#005aa0" stroke="#ffffff" stroke-width="3"/>' +
-          '<polygon points="0,-28 31,24 -31,24" fill="#ffffff"/>' +
-          '<circle cx="-1" cy="-9" r="4" fill="#111827"/>' +
-          '<path d="M-1,-4 L-3,7 L-10,18 M-3,7 L5,18 M-8,2 L5,0" stroke="#111827" stroke-width="3" stroke-linecap="round" fill="none"/>' +
-          '<path d="M-21,21 L-15,21 M-9,21 L-3,21 M3,21 L9,21 M15,21 L21,21" stroke="#111827" stroke-width="3"/>' +
-        "</g>"
-      );
-    }
+
     if (type === "main-road" || type === "main-road-end") {
       return (
-        "<g>" +
+        '<g aria-label="Huvudled">' +
           '<g transform="rotate(45)">' +
             '<rect x="-30" y="-30" width="60" height="60" rx="5" fill="#ffffff" stroke="#1e293b" stroke-width="2"/>' +
             '<rect x="-20" y="-20" width="40" height="40" rx="2" fill="#ffd100" stroke="#1e293b" stroke-width="1.5"/>' +
-            (type === "main-road-end"
-              ? '<line x1="-28" y1="-6" x2="28" y2="-6" stroke="#111827" stroke-width="2.2"/>' +
-                '<line x1="-28" y1="0" x2="28" y2="0" stroke="#111827" stroke-width="2.2"/>' +
-                '<line x1="-28" y1="6" x2="28" y2="6" stroke="#111827" stroke-width="2.2"/>'
-              : "") +
           "</g>" +
+          (type === "main-road-end"
+            ? '<line x1="-29" y1="29" x2="29" y2="-29" stroke="#111827" stroke-width="7"/>'
+            : "") +
         "</g>"
       );
     }
-    if (type === "yield-meet") {
-      return forbidCirc(
-        '<line x1="-11" y1="-16" x2="-11" y2="14" stroke="#111827" stroke-width="5.5" stroke-linecap="round"/>' +
-        '<polygon points="-19,9 -3,9 -11,22" fill="#111827"/>' +
-        '<line x1="11" y1="16" x2="11" y2="-12" stroke="#d91920" stroke-width="5.5" stroke-linecap="round"/>' +
-        '<polygon points="3,-8 19,-8 11,-21" fill="#d91920"/>'
-      );
-    }
-    if (type === "prio-meet") {
+
+    if (type === "priority-oncoming") {
       return (
-        "<g>" +
-          '<rect x="-36" y="-36" width="72" height="72" rx="7" fill="#005aa0" stroke="#ffffff" stroke-width="3"/>' +
-          '<line x1="-12" y1="-18" x2="-12" y2="12" stroke="#d91920" stroke-width="6" stroke-linecap="round"/>' +
-          '<polygon points="-20,8 -4,8 -12,22" fill="#d91920"/>' +
-          '<line x1="12" y1="20" x2="12" y2="-12" stroke="#ffffff" stroke-width="6" stroke-linecap="round"/>' +
-          '<polygon points="3,-8 21,-8 12,-23" fill="#ffffff"/>' +
+        '<g aria-label="V\u00e4jningsplikt mot m\u00f6tande">' +
+          prohibCircle(
+            "#ffd100",
+            '<line x1="-11" y1="-20" x2="-11" y2="18" stroke="#111827" stroke-width="6" stroke-linecap="round"/>' +
+            '<polygon points="-11,25 -20,12 -2,12" fill="#111827"/>' +
+            '<line x1="11" y1="20" x2="11" y2="-16" stroke="#d91920" stroke-width="6" stroke-linecap="round"/>' +
+            '<polygon points="11,-24 2,-11 20,-11" fill="#d91920"/>'
+          ) +
         "</g>"
       );
     }
+
+    if (type === "speed") {
+      var spd = String(value || "50");
+      return (
+        '<g aria-label="Hastighetsbegr\u00e4nsning ' + spd + '">' +
+          prohibCircle(
+            "#ffd100",
+            '<text x="0" y="11" text-anchor="middle" font-size="31" font-weight="900" fill="#111827">' + spd + "</text>"
+          ) +
+        "</g>"
+      );
+    }
+
     if (type === "no-entry") {
       return (
-        "<g>" +
+        '<g aria-label="F\u00f6rbud mot infart">' +
           '<circle cx="0" cy="0" r="42" fill="#d91920" stroke="#ffffff" stroke-width="2.5"/>' +
           '<rect x="-28" y="-8" width="56" height="16" rx="2" fill="#ffffff"/>' +
         "</g>"
       );
     }
+
     if (type === "no-vehicles") {
-      return forbidCirc("");
+      return '<g aria-label="F\u00f6rbud mot trafik med fordon">' + prohibCircle("#ffd100", "") + "</g>";
     }
-    if (type === "no-overtake") {
-      return forbidCirc(
-        '<g transform="translate(-12,4)"><rect x="-9" y="-4" width="18" height="9" rx="2" fill="#d91920"/><path d="M-6,-4 L-4,-10 L4,-10 L6,-4 Z" fill="#d91920"/></g>' +
-        '<g transform="translate(12,4)"><rect x="-9" y="-4" width="18" height="9" rx="2" fill="#111827"/><path d="M-6,-4 L-4,-10 L4,-10 L6,-4 Z" fill="#111827"/></g>'
-      );
-    }
-    if (type === "speed") {
-      var spd = String(value || "50");
-      var fs = spd.length > 2 ? "25" : "32";
-      return forbidCirc(
-        '<text x="0" y="10" text-anchor="middle" font-size="' + fs + '" font-weight="900" fill="#111827">' + spd + "</text>"
-      );
-    }
-    if (type === "gross-weight") {
-      var wt = String(value || "3,5 t");
-      return forbidCirc(
-        '<text x="0" y="8" text-anchor="middle" font-size="21" font-weight="900" fill="#111827">' + wt + "</text>"
-      );
-    }
+
     if (type === "no-parking") {
       return (
-        "<g>" +
-          forbidCirc("", "#005aa0") +
-          '<line x1="-24" y1="-24" x2="24" y2="24" stroke="#d91920" stroke-width="9"/>' +
+        '<g aria-label="F\u00f6rbud mot att parkera">' +
+          prohibCircle(
+            "#005aa0",
+            '<line x1="-24" y1="-24" x2="24" y2="24" stroke="#d91920" stroke-width="9"/>'
+          ) +
         "</g>"
       );
     }
+
     if (type === "no-stopping") {
       return (
-        "<g>" +
-          forbidCirc("", "#005aa0") +
-          '<line x1="-24" y1="-24" x2="24" y2="24" stroke="#d91920" stroke-width="9"/>' +
-          '<line x1="24" y1="-24" x2="-24" y2="24" stroke="#d91920" stroke-width="9"/>' +
-        "</g>"
-      );
-    }
-    if (type === "no-studs") {
-      return (
-        "<g>" +
-          forbidCirc(
-            '<circle cx="0" cy="0" r="16" fill="none" stroke="#111827" stroke-width="6"/>' +
-            '<circle cx="0" cy="-21" r="2" fill="#111827"/><circle cx="15" cy="-15" r="2" fill="#111827"/>' +
-            '<circle cx="21" cy="0" r="2" fill="#111827"/><circle cx="-15" cy="15" r="2" fill="#111827"/>' +
-            '<circle cx="0" cy="21" r="2" fill="#111827"/><circle cx="-21" cy="0" r="2" fill="#111827"/>'
+        '<g aria-label="F\u00f6rbud mot att stanna och parkera">' +
+          prohibCircle(
+            "#005aa0",
+            '<line x1="-24" y1="-24" x2="24" y2="24" stroke="#d91920" stroke-width="9"/>' +
+            '<line x1="24" y1="-24" x2="-24" y2="24" stroke="#d91920" stroke-width="9"/>'
           ) +
-          '<line x1="-25" y1="-25" x2="25" y2="25" stroke="#d91920" stroke-width="7"/>' +
         "</g>"
       );
     }
+
+    if (type === "no-overtaking") {
+      return (
+        '<g aria-label="F\u00f6rbud mot omk\u00f6rning">' +
+          prohibCircle(
+            "#ffd100",
+            '<g transform="translate(-12,2)">' +
+              '<path d="M-8,-8 L8,-8 L11,-1 L-11,-1 Z" fill="#d91920"/>' +
+              '<rect x="-11" y="-1" width="22" height="8" rx="2" fill="#d91920"/>' +
+            "</g>" +
+            '<g transform="translate(13,2)">' +
+              '<path d="M-8,-8 L8,-8 L11,-1 L-11,-1 Z" fill="#111827"/>' +
+              '<rect x="-11" y="-1" width="22" height="8" rx="2" fill="#111827"/>' +
+            "</g>"
+          ) +
+        "</g>"
+      );
+    }
+
     if (type === "roundabout") {
-      return blueCirc(
-        '<path d="M 10,-19 A 21,21 0 0,0 -20,5" fill="none" stroke="#ffffff" stroke-width="5.5" stroke-linecap="round"/>' +
-        '<polygon points="-26,1 -14,2 -21,12" fill="#ffffff"/>' +
-        '<path d="M -11,18 A 21,21 0 0,0 20,7" fill="none" stroke="#ffffff" stroke-width="5.5" stroke-linecap="round"/>' +
-        '<polygon points="25,12 14,9 23,0" fill="#ffffff"/>' +
-        '<path d="M 18,-11 A 21,21 0 0,0 -3,-21" fill="none" stroke="#ffffff" stroke-width="5.5" stroke-linecap="round"/>' +
-        '<polygon points="-1,-28 -1,-15 -11,-22" fill="#ffffff"/>'
-      );
-    }
-    if (type === "keep-right") {
-      return blueCirc(
-        '<line x1="-14" y1="-14" x2="12" y2="12" stroke="#ffffff" stroke-width="6.5" stroke-linecap="round"/>' +
-        '<polygon points="18,18 4,17 17,4" fill="#ffffff"/>'
-      );
-    }
-    if (type === "shared-gc") {
-      return blueCirc(
-        '<circle cx="0" cy="-22" r="4" fill="#ffffff"/>' +
-        '<path d="M0,-17 L-2,-6 L-7,4 M-2,-6 L4,4 M-6,-12 L5,-13" stroke="#ffffff" stroke-width="3" stroke-linecap="round" fill="none"/>' +
-        '<line x1="-24" y1="7" x2="24" y2="7" stroke="#ffffff" stroke-width="2"/>' +
-        '<circle cx="-11" cy="21" r="6" fill="none" stroke="#ffffff" stroke-width="2.5"/>' +
-        '<circle cx="11" cy="21" r="6" fill="none" stroke="#ffffff" stroke-width="2.5"/>' +
-        '<path d="M-11,21 L-2,13 L9,13 L11,21 M-2,13 L1,21" fill="none" stroke="#ffffff" stroke-width="2.2"/>'
-      );
-    }
-    if (type === "motorway") {
       return (
-        "<g>" +
-          '<rect x="-36" y="-40" width="72" height="80" rx="7" fill="#007a3d" stroke="#ffffff" stroke-width="3"/>' +
-          '<polygon points="-9,-28 -3,-28 -6,30 -18,30" fill="#ffffff"/>' +
-          '<polygon points="3,-28 9,-28 18,30 6,30" fill="#ffffff"/>' +
-          '<rect x="-28" y="-6" width="56" height="6" rx="1" fill="#007a3d"/>' +
-          '<path d="M-28,-6 L28,-6 M-24,0 L-16,0 M16,0 L24,0" stroke="#ffffff" stroke-width="3"/>' +
+        '<g aria-label="P\u00e5bjuden cirkulationsplats">' +
+          '<circle cx="0" cy="0" r="42" fill="#005aa0" stroke="#ffffff" stroke-width="3"/>' +
+          '<path d="M 10,-19 A 21,21 0 0,0 -20,5" fill="none" stroke="#ffffff" stroke-width="5.5" stroke-linecap="round"/>' +
+          '<polygon points="-26,1 -14,2 -21,12" fill="#ffffff"/>' +
+          '<path d="M -11,18 A 21,21 0 0,0 20,7" fill="none" stroke="#ffffff" stroke-width="5.5" stroke-linecap="round"/>' +
+          '<polygon points="25,12 14,9 23,0" fill="#ffffff"/>' +
+          '<path d="M 18,-11 A 21,21 0 0,0 -3,-21" fill="none" stroke="#ffffff" stroke-width="5.5" stroke-linecap="round"/>' +
+          '<polygon points="-1,-28 -1,-15 -11,-22" fill="#ffffff"/>' +
         "</g>"
       );
     }
-    if (type === "expressway") {
-      return (
-        "<g>" +
-          '<rect x="-36" y="-40" width="72" height="80" rx="7" fill="#007a3d" stroke="#ffffff" stroke-width="3"/>' +
-          '<path d="M-15,-10 L15,-10 L21,2 L-21,2 Z" fill="#ffffff"/>' +
-          '<rect x="-23" y="2" width="46" height="13" rx="3" fill="#ffffff"/>' +
-          '<rect x="-13" y="-7" width="26" height="7" rx="1" fill="#007a3d"/>' +
-          '<rect x="-20" y="15" width="8" height="6" rx="1" fill="#ffffff"/>' +
-          '<rect x="12" y="15" width="8" height="6" rx="1" fill="#ffffff"/>' +
-        "</g>"
-      );
-    }
-    if (type === "living-street") {
-      return (
-        "<g>" +
-          '<rect x="-40" y="-34" width="80" height="68" rx="7" fill="#005aa0" stroke="#ffffff" stroke-width="3"/>' +
-          '<polygon points="-32,-6 -20,-18 -8,-6" fill="#ffffff"/>' +
-          '<rect x="-29" y="-6" width="18" height="16" fill="#ffffff"/>' +
-          '<circle cx="-1" cy="2" r="3.5" fill="#ffffff"/>' +
-          '<path d="M-1,6 L-2,15 L-6,23 M-2,15 L3,23" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round"/>' +
-          '<circle cx="9" cy="18" r="2.5" fill="#ffffff"/>' +
-          '<rect x="13" y="-8" width="18" height="10" rx="2" fill="#ffffff"/>' +
-        "</g>"
-      );
-    }
+
     if (type === "parking") {
       return (
-        "<g>" +
+        '<g aria-label="Parkering">' +
           '<rect x="-38" y="-38" width="76" height="76" rx="8" fill="#005aa0" stroke="#ffffff" stroke-width="3.5"/>' +
           '<text x="0" y="16" text-anchor="middle" font-size="48" font-weight="900" fill="#ffffff">P</text>' +
         "</g>"
       );
     }
+
+    if (type === "crosswalk") {
+      return (
+        '<g aria-label="\u00d6verg\u00e5ngsst\u00e4lle">' +
+          '<rect x="-38" y="-38" width="76" height="76" rx="8" fill="#005aa0" stroke="#ffffff" stroke-width="3"/>' +
+          '<polygon points="0,-27 29,23 -29,23" fill="#ffffff"/>' +
+          '<circle cx="0" cy="-10" r="4.2" fill="#111827"/>' +
+          '<path d="M0,-5 L-2,6 L-9,17 M-2,6 L6,17 M-7,0 L6,2" stroke="#111827" stroke-width="3" stroke-linecap="round" fill="none"/>' +
+          '<rect x="-18" y="18" width="5" height="4" fill="#111827"/>' +
+          '<rect x="-7" y="18" width="5" height="4" fill="#111827"/>' +
+          '<rect x="4" y="18" width="5" height="4" fill="#111827"/>' +
+          '<rect x="14" y="18" width="5" height="4" fill="#111827"/>' +
+        "</g>"
+      );
+    }
+
+    if (type === "motorway") {
+      return (
+        '<g aria-label="Motorv\u00e4g">' +
+          '<rect x="-36" y="-42" width="72" height="84" rx="8" fill="#007a3d" stroke="#ffffff" stroke-width="3"/>' +
+          '<path d="M-18,32 L-7,-28 M18,32 L7,-28" stroke="#ffffff" stroke-width="7"/>' +
+          '<rect x="-28" y="-8" width="56" height="7" rx="2" fill="#007a3d" stroke="#ffffff" stroke-width="3"/>' +
+        "</g>"
+      );
+    }
+
+    if (type === "living-street" || type === "living-street-end") {
+      return (
+        '<g aria-label="G\u00e5ngfartsomr\u00e5de">' +
+          '<rect x="-42" y="-32" width="84" height="64" rx="7" fill="#005aa0" stroke="#ffffff" stroke-width="3"/>' +
+          '<path d="M-32,-4 L-20,-16 L-8,-4 L-8,16 L-32,16 Z" fill="#ffffff"/>' +
+          '<circle cx="4" cy="-6" r="4" fill="#ffffff"/>' +
+          '<path d="M4,-1 L4,10 L-2,20 M4,10 L10,20 M-2,3 L10,3" stroke="#ffffff" stroke-width="2.8" stroke-linecap="round"/>' +
+          '<circle cx="15" cy="18" r="2.8" fill="#ffffff"/>' +
+          '<rect x="18" y="-16" width="16" height="11" rx="2.5" fill="#ffffff"/>' +
+          (type === "living-street-end"
+            ? '<line x1="-38" y1="28" x2="38" y2="-28" stroke="#d91920" stroke-width="7"/>'
+            : "") +
+        "</g>"
+      );
+    }
+
     if (type === "warning-moose") {
-      return warnTri(
-        '<g transform="translate(2, 5) scale(0.78)">' +
-          '<path d="M-11,-1 L-15,-9 L-11,-7 L-9,-12 L-6,-7 L-3,-10 L-5,-2 Z" fill="#111827"/>' +
-          '<path d="M-19,4 C-19,1 -16,-1 -12,-1 L-8,-2 C-5,-5 -1,-5 3,-3 L12,-2 C16,-1 18,2 17,7 L15,12 L-10,12 L-13,8 L-14,12 L-16,8 L-19,7 Z" fill="#111827"/>' +
-          '<path d="M-10,11 L-15,26 M-5,11 L-3,26 M8,11 L5,26 M13,11 L16,26" stroke="#111827" stroke-width="3.2" stroke-linecap="round"/>' +
+      return (
+        '<g aria-label="Varning f\u00f6r \u00e4lg">' +
+          warnTri(
+            '<g transform="translate(2, 5) scale(0.78)">' +
+              '<path d="M-11,-1 L-15,-9 L-11,-7 L-9,-12 L-6,-7 L-3,-10 L-5,-2 Z" fill="#111827"/>' +
+              '<path d="M-19,4 C-19,1 -16,-1 -12,-1 L-8,-2 C-5,-5 -1,-5 3,-3 L12,-2 C16,-1 18,2 17,7 L15,12 L-10,12 L-13,8 L-14,12 L-16,8 L-19,7 Z" fill="#111827"/>' +
+              '<path d="M-10,11 L-15,26 M-5,11 L-3,26 M8,11 L5,26 M13,11 L16,26" stroke="#111827" stroke-width="3.2" stroke-linecap="round"/>' +
+            "</g>"
+          ) +
         "</g>"
       );
     }
+
     if (type === "warning-slippery") {
-      return warnTri(
-        '<g transform="translate(0, 3) scale(0.82)">' +
-          '<path d="M-8,-12 L8,-12 L12,-5 L-12,-5 Z" fill="#111827"/>' +
-          '<rect x="-14" y="-5" width="28" height="8" rx="2" fill="#111827"/>' +
-          '<path d="M-10,8 C-18,14 6,18 -6,25 M10,8 C2,14 22,18 10,25" fill="none" stroke="#111827" stroke-width="2.8" stroke-linecap="round"/>' +
+      return (
+        '<g aria-label="Varning f\u00f6r slirig v\u00e4g">' +
+          warnTri(
+            '<g transform="translate(0, 3) scale(0.82)">' +
+              '<path d="M-8,-12 L8,-12 L12,-5 L-12,-5 Z" fill="#111827"/>' +
+              '<rect x="-14" y="-5" width="28" height="8" rx="2" fill="#111827"/>' +
+              '<rect x="-13" y="3" width="5" height="4" rx="1" fill="#111827"/>' +
+              '<rect x="8" y="3" width="5" height="4" rx="1" fill="#111827"/>' +
+              '<path d="M-10,8 C-18,14 6,18 -6,25 M10,8 C2,14 22,18 10,25" fill="none" stroke="#111827" stroke-width="2.8" stroke-linecap="round"/>' +
+            "</g>"
+          ) +
         "</g>"
       );
     }
-    if (type === "warning-narrow") {
-      return warnTri(
-        '<path d="M-11,24 L-11,13 L-5,3 L-5,-9 M11,24 L11,13 L5,3 L5,-9" fill="none" stroke="#111827" stroke-width="4.5" stroke-linecap="round"/>'
+
+    if (type === "children") {
+      return (
+        '<g aria-label="Varning f\u00f6r barn">' +
+          warnTri(
+            '<circle cx="-7" cy="2" r="4" fill="#111827"/>' +
+            '<path d="M-7,7 L-7,17 L-12,25 M-7,17 L-2,25 M-12,11 L-1,11" stroke="#111827" stroke-width="3" stroke-linecap="round"/>' +
+            '<circle cx="8" cy="6" r="3.4" fill="#111827"/>' +
+            '<path d="M8,10 L8,18 L4,25 M8,18 L12,25 M3,13 L13,13" stroke="#111827" stroke-width="2.7" stroke-linecap="round"/>'
+          ) +
+        "</g>"
       );
     }
-    if (type === "warning-children") {
-      return warnTri(
-        '<circle cx="-7" cy="0" r="3.5" fill="#111827"/>' +
-        '<path d="M-7,4 L-8,14 L-13,23 M-8,14 L-3,23 M-12,9 L-2,8" stroke="#111827" stroke-width="2.8" stroke-linecap="round"/>' +
-        '<circle cx="7" cy="4" r="3" fill="#111827"/>' +
-        '<path d="M7,8 L6,16 L2,24 M6,16 L11,24 M2,12 L11,11" stroke="#111827" stroke-width="2.5" stroke-linecap="round"/>'
+
+    if (type === "roadworks") {
+      return (
+        '<g aria-label="Varning f\u00f6r v\u00e4garbete">' +
+          warnTri(
+            '<circle cx="-7" cy="0" r="3.8" fill="#111827"/>' +
+            '<path d="M-7,4 L-9,15 L-14,25 M-9,15 L-3,25 M-12,8 L4,17" stroke="#111827" stroke-width="3" stroke-linecap="round"/>' +
+            '<polygon points="3,17 16,25 2,25" fill="#111827"/>'
+          ) +
+        "</g>"
       );
     }
-    if (type === "warning-roadwork") {
-      return warnTri(
-        '<circle cx="-4" cy="-2" r="3.5" fill="#111827"/>' +
-        '<path d="M-4,2 L-6,13 L-11,23 M-6,13 L-1,23 M-8,6 L6,16" stroke="#111827" stroke-width="3" stroke-linecap="round"/>' +
-        '<polygon points="4,15 15,24 2,24" fill="#111827"/>'
+
+    if (type === "railway") {
+      return (
+        '<g aria-label="Kryssm\u00e4rke j\u00e4rnv\u00e4g">' +
+          '<line x1="-34" y1="-22" x2="34" y2="22" stroke="#d91920" stroke-width="12" stroke-linecap="round"/>' +
+          '<line x1="34" y1="-22" x2="-34" y2="22" stroke="#d91920" stroke-width="12" stroke-linecap="round"/>' +
+          '<line x1="-31" y1="-20" x2="31" y2="20" stroke="#ffffff" stroke-width="5" stroke-linecap="round"/>' +
+          '<line x1="31" y1="-20" x2="-31" y2="20" stroke="#ffffff" stroke-width="5" stroke-linecap="round"/>' +
+        "</g>"
       );
     }
-    if (type === "warning-cross") {
-      return warnTri(
-        '<path d="M-11,-3 L11,19 M11,-3 L-11,19" stroke="#111827" stroke-width="5.5" stroke-linecap="round"/>'
-      );
-    }
-    if (type === "warning-rail") {
-      return warnTri(
-        '<path d="M-12,22 L-12,-4 M12,22 L12,-4 M-16,3 L16,3 M-16,11 L16,11 M-16,19 L16,19" stroke="#111827" stroke-width="3.2" stroke-linecap="round"/>'
-      );
-    }
-    return forbidCirc("");
+
+    return "";
   }
 
   window.SignsSVG = {
