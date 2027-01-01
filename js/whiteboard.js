@@ -1,16 +1,11 @@
 /* =========================================================
-   GRON SIGNAL - KONTINUERLIG 60 FPS GRAFIK & KURVBANOR
-   (js/whiteboard.js?v=4)
-   - Rorlig animering ENBART pa 5 trafiksituationer (korsning,
-     rondell, utfartsregeln, buss pa 50-vag, bromsstracka)
-   - Skarpa stillbilder pa vilt/alg, alkohol, vinterdack, slap & miljo
-   - Krockfria cirkelbagar i rondell & vanstersvang
+   GRON SIGNAL - KONTINUERLIG 60 FPS GRAFIK OCH KURVBANOR
+   (js/whiteboard.js - 100% ASCII, teckensaker)
    ========================================================= */
 
 (function () {
   "use strict";
 
-  // Endast scener dar bilrorelse forklarar trafikregeln
   var ANIMATED_SCENES = {
     "signal-left-yield": true,
     "parking-exit": true,
@@ -148,10 +143,9 @@
   }
 
   function buildSceneMarkup(sceneId) {
-    // 1. RORLIG: Korsning med gront ljus, vajningsplikt & vanstersvang
     if (sceneId === "signal-left-yield") {
       return (
-        '<svg data-scene="' + sceneId + '" viewBox="0 0 480 260" role="img" aria-label="Korsning med grönt trafikljus och väjningsplikt">' +
+        '<svg data-scene="' + sceneId + '" viewBox="0 0 480 260" role="img" aria-label="Korsning med gr\u00f6nt trafikljus och v\u00e4jningsplikt">' +
           '<defs><clipPath id="clip-s1"><rect width="480" height="260" rx="14"/></clipPath></defs>' +
           '<g clip-path="url(#clip-s1)">' +
             '<rect width="480" height="260" fill="#141e30"/>' +
@@ -182,10 +176,9 @@
       );
     }
 
-    // 2. RORLIG: Utfartsregeln fran parkeringsplats
     if (sceneId === "parking-exit") {
       return (
-        '<svg data-scene="' + sceneId + '" viewBox="0 0 480 260" role="img" aria-label="Utfartsregeln från parkeringsplats">' +
+        '<svg data-scene="' + sceneId + '" viewBox="0 0 480 260" role="img" aria-label="Utfartsregeln fr\u00e5n parkeringsplats">' +
           '<defs><clipPath id="clip-s2"><rect width="480" height="260" rx="14"/></clipPath></defs>' +
           '<g clip-path="url(#clip-s2)">' +
             '<rect width="480" height="260" fill="#141e30"/>' +
@@ -205,10 +198,9 @@
       );
     }
 
-    // 3. RORLIG: Buss vid hallplats pa 50-vag
     if (sceneId === "bus-50") {
       return (
-        '<svg data-scene="' + sceneId + '" viewBox="0 0 480 260" role="img" aria-label="Buss blinkar ut från hållplats på 50-väg">' +
+        '<svg data-scene="' + sceneId + '" viewBox="0 0 480 260" role="img" aria-label="Buss blinkar ut fr\u00e5n h\u00e5llplats p\u00e5 50-v\u00e4g">' +
           '<defs><clipPath id="clip-s3"><rect width="480" height="260" rx="14"/></clipPath></defs>' +
           '<g clip-path="url(#clip-s3)">' +
             '<rect width="480" height="260" fill="#141e30"/>' +
@@ -223,7 +215,6 @@
       );
     }
 
-    // 4. RORLIG: Cirkulationsplats (rondell med exakt cirkelbana R=50)
     if (sceneId === "roundabout") {
       return (
         '<svg data-scene="' + sceneId + '" viewBox="0 0 480 260" role="img" aria-label="Cirkulationsplats">' +
@@ -244,30 +235,28 @@
       );
     }
 
-    // 5. RORLIG: Bromsstracka 30 mot 90 km/h
     if (sceneId === "sign-speed-90") {
       return (
-        '<svg data-scene="' + sceneId + '" viewBox="0 0 480 260" role="img" aria-label="Bromssträcka 30 mot 90 km/h">' +
+        '<svg data-scene="' + sceneId + '" viewBox="0 0 480 260" role="img" aria-label="Bromsstr\u00e4cka 30 mot 90 km/h">' +
           '<rect width="480" height="260" rx="14" fill="#141e30"/>' +
           '<line x1="114" y1="30" x2="114" y2="212" stroke="#ffd100" stroke-width="2.5" stroke-dasharray="6 5"/>' +
           '<text x="114" y="22" text-anchor="middle" font-size="11" font-weight="800" fill="#fde047">BROMSPUNKT</text>' +
           '<rect x="14" y="52" width="452" height="50" rx="8" fill="#334155"/>' +
           sign("speed", "30", 40, 77, 0.42) +
           drawSideCar("car30", "#059669", "30") +
-          '<text data-part="txt30" x="232" y="82" font-size="12" font-weight="800" fill="#6ee7b7" opacity="0">Stannar på ca 4,5 m (1×)</text>' +
+          '<text data-part="txt30" x="232" y="82" font-size="12" font-weight="800" fill="#6ee7b7" opacity="0">Stannar p\u00e5 ca 4,5 m (1\u00d7)</text>' +
           '<rect x="14" y="140" width="452" height="50" rx="8" fill="#334155"/>' +
           sign("speed", "90", 40, 165, 0.42) +
           drawSideCar("car90", "#dc2626", "90") +
           '<line data-part="bar90" x1="114" y1="210" x2="114" y2="210" stroke="#f87171" stroke-width="4" stroke-linecap="round" opacity="0"/>' +
-          '<text data-part="txt90" x="276" y="234" text-anchor="middle" font-size="13" font-weight="800" fill="#fca5a5" opacity="0">3 × 3 = 9 gånger längre bromssträcka (ca 40,5 m)</text>' +
+          '<text data-part="txt90" x="276" y="234" text-anchor="middle" font-size="13" font-weight="800" fill="#fca5a5" opacity="0">3 \u00d7 3 = 9 g\u00e5nger l\u00e4ngre bromsstr\u00e4cka (ca 40,5 m)</text>' +
         "</svg>"
       );
     }
 
-    // 6. STILLBILD: Viltvarning (autentisk svensk A19 Algskylt langs skymningsvag - inget animerat djur)
     if (sceneId === "sign-wildlife") {
       return (
-        '<svg data-scene="' + sceneId + '" viewBox="0 0 480 260" role="img" aria-label="Skogsväg i skymning med vägmärke Varning för älg">' +
+        '<svg data-scene="' + sceneId + '" viewBox="0 0 480 260" role="img" aria-label="Skogsv\u00e4g i skymning med v\u00e4gm\u00e4rke Varning f\u00f6r \u00e4lg">' +
           '<rect width="480" height="112" rx="14" fill="#172554"/>' +
           '<rect y="84" width="480" height="34" fill="#312e81" opacity="0.55"/>' +
           '<rect y="110" width="480" height="150" rx="14" fill="#132a20"/>' +
@@ -283,30 +272,28 @@
       );
     }
 
-    // 7. STILLBILD: Vinterdack & vintervaglag
     if (sceneId === "sign-slippery") {
       return (
-        '<svg data-scene="' + sceneId + '" viewBox="0 0 480 260" role="img" aria-label="Vinterdäck och vinterväglag">' +
+        '<svg data-scene="' + sceneId + '" viewBox="0 0 480 260" role="img" aria-label="Vinterd\u00e4ck och vinterv\u00e4glag">' +
           '<rect width="480" height="260" rx="14" fill="#141e30"/>' +
           sign("warning-slippery", null, 118, 108, 0.92) +
-          '<text x="118" y="182" text-anchor="middle" font-size="12.5" font-weight="800" fill="#fde047">Vinterväglag (1 dec – 31 mars)</text>' +
+          '<text x="118" y="182" text-anchor="middle" font-size="12.5" font-weight="800" fill="#fde047">Vinterv\u00e4glag (1 dec \u2013 31 mars)</text>' +
           '<rect x="228" y="138" width="76" height="78" rx="6" fill="#334155" stroke="#64748b" stroke-width="1.5"/>' +
           '<rect x="364" y="138" width="76" height="78" rx="6" fill="#334155" stroke="#64748b" stroke-width="1.5"/>' +
           '<rect x="228" y="196" width="212" height="24" rx="4" fill="#1e293b"/>' +
           '<rect x="312" y="64" width="44" height="58" rx="6" fill="#f8fafc" stroke="#38bdf8" stroke-width="2"/>' +
           '<rect x="330" y="122" width="8" height="46" fill="#38bdf8"/>' +
           '<text x="334" y="98" text-anchor="middle" font-size="12" font-weight="900" fill="#0f172a">mm</text>' +
-          '<text x="334" y="46" text-anchor="middle" font-size="13" font-weight="800" fill="#e2e8f0">Mönsterdjup i huvudspår</text>' +
+          '<text x="334" y="46" text-anchor="middle" font-size="13" font-weight="800" fill="#e2e8f0">M\u00f6nsterdjup i huvudsp\u00e5r</text>' +
         "</svg>"
       );
     }
 
-    // 8. STILLBILD: Personbil + slapvagn
     if (sceneId === "sign-trailer") {
       return (
-        '<svg data-scene="' + sceneId + '" viewBox="0 0 480 260" role="img" aria-label="Personbil med tillkopplat släp">' +
+        '<svg data-scene="' + sceneId + '" viewBox="0 0 480 260" role="img" aria-label="Personbil med tillkopplat sl\u00e4p">' +
           '<rect width="480" height="260" rx="14" fill="#141e30"/>' +
-          '<text x="240" y="44" text-anchor="middle" font-size="14" font-weight="800" fill="#e2e8f0">Personbil + släpvagn på B-körkort</text>' +
+          '<text x="240" y="44" text-anchor="middle" font-size="14" font-weight="800" fill="#e2e8f0">Personbil + sl\u00e4pvagn p\u00e5 B-k\u00f6rkort</text>' +
           '<rect x="44" y="164" width="392" height="6" rx="3" fill="#334155"/>' +
           '<g transform="translate(226, 118) scale(-1.45, 1.45)">' +
             drawSideCar("", "#2563eb", "") +
@@ -316,19 +303,18 @@
             '<rect x="0" y="0" width="118" height="38" rx="5" fill="#475569" stroke="#e2e8f0" stroke-width="2"/>' +
             '<circle cx="62" cy="40" r="11" fill="#090d16" stroke="#334155" stroke-width="1.5"/>' +
             '<circle cx="62" cy="40" r="5" fill="#cbd5e1"/>' +
-            '<text x="59" y="23" text-anchor="middle" font-size="11.5" font-weight="900" fill="#ffffff">SLÄPVAGN</text>' +
+            '<text x="59" y="23" text-anchor="middle" font-size="11.5" font-weight="900" fill="#ffffff">SL\u00c4PVAGN</text>' +
           "</g>" +
           '<text x="172" y="198" text-anchor="middle" font-size="12" font-weight="700" fill="#93c5fd">Bilens totalvikt</text>' +
           '<text x="242" y="198" text-anchor="middle" font-size="13" font-weight="900" fill="#fde047">+</text>' +
-          '<text x="314" y="198" text-anchor="middle" font-size="12" font-weight="700" fill="#cbd5e1">Släpets totalvikt</text>' +
+          '<text x="314" y="198" text-anchor="middle" font-size="12" font-weight="700" fill="#cbd5e1">Sl\u00e4pets totalvikt</text>' +
         "</svg>"
       );
     }
 
-    // 9. STILLBILD: Sparsam korning mot rott trafikljus
     if (sceneId === "sign-eco") {
       return (
-        '<svg data-scene="' + sceneId + '" viewBox="0 0 480 260" role="img" aria-label="Bil närmar sig rött trafikljus">' +
+        '<svg data-scene="' + sceneId + '" viewBox="0 0 480 260" role="img" aria-label="Bil n\u00e4rmar sig r\u00f6tt trafikljus">' +
           '<rect width="480" height="260" rx="14" fill="#141e30"/>' +
           '<rect x="28" y="178" width="424" height="44" rx="8" fill="#334155"/>' +
           '<line x1="36" y1="200" x2="380" y2="200" stroke="#e2e8f0" stroke-width="2" stroke-dasharray="8 8"/>' +
@@ -341,24 +327,23 @@
             '<circle cx="16" cy="18" r="7" fill="#ef4444"/>' +
             '<circle cx="16" cy="35" r="6" fill="#334155"/>' +
             '<circle cx="16" cy="52" r="6" fill="#334155"/>' +
-          "</g>' +
-          '<text x="240" y="48" text-anchor="middle" font-size="14" font-weight="800" fill="#a7f3d0">Planerad inbromsning mot rött ljus</text>' +
+          "</g>" +
+          '<text x="240" y="48" text-anchor="middle" font-size="14" font-weight="800" fill="#a7f3d0">Planerad inbromsning mot r\u00f6tt ljus</text>' +
         "</svg>"
       );
     }
 
-    // 10. STILLBILD: Alkohol & korformaga
     return (
-      '<svg data-scene="' + sceneId + '" viewBox="0 0 480 260" role="img" aria-label="Alkohol och körförmåga">' +
+      '<svg data-scene="' + sceneId + '" viewBox="0 0 480 260" role="img" aria-label="Alkohol och k\u00f6rf\u00f6rm\u00e5ga">' +
         '<rect width="480" height="260" rx="14" fill="#141e30"/>' +
         '<circle cx="154" cy="126" r="54" fill="#fef2f2" stroke="#dc2626" stroke-width="9"/>' +
         '<line x1="116" y1="88" x2="192" y2="164" stroke="#dc2626" stroke-width="9"/>' +
-        '<text x="154" y="135" text-anchor="middle" font-size="26" font-weight="900" fill="#0f172a">‰</text>' +
+        '<text x="154" y="135" text-anchor="middle" font-size="26" font-weight="900" fill="#0f172a">\u2030</text>' +
         '<circle cx="332" cy="126" r="50" fill="#0f172a" stroke="#94a3b8" stroke-width="3.5"/>' +
         '<line x1="332" y1="126" x2="332" y2="92" stroke="#38bdf8" stroke-width="3.5" stroke-linecap="round"/>' +
         '<line x1="332" y1="126" x2="356" y2="126" stroke="#cbd5e1" stroke-width="3" stroke-linecap="round"/>' +
         '<circle cx="332" cy="126" r="4" fill="#38bdf8"/>' +
-        '<text x="240" y="218" text-anchor="middle" font-size="13" font-weight="800" fill="#cbd5e1">Promillegräns &amp; kroppens förbränning</text>' +
+        '<text x="240" y="218" text-anchor="middle" font-size="13" font-weight="800" fill="#cbd5e1">Promillegr\u00e4ns &amp; kroppens f\u00f6rbr\u00e4nning</text>' +
       "</svg>"
     );
   }
@@ -498,11 +483,10 @@
       return;
     }
 
-    // Rondell med exakt cirkelbana R=50 runt (240,124) och 90+ px avstand mellan bilarna
     if (sceneId === "roundabout") {
       if (p <= 0.48) {
         var wu1 = p / 0.48;
-        var aDeg = -155 + 245 * wu1; // -155 -> +90 deg
+        var aDeg = -155 + 245 * wu1;
         var aRad = (aDeg * Math.PI) / 180;
         setPose(svg, "carWhite", 240 + 50 * Math.cos(aRad), 124 - 50 * Math.sin(aRad), -aDeg, 1);
         setBlinker(svg, "carWhite", "R", !isStaticPreview && aDeg > 35, p);
@@ -527,20 +511,18 @@
         setBlinker(svg, "carDu", "R", false, p);
       } else if (p <= 0.46) {
         var du2 = smoothstep(subRange(p, 0.30, 0.46));
-        // Glider mjukt fran (257, 225) in pa cirkeln R=50 vid alpha=-35 deg (281, 152.7), rot=+35
         setPose(svg, "carDu", 257 + 24 * du2, 225 - 72.3 * du2, 35 * du2, 1);
         setBrakes(svg, "carDu", false);
         setBlinker(svg, "carDu", "R", false, p);
       } else if (p <= 0.74) {
         var du3 = subRange(p, 0.46, 0.74);
-        var dDeg = -35 + 90 * du3; // -35 -> +55 deg längs R=50
+        var dDeg = -35 + 90 * du3;
         var dRad = (dDeg * Math.PI) / 180;
         setPose(svg, "carDu", 240 + 50 * Math.cos(dRad), 124 - 50 * Math.sin(dRad), -dDeg, 1);
         setBrakes(svg, "carDu", false);
         setBlinker(svg, "carDu", "R", dDeg > 5, p);
       } else {
         var du4 = subRange(p, 0.74, 1.0);
-        // Fran (268.7, 83, rot=-55) mjukt ut i norra utfarten x=257, rot=0
         var steer = smoothstep(Math.min(1, du4 * 1.6));
         setPose(svg, "carDu", 268.7 - 11.7 * steer, 83 - 74 * du4, -55 * (1 - steer), 1);
         setBrakes(svg, "carDu", false);
