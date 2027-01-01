@@ -4,15 +4,17 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="theme-color" content="#0d7a5f" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Grön Signal" />
   <meta name="description" content="Grön Signal – tydlig och hjärnsmart B-körkortsteori på enkel svenska." />
   <title>Grön Signal – B-körkortsteori</title>
-  <link rel="stylesheet" href="css/style.css" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" href="assets/icon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="assets/icon.svg" />
+  <link rel="stylesheet" href="css/style.css?v=4" />
 </head>
 <body>
-  <!-- =========================================================
-       TOPP-HEADER (Visas på Startsida, Mina frågor & Statistik.
-       Gömmer sig automatiskt när man öppnar Pluggvyn.)
-       ========================================================= -->
   <header id="main-header" class="app-header">
     <div class="header-inner">
       <button type="button" class="brand-btn" data-nav="home" aria-label="Gå till startsidan">
@@ -29,7 +31,6 @@
         </span>
       </button>
 
-      <!-- Huvudnavigering på dator -->
       <nav class="desktop-nav" aria-label="Huvudmeny">
         <button type="button" class="nav-tab is-active" data-nav="home">Översikt</button>
         <button type="button" class="nav-tab" data-nav="questions">
@@ -39,7 +40,6 @@
         <button type="button" class="nav-tab" data-nav="stats">Min statistik</button>
       </nav>
 
-      <!-- Profilväljare (Familj) -->
       <div class="profile-switcher" role="group" aria-label="Välj profil">
         <button type="button" class="profile-btn is-active" data-profile="Fru">Fru</button>
         <button type="button" class="profile-btn" data-profile="Son">Son</button>
@@ -48,13 +48,10 @@
     </div>
   </header>
 
-  <!-- =========================================================
-       VY 1: STARTSIDA (Översikt)
-       ========================================================= -->
+  <!-- VY 1: STARTSIDA -->
   <main id="view-home" class="view is-active">
     <div class="page-container">
 
-      <!-- Kunskapsstatus & Grön Signal-mätare -->
       <section class="card status-card" aria-labelledby="status-heading">
         <div class="card-top-row">
           <div>
@@ -62,7 +59,7 @@
               Kunskapsstatus för <span id="active-profile-name" class="text-brand">Fru</span>
             </h1>
             <p class="card-subtitle">
-              En fråga blir <strong>Grön Signal</strong> när du svarat rätt 2 gånger – med minst en natts sömn emellan.
+              En fråga blir <strong>Grön Signal (2/2)</strong> när du svarat rätt 2 gånger – med minst en natts sömn emellan.
             </p>
           </div>
           <button type="button" id="btn-reset-profile" class="text-link-btn">Nollställ profil</button>
@@ -71,8 +68,17 @@
         <div class="progress-grid">
           <div class="progress-box">
             <div class="progress-header">
-              <span class="progress-label">1. Utforskad (testad minst 1 gång)</span>
-              <span id="stat-explored-text" class="progress-value text-blue">0 % (0/0)</span>
+              <span class="progress-label">
+                1. Utforskad (testad minst 1 gång)
+                <button
+                  type="button"
+                  class="info-tip-btn"
+                  aria-label="Förklaring av Utforskad"
+                  data-tip-title="1. Utforskad"
+                  data-tip="Visar hur stor andel av frågebanken du har provat minst en gång – oavsett om svaret blev rätt eller fel."
+                >ⓘ</button>
+              </span>
+              <span id="stat-explored-text" class="progress-value text-blue">0 % (0/10)</span>
             </div>
             <div class="progress-track">
               <div id="stat-explored-bar" class="progress-fill fill-blue" style="width: 0%;"></div>
@@ -81,8 +87,17 @@
 
           <div class="progress-box progress-box-green">
             <div class="progress-header">
-              <span class="progress-label">2. Grön Signal (2/2 rätt efter vila)</span>
-              <span id="stat-mastered-text" class="progress-value text-brand">0 % (0/0)</span>
+              <span class="progress-label">
+                2. Grön Signal (2/2 rätt efter vila)
+                <button
+                  type="button"
+                  class="info-tip-btn"
+                  aria-label="Förklaring av Grön Signal 2 av 2"
+                  data-tip-title="Vad betyder 1/2 och 2/2?"
+                  data-tip="1/2 (Gul – På väg) betyder att du klarat frågan en första gång och att den nu vilar över natten (18 tim). När du svarar rätt en andra gång efter vilan blir den 2/2 Grön Signal – då sitter kunskapen i långtidsminnet."
+                >ⓘ</button>
+              </span>
+              <span id="stat-mastered-text" class="progress-value text-brand">0 % (0/10)</span>
             </div>
             <div class="progress-track">
               <div id="stat-mastered-bar" class="progress-fill fill-green" style="width: 0%;"></div>
@@ -90,7 +105,6 @@
           </div>
         </div>
 
-        <!-- Påminnelse om gula frågor redo idag -->
         <div id="daily-review-banner" class="info-strip hidden">
           <div class="info-strip-text">
             <strong id="daily-review-title">Dagens repetition är klar</strong>
@@ -100,12 +114,18 @@
         </div>
       </section>
 
-      <!-- Valfritt provdatum (styr inlärningstakten automatiskt) -->
       <section class="card exam-date-card" aria-labelledby="exam-date-heading">
         <div class="exam-date-left">
           <div class="exam-date-title-row">
             <h2 id="exam-date-heading" class="section-heading-sm">Ditt provdatum hos Trafikverket</h2>
             <span id="exam-mode-pill" class="mode-pill mode-calm">Lugnt läge</span>
+            <button
+              type="button"
+              class="info-tip-btn"
+              aria-label="Förklaring av provdatum"
+              data-tip-title="Så styr provdatumet din träning"
+              data-tip="Utan bokat datum vilar gula frågor (1/2) i 18 timmar över natten. Sista 7 dagarna före ett inlagt provdatum växlar appen till Skarpt läge med fokus på provnivå, felsvar och kortare vilotid (4 tim + 15 andra frågor emellan)."
+            >ⓘ</button>
           </div>
           <p id="exam-date-hint" class="muted-text">
             Inte bokat än? Ingen fara – appen säger till när du har Grön Signal att boka.
@@ -118,19 +138,18 @@
         </div>
       </section>
 
-      <!-- Snabbstart: Huvudlägen -->
       <section class="quick-actions-grid" aria-label="Välj träningsläge">
         <button type="button" id="btn-start-smart" class="action-card action-card-primary">
           <span class="action-eyebrow">Rekommenderas</span>
           <strong class="action-title">Starta smart träning</strong>
-          <span class="action-desc">Blandade frågor anpassade efter ditt minne och provdatum.</span>
+          <span class="action-desc">Ger rätt/fel, lagstöd, röstuppläsning och rörliga trafikscener direkt efter varje svar.</span>
           <span class="action-cta">Börja nu →</span>
         </button>
 
         <button type="button" id="btn-start-exam" class="action-card">
           <span class="action-eyebrow">Skarpt läge</span>
           <strong class="action-title">Övningsprov (50 min)</strong>
-          <span class="action-desc">70 frågor med nedräkning, flaggning och godkäntgräns 80 %.</span>
+          <span class="action-desc">Som hos Trafikverket: hoppa över, flagga och se full genomgång med facit efteråt.</span>
           <span class="action-cta text-brand">Starta prov →</span>
         </button>
 
@@ -142,18 +161,19 @@
         </button>
       </section>
 
-      <!-- Trafikverkets 5 kunskapsområden -->
       <section class="card" aria-labelledby="categories-heading">
         <div class="card-top-row compact">
-          <div>
-            <h2 id="categories-heading" class="section-eyebrow">Välj kunskapsområde (Trafikverkets 5 delar)</h2>
+          <div style="display:flex;align-items:center;gap:6px;">
+            <h2 id="categories-heading" class="section-eyebrow">Välj kunskapsområde &amp; nivå</h2>
+            <button
+              type="button"
+              class="info-tip-btn"
+              aria-label="Förklaring av nivåval"
+              data-tip-title="Nivåer & Anpassad nivå"
+              data-tip="Nivån du väljer gäller både för Smart träning och områdena 1–5. Efter 50 besvarade frågor låses Anpassad nivå upp – då ger appen automatiskt svårare provfrågor där du är stark och mer grundstöd där du haft fel."
+            >ⓘ</button>
           </div>
-          <div class="level-filter" role="group" aria-label="Välj svårighetsgrad">
-            <button type="button" class="chip-btn is-active" data-level="alla">Alla</button>
-            <button type="button" class="chip-btn" data-level="grund">Grund</button>
-            <button type="button" class="chip-btn" data-level="medel">Medel</button>
-            <button type="button" class="chip-btn" data-level="prov">Provnivå</button>
-          </div>
+          <div class="level-filter" role="group" aria-label="Välj svårighetsgrad"></div>
         </div>
 
         <div id="category-grid" class="category-grid">
@@ -183,30 +203,28 @@
     </div>
   </main>
 
-  <!-- =========================================================
-       VY 2: PLUGGVY (Helt ren – låst bild överst, rullbar text under)
-       ========================================================= -->
+  <!-- VY 2: PLUGGVY -->
   <section id="view-study" class="view study-view" aria-label="Frågevy">
-    <!-- En enda smal topprad -->
     <div class="study-topbar">
       <div class="study-topbar-left">
         <button type="button" id="btn-exit-study" class="icon-text-btn" aria-label="Tillbaka till startsidan">
           ← Tillbaka
         </button>
         <div class="study-counter">
-          <strong id="study-progress-text">Fråga 1 av 5</strong>
+          <strong id="study-progress-text">Fråga 1 av 10</strong>
           <span id="study-category-pill" class="meta-pill">Trafikregler</span>
-          <span id="study-status-pill" class="meta-pill meta-neutral">Ny</span>
+          <span id="study-status-pill" class="meta-pill meta-neutral">Träning</span>
         </div>
       </div>
 
       <div class="study-topbar-right">
-        <!-- Valfri timer i träningsläge (alltid på i skarpt prov) -->
+        <button type="button" id="btn-exam-overview" class="topbar-pill-btn hidden">
+          ☷ Översikt
+        </button>
         <button type="button" id="btn-timer-toggle" class="topbar-pill-btn" aria-pressed="false">
           <span aria-hidden="true">⏱</span>
           <span id="study-timer-text">Tid: Av</span>
         </button>
-
         <button type="button" id="btn-flag-question" class="topbar-pill-btn" aria-pressed="false">
           <span aria-hidden="true">⚑</span>
           <span class="hide-xs">Flagga</span>
@@ -214,79 +232,18 @@
       </div>
     </div>
 
-    <!-- Delad skärm: Låst bildzon + Rullbar textzon (Sida vid sida på dator) -->
     <div class="study-layout">
-      <!-- LÅST BILDZON (Stilla bild medan man svarar – inga knappar i vägen) -->
       <div class="study-visual-zone">
-        <div id="question-visual-stage" class="visual-stage" aria-live="polite">
-          <!-- SVG / bild ritas in här av whiteboard.js eller signs-svg.js -->
-          <div class="visual-placeholder">
-            <span class="visual-placeholder-badge">Trafiksituation</span>
-            <p>Här visas korsningen eller vägmärket helt stilla tills du har svarat.</p>
-          </div>
-        </div>
+        <div id="question-visual-stage" class="visual-stage" aria-live="polite"></div>
       </div>
 
-      <!-- RULLBAR TEXTZON (Fråga, korta svarsalternativ & facit) -->
       <div id="study-content-zone" class="study-content-zone">
-        <div class="study-content-inner">
-          <p id="question-text" class="question-text">
-            Du kör blå bil (A) och ska svänga vänster. Trafikljuset visar vanligt grönt ljus (ingen grön pil), men under ljuset sitter en väjningspliktsskylt. Mötande bil (B) har också grönt och kör rakt fram. Vad gäller?
-          </p>
-
-          <div id="options-list" class="options-list" role="radiogroup" aria-label="Svarsalternativ">
-            <button type="button" class="option-card" data-option="0">
-              <span class="option-letter">A</span>
-              <span class="option-label">Skylten gäller samtidigt – du måste stanna och släppa fram all korsande trafik.</span>
-            </button>
-            <button type="button" class="option-card" data-option="1">
-              <span class="option-letter">B</span>
-              <span class="option-label">Trafikljus och skylt tar ut varandra, så högerregeln gäller istället.</span>
-            </button>
-            <button type="button" class="option-card" data-option="2">
-              <span class="option-letter">C</span>
-              <span class="option-label">Grönt ljus ger dig fri väg genom hela vänstersvängen före mötande bil (B).</span>
-            </button>
-            <button type="button" class="option-card" data-option="3">
-              <span class="option-letter">D</span>
-              <span class="option-label">Trafikljuset gäller före skylten, men vid vänstersväng måste du släppa förbi mötande bil (B).</span>
-            </button>
-          </div>
-
-          <!-- Facit & förklaring (visas först efter att man valt ett svar) -->
-          <div id="explanation-box" class="explanation-box hidden" aria-live="polite">
-            <div class="explanation-header">
-              <span id="explanation-verdict" class="verdict-badge verdict-correct">Rätt svar!</span>
-              <span id="explanation-memory-note" class="memory-note">På väg (1/2) – kommer tillbaka imorgon för Grön Signal.</span>
-            </div>
-
-            <p id="explanation-text" class="explanation-text">
-              Ett fungerande trafikljus gäller alltid före vägmärken på platsen. Men vanligt grönt ljus betyder bara att du får köra in i korsningen – svänger du vänster har du fortfarande väjningsplikt mot mötande trafik.
-            </p>
-
-            <!-- Knapp för rörlig förklaring (bara när frågan har animering) -->
-            <button type="button" id="btn-open-whiteboard" class="btn btn-whiteboard hidden">
-              ▶ Se varför (rörlig förklaring)
-            </button>
-          </div>
-
-          <!-- Nederkant inne i pluggvyn -->
-          <div class="study-footer-bar">
-            <button type="button" id="btn-report-error" class="text-link-btn muted-link">
-              Rapportera fel i fråga
-            </button>
-            <button type="button" id="btn-next-question" class="btn btn-brand hidden">
-              Nästa fråga →
-            </button>
-          </div>
-        </div>
+        <div class="study-content-inner"></div>
       </div>
     </div>
   </section>
 
-  <!-- =========================================================
-       VY 3: MINA FRÅGOR (Översikt & träna bara på felsvar)
-       ========================================================= -->
+  <!-- VY 3: MINA FRÅGOR -->
   <section id="view-questions" class="view" aria-labelledby="questions-heading">
     <div class="page-container">
       <div class="card">
@@ -306,20 +263,20 @@
           <button type="button" class="chip-btn" data-qfilter="learning">På väg (Gul 1/2)</button>
           <button type="button" class="chip-btn" data-qfilter="mastered">Grön Signal (2/2)</button>
           <button type="button" class="chip-btn" data-qfilter="flagged">Flaggade</button>
+          <button
+            type="button"
+            class="info-tip-pill"
+            data-tip-title="Vad betyder 1/2 och 2/2?"
+            data-tip="• Felsvar (Röd): Du svarade fel senast. • På väg (Gul 1/2): Du har klarat 1 av 2 rättsvar och frågan vilar nu över natten. • Grön Signal (2/2): Du klarade även det 2:a rättsvaret efter vilan – regeln är behärskad!"
+          >ⓘ Vad betyder 1/2 &amp; 2/2?</button>
         </div>
 
-        <div id="questions-review-list" class="review-list">
-          <div class="empty-state">
-            <p>Du har inte svarat på några frågor än. Starta ett träningspass på startsidan så samlas din historik här.</p>
-          </div>
-        </div>
+        <div id="questions-review-list" class="review-list"></div>
       </div>
     </div>
   </section>
 
-  <!-- =========================================================
-       VY 4: MIN STATISTIK (Elevens egen översikt)
-       ========================================================= -->
+  <!-- VY 4: MIN STATISTIK -->
   <section id="view-stats" class="view" aria-labelledby="stats-heading">
     <div class="page-container">
       <div class="card">
@@ -355,22 +312,15 @@
         </div>
 
         <h2 class="section-eyebrow spacing-top">Kunskap per område</h2>
-        <div id="stats-areas-list" class="area-bars-list">
-          <!-- Fylls dynamiskt av app.js -->
-          <div class="empty-state-compact">Staplarna fylls i takt med att du tränar i de fem områdena.</div>
-        </div>
+        <div id="stats-areas-list" class="area-bars-list"></div>
 
         <h2 class="section-eyebrow spacing-top">Provhistorik</h2>
-        <div id="stats-exam-history" class="exam-history-list">
-          <div class="empty-state-compact">Inga genomförda övningsprov ännu.</div>
-        </div>
+        <div id="stats-exam-history" class="exam-history-list"></div>
       </div>
     </div>
   </section>
 
-  <!-- =========================================================
-       MOBIL-BOTTENMENY (Gömmer sig automatiskt i Pluggvyn)
-       ========================================================= -->
+  <!-- MOBIL-BOTTENMENY -->
   <nav id="mobile-bottom-nav" class="mobile-bottom-nav" aria-label="Mobilmeny">
     <button type="button" class="mobile-nav-btn is-active" data-nav="home">
       <span class="mobile-nav-icon" aria-hidden="true">⌂</span>
@@ -386,43 +336,7 @@
     </button>
   </nav>
 
-  <!-- =========================================================
-       KOMPAKT BIOGRAF-VY FÖR RÖRLIG FÖRKLARING (Utan skroll)
-       ========================================================= -->
-  <div id="whiteboard-modal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="wb-title">
-    <div class="whiteboard-sheet">
-      <div class="wb-topbar">
-        <strong id="wb-title">Rörlig förklaring</strong>
-        <button type="button" id="btn-close-whiteboard" class="btn btn-ghost btn-sm">✕ Stäng</button>
-      </div>
-
-      <div id="whiteboard-stage" class="wb-stage">
-        <!-- Animerad SVG ritas in här av whiteboard.js -->
-      </div>
-
-      <!-- Max 2 rader filmtext som byts ut i takt med bilarna -->
-      <div class="wb-caption-bar" aria-live="polite">
-        <p id="whiteboard-caption" class="wb-caption-text">
-          Steg 1: Trafikljuset visar vanligt grönt ljus och gäller före väjningspliktsskylten.
-        </p>
-      </div>
-
-      <!-- En enda smal knapprad längst ner -->
-      <div class="wb-controls">
-        <button type="button" id="btn-wb-play" class="btn btn-brand btn-sm">▶ Spela</button>
-        <div id="wb-step-buttons" class="wb-steps" role="group" aria-label="Välj steg">
-          <button type="button" class="wb-step-btn is-active" data-step="0">Steg 1</button>
-          <button type="button" class="wb-step-btn" data-step="1">Steg 2</button>
-          <button type="button" class="wb-step-btn" data-step="2">Steg 3</button>
-        </div>
-        <button type="button" id="btn-wb-audio" class="btn btn-ghost btn-sm" aria-pressed="false">🔇 Ljud</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- =========================================================
-       MODAL: RAPPORTERA FEL I FRÅGA (Skickar Fråge-ID)
-       ========================================================= -->
+  <!-- MODAL: RAPPORTERA FEL -->
   <div id="feedback-modal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="fb-title">
     <div class="dialog-card">
       <div class="card-top-row compact">
@@ -448,10 +362,18 @@
     </div>
   </div>
 
-  <!-- Modulära skript (skapas i kommande steg) -->
-  <script src="js/storage.js" defer></script>
-  <script src="js/signs-svg.js" defer></script>
-  <script src="js/whiteboard.js" defer></script>
-  <script src="js/app.js" defer></script>
+  <!-- Versionsstyrda skript så Chrome direkt hämtar senaste koden -->
+  <script src="js/storage.js?v=4" defer></script>
+  <script src="js/signs-svg.js?v=4" defer></script>
+  <script src="js/whiteboard.js?v=4" defer></script>
+  <script src="js/app.js?v=4" defer></script>
+  <script>
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", function () {
+        navigator.serviceWorker.register("sw.js").catch(function () {});
+      });
+    }
+  </script>
 </body>
 </html>
+<!-- === SLUT PA FILEN === -->
