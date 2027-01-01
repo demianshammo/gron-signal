@@ -1,1 +1,242 @@
-
+[
+  {
+    "id": "sr-101",
+    "category": "trafiksakerhet",
+    "level": "grund",
+    "sceneId": "scene-3sec-distance",
+    "question": "Vilken tumregel används för att hålla ett säkert avstånd till framförvarande bil på torr landsväg?",
+    "options": [
+      "Håll minst en billängds avstånd per 30 km/h.",
+      "Håll ungefär en sekunds avstånd så att ingen tränger sig emellan.",
+      "Tresekundersregeln – det bör ta minst 3 sekunder från att bilen framför passerar en fast punkt tills du själv når den.",
+      "Avståndet i meter ska vara halva hastigheten i km/h."
+    ],
+    "correctIndex": 2,
+    "explanation": "På torr väg ger tresekundersregeln (eller tumregeln att omvandla hastigheten i km/h till meter på landsväg, t.ex. minst 90 meter vid 90 km/h) dig marginal att reagera och bromsa. Vid halka, regn eller dimma behöver tidsavståndet ökas rejält.",
+    "lawRef": "Trafikförordningen (1998:1276) 3 kap. 2 § (avstånd till framförvarande fordon)."
+  },
+  {
+    "id": "sr-102",
+    "category": "trafiksakerhet",
+    "level": "grund",
+    "sceneId": "scene-reaction-stop",
+    "question": "Du fördubblar hastigheten från 40 km/h till 80 km/h och din reaktionstid är oförändrad. Hur förändras själva reaktionssträckan?",
+    "options": [
+      "Den är oförändrad eftersom reaktionstiden är densamma.",
+      "Den blir dubbelt så lång.",
+      "Den blir fyra gånger så lång.",
+      "Den blir nio gånger så lång."
+    ],
+    "correctIndex": 1,
+    "explanation": "Reaktionssträckan ökar i direkt proportion till hastigheten: dubblar du farten blir reaktionssträckan dubbelt så lång. Bromssträckan ökar däremot kvadratiskt och blir fyra gånger så lång vid fördubblad fart.",
+    "lawRef": "Trafikförordningen (1998:1276) 3 kap. 14 § samt Kursplan för behörighet B (TSFS 2011:20)."
+  },
+  {
+    "id": "sr-103",
+    "category": "trafiksakerhet",
+    "level": "medel",
+    "sceneId": "scene-reaction-stop",
+    "question": "Hur lång sträcka hinner bilen rulla under 1 sekunds reaktionstid när du kör i 90 km/h?",
+    "options": [
+      "Cirka 25–27 meter.",
+      "Cirka 9 meter.",
+      "Cirka 45 meter.",
+      "Cirka 81 meter."
+    ],
+    "correctIndex": 0,
+    "explanation": " I 90 km/h rör sig bilen exakt 25 meter per sekund (90 delat med 3,6). Med övningsregeln stryka sista nollan och multiplicera med 3 får man 9 x 3 = 27 meter som ett snabbt närmevärde.",
+    "lawRef": "Transportstyrelsens kursplan för behörighet B (TSFS 2011:20) område Trafiksäkerhet."
+  },
+  {
+    "id": "sr-104",
+    "category": "trafiksakerhet",
+    "level": "medel",
+    "sceneId": "scene-dark-headlights",
+    "question": "Du får möte på en rak, obelyst landsväg i mörker och bländar av till halvljus. Var bör du fästa blicken under själva mötet?",
+    "options": [
+      "Rakt på den mötande bilens strålkastare för att bedöma dess bredd.",
+      "Precis framför din egen motorhuv.",
+      "Längs vägens mittlinje.",
+      "Långt fram längs den högra vägkanten."
+    ],
+    "correctIndex": 3,
+    "explanation": "Om du tittar mot de mötande strålkastarna bländas ögats mörkerseende. Genom att låta blicken söka långt fram längs höger vägkant undviker du bländning och upptäcker samtidigt gående eller hinder vid vägrenen.",
+    "lawRef": "Trafikförordningen (1998:1276) 3 kap. 70 § (avbländning vid möte) samt Kursplan B (TSFS 2011:20)."
+  },
+  {
+    "id": "sr-105",
+    "category": "trafiksakerhet",
+    "level": "prov",
+    "sceneId": "scene-dark-headlights",
+    "question": "Du kör med halvljus på en mörk och våt väg utan gatubelysning. På ungefär vilket avstånd upptäcker man normalt en mörkt klädd gående utan reflex jämfört med en gående som bär reflex?",
+    "options": [
+      "Cirka 75 meter utan reflex och 150 meter med reflex.",
+      "Cirka 20–30 meter utan reflex och cirka 125 meter med reflex.",
+      "Cirka 60 meter utan reflex och 300 meter med reflex.",
+      "Cirka 100 meter i båda fallen om halvljuset är rätt inställt."
+    ],
+    "correctIndex": 1,
+    "explanation": "I halvljus på mörk väg syns en mörkt klädd person utan reflex ofta först på 20–30 meters håll – vilket är kortare än stoppsträckan i landsvägsfart. Med en bra reflex ökar synbarheten i halvljus till runt 125 meter.",
+    "lawRef": "Trafikförordningen (1998:1276) 3 kap. 14–15 §§ (anpassad hastighet vid begränsad sikt)."
+  },
+  {
+    "id": "sr-106",
+    "category": "trafiksakerhet",
+    "level": "medel",
+    "sceneId": "scene-aquaplaning",
+    "question": "Vad bör du göra om bilen plötsligt råkar ut för vattenplaning på en regnig väg?",
+    "options": [
+      "Bromsa hårt och vrid ratten snabbt mot vägrenen.",
+      "Ge mer gas så att däcken pressar undan vattnet.",
+      "Släpp gasen, frikoppla och håll framhjulen i vägens riktning utan stora rattutslag tills fästet kommer tillbaka.",
+      "Dra åt parkeringsbromsen försiktigt så att bakhjulen bromsar."
+    ],
+    "correctIndex": 2,
+    "explanation": "Vid vattenplaning lyfts däcken av en vattenkil och saknar styr- och bromsförmåga. Vrider du mycket på ratten eller låser hjulen kan bilen få kraftig sladd i det ögonblick däcken får kontakt med asfalten igen.",
+    "lawRef": "Trafikförordningen (1998:1276) 3 kap. 14 § samt Kursplan B (TSFS 2011:20)."
+  },
+  {
+    "id": "sr-107",
+    "category": "trafiksakerhet",
+    "level": "grund",
+    "sceneId": "scene-blind-spot",
+    "question": "Varför måste du vrida på huvudet och titta snett bakåt över axeln innan du byter körfält, trots att du precis har kontrollerat alla backspeglar?",
+    "options": [
+      "Fordon eller cyklister snett bakom bilen kan befinna sig i döda vinkeln utanför speglarnas synfält.",
+      "Backspeglar förstorar alltid avståndet så att bilar ser ut att vara mycket närmare än de är.",
+      "Det krävs enbart om bilen saknar höger ytterbackspegel.",
+      "För att bakomvarande förare ska se din ansiktsrörelse genom sidorutan."
+    ],
+    "correctIndex": 0,
+    "explanation": "Även rätt inställda speglar lämnar ett område snett bakom bilen – döda vinkeln – där en bil, motorcykel eller cyklist kan döljas. Rutinen vid sidoförflyttning är inre spegel, yttre spegel, huvudvridning mot döda vinkeln och tecken.",
+    "lawRef": "Trafikförordningen (1998:1276) 3 kap. 43 § (körfältsbyte får ske endast utan fara eller onödigt hinder)."
+  },
+  {
+    "id": "sr-108",
+    "category": "trafiksakerhet",
+    "level": "grund",
+    "sceneId": "scene-accident-warn",
+    "question": "Din bil får motorstopp och blir stående på en landsväg där hastighetsgränsen är 80 km/h. När och hur ska varningstriangeln sättas ut?",
+    "options": [
+      "Endast om det är mörker eller dimma – lägg den precis bakom stötfångaren.",
+      "På alla vägar där hastighetsgränsen är högre än 50 km/h, placerad cirka 50–100 meter bakom bilen så att andra varnas i tid.",
+      "Bara på motorväg, minst 300 meter bakom bilen.",
+      "Varningstriangel behövs inte om varningsblinkers är påslagna."
+    ],
+    "correctIndex": 1,
+    "explanation": "Om ett fordon blir stående på en väg där högsta tillåtna hastighet är högre än 50 km/h (och inte på en plats avsedd för parkering) ska föraren sätta ut varningstriangel på tillräckligt avstånd före hindret – vanligtvis 50–100 meter.",
+    "lawRef": "Trafikförordningen (1998:1276) 3 kap. 57 § (skyldighet att sätta ut varningstriangel)."
+  },
+  {
+    "id": "sr-109",
+    "category": "trafiksakerhet",
+    "level": "medel",
+    "sceneId": "sign-railway",
+    "question": "Du närmar dig en järnvägskorsning där bommarna är uppe och ljussignalen blinkar vitt. Hur ska du agera?",
+    "options": [
+      "Öka farten för att passera spåret så kort tid som möjligt.",
+      "Lita helt på den vita blinksignalen utan att titta åt sidorna.",
+      "Stanna helt före kryssmärket vid varje järnvägskorsning.",
+      "Anpassa farten, kontrollera själv åt båda hållen att inget tåg närmar sig och kör inte ut på spåret om kö framför kan tvinga dig att stanna."
+    ],
+    "correctIndex": 3,
+    "explanation": "Den vita blinksignalen är bara till för att underlätta teknisk kontroll och garanterar inte att banan är fri. Tekniska fel kan uppstå, så du ska alltid själv se och lyssna samt försäkra dig om att du kan rulla helt över spåren utan att fastna.",
+    "lawRef": "Trafikförordningen (1998:1276) 2 kap. 7 § och 3 kap. 63 § (plankorsning med järnväg)."
+  },
+  {
+    "id": "sr-110",
+    "category": "trafiksakerhet",
+    "level": "grund",
+    "sceneId": "scene-3sec-distance",
+    "question": "Vilka barn ska enligt lagen använda särskild skyddsutrustning (babyskydd, bilbarnstol, bältesstol eller bälteskudde) vid färd i personbil?",
+    "options": [
+      "Alla barn under 15 år oavsett längd.",
+      "Endast barn under 3 år.",
+      "Barn som är kortare än 135 centimeter.",
+      "Endast barn som sitter i framsätet."
+    ],
+    "correctIndex": 2,
+    "explanation": "Barn som är kortare än 135 centimeter ska använda en typgodkänd särskild skyddsutrustning anpassad efter barnets längd och vikt. Kom även ihåg att aldrig sätta en bakåtvänd barnstol på en plats med aktiv krockkudde.",
+    "lawRef": "Trafikförordningen (1998:1276) 4 kap. 10 § (bilbälte och särskild skyddsutrustning för barn)."
+  },
+  {
+    "id": "sr-111",
+    "category": "trafiksakerhet",
+    "level": "prov",
+    "sceneId": "scene-3sec-distance",
+    "question": "Hur ska nackstödet (huvudskyddet) och bilbältet vara inställda för att ge bäst skydd vid en kollision?",
+    "options": [
+      "Nackstödets överkant i höjd med hjässan så nära bakhuvudet som möjligt, och bältet tätt mot kroppen innanför tjocka ytterkläder.",
+      "Nackstödet i höjd med nacken med minst 15 centimeters mellanrum bakåt.",
+      "Bältet löst utanpå vinterjackan så att jackan dämpar krockkraften.",
+      "Nackstödet skyddar bara om bilen kör in i ett hinder rakt framifrån."
+    ],
+    "correctIndex": 0,
+    "explanation": "Vid påkörning bakifrån fångar ett högt och tätt placerat nackstöd upp huvudet direkt och minskar risken för pisksnärtskada (whiplash). Bältet ska ligga stramt över nyckelben och höftben – tjocka kläder skapar farligt glapp.",
+    "lawRef": "Trafikförordningen (1998:1276) 4 kap. 10 § samt Kursplan B (TSFS 2011:20)."
+  },
+  {
+    "id": "sr-112",
+    "category": "trafiksakerhet",
+    "level": "medel",
+    "sceneId": "sign-slippery",
+    "question": "På vilka vägavsnitt bildas förrädisk ishalka oftast först när temperaturen ligger nära 0 °C?",
+    "options": [
+      "Mitt i långa uppförsbackar med tät trafik.",
+      "På broar, viadukter, i skuggiga sänkor och nära öppet vatten.",
+      "Enbart på vägar som är belagda med grov asfalt.",
+      "I belysta stadskorsningar med fjärrvärmeledningar i marken."
+    ],
+    "correctIndex": 1,
+    "explanation": "En bro eller viadukt kyls ner av luften både ovanifrån och underifrån och saknar markvärme, samtidigt som fuktig luft nära vattendrag och i skuggiga sänkor lätt fryser till tunn is på vägbanan.",
+    "lawRef": "Trafikförordningen (1998:1276) 3 kap. 14 § (anpassning av hastighet till väglag)."
+  },
+  {
+    "id": "sr-113",
+    "category": "trafiksakerhet",
+    "level": "prov",
+    "sceneId": "sign-wildlife",
+    "question": "Du råkar sammanstöta med ett rådjur på en skogsväg. Rådjuret reser sig direkt och springer in i skogen. Vad är du skyldig att göra enligt lagen?",
+    "options": [
+      "Ingenting om varken bilen eller djuret ser ut att ha skadats.",
+      "Följa efter djuret in i skogen för att själv kontrollera om det blöder.",
+      "Anmäla händelsen till ditt försäkringsbolag inom en vecka.",
+      "Stanna, märka ut platsen där djuret försvann och snarast anmäla viltolyckan till polisen via 112."
+    ],
+    "correctIndex": 3,
+    "explanation": "Vid sammanstötning med bland annat älg, rådjur, hjort, vildsvin, björn, varg, järv, lo, utter, örn eller mufflonfår måste du märka ut platsen och ringa polisen (112) även om djuret springer iväg och verkar oskadat, så att eftersöksjägare kan kallas ut.",
+    "lawRef": "Jaktlagen (1987:259) 26 § samt Jaktförordningen (1987:905) 40 § (anmälningsplikt vid viltolycka)."
+  },
+  {
+    "id": "sr-114",
+    "category": "trafiksakerhet",
+    "level": "prov",
+    "sceneId": "scene-dark-headlights",
+    "question": "Du kör i mörker och får möte i en kurva. Varför behöver du i regel blända av från helljus tidigare i en högerkurva än i en vänsterkurva?",
+    "options": [
+      "I en vänsterkurva lyser helljuset svagare på vänster strålkastare.",
+      "Högerkurvor har alltid sämre vägbeläggning än vänsterkurvor.",
+      "I en högerkurva sveper dina strålkastarkäglor rakt ut över det mötande körfältet och bländar mötande förare tidigt.",
+      "Lagen kräver halvljus i alla högerkurvor även utan mötande trafik."
+    ],
+    "correctIndex": 2,
+    "explanation": "När din bil svänger åt höger pekar strålkastarna rakt mot den mötande trafiken i ytterkurvan. I en vänsterkurva pekar ditt helljus däremot ut mot höger terräng bort från mötande förare, vilket gör att du ofta kan behålla sikten något längre innan du bländar av.",
+    "lawRef": "Trafikförordningen (1998:1276) 3 kap. 70 § (användning av helljus vid möte)."
+  },
+  {
+    "id": "sr-115",
+    "category": "trafiksakerhet",
+    "level": "prov",
+    "sceneId": "scene-accident-warn",
+    "question": "Du har varit inblandad i en trafikolycka på en parkeringsplats där en annan bil fick en plåtskada, men det var den andra föraren som backade fel. Vad gäller för dig?",
+    "options": [
+      "Du är skyldig att stanna kvar på platsen, efter förmåga hjälpa till och på begäran lämna namn och adress – oavsett vem som vållade olyckan.",
+      "Du får åka direkt om det inte var ditt fel och inga personskador uppstod.",
+      "Det räcker att vinka till den andra föraren och köra vidare.",
+      "Skyldigheten att stanna gäller bara på allmän landsväg, inte på parkeringsplatser."
+    ],
+    "correctIndex": 0,
+    "explanation": "Varje trafikant som med eller utan egen skuld haft del i en trafikolycka ska stanna kvar på platsen, hjälpa skadade och uppge namn och hemvist. Att lämna platsen utan detta kan bedömas som obehörigt avvikande från trafikolycksplats (smitning).",
+    "lawRef": "Trafikförordningen (1998:1276) 2 kap. 8 § samt Lag (1951:649) om straff för vissa trafikbrott 5 §."
+  }
+]
