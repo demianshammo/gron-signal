@@ -1,0 +1,797 @@
+/* =========================================================
+   GRÖN SIGNAL – NORDISK DESIGN & RESPONSIV LAYOUT
+   Mobil: Låst bild överst + mjuk rullning under
+   Dator/Chromebook: Bild till vänster, fråga till höger
+   ========================================================= */
+
+:root {
+  --bg: #f4f7f4;
+  --surface: #ffffff;
+  --surface-subtle: #edf2ee;
+  --border: #d5dfd7;
+  --text: #18231c;
+  --text-muted: #526157;
+
+  --green: #1b7a46;
+  --green-hover: #145e35;
+  --green-soft: #e6f4ec;
+  --green-border: #a7d7bc;
+
+  --yellow-text: #8a5a00;
+  --yellow-soft: #fef6df;
+  --yellow-border: #edd082;
+
+  --red-text: #b82929;
+  --red-soft: #fdecec;
+  --red-border: #efb6b6;
+
+  --radius-lg: 16px;
+  --radius-md: 12px;
+  --radius-sm: 8px;
+  --shadow-sm: 0 2px 8px rgba(20, 40, 28, 0.05);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--bg);
+  color: var(--text);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+button,
+input,
+select {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  border: 0;
+}
+
+/* =========================================================
+   VY 1: STARTSIDA
+   ========================================================= */
+
+.home-view {
+  max-width: 680px;
+  margin: 0 auto;
+  padding: 1.25rem 1rem 2.5rem;
+}
+
+.home-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.25rem;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.signal-dot {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background-color: var(--green);
+  box-shadow: 0 0 0 5px var(--green-soft);
+  flex-shrink: 0;
+}
+
+.brand-title {
+  margin: 0;
+  font-size: 1.35rem;
+  font-weight: 750;
+  letter-spacing: -0.01em;
+}
+
+.brand-subtitle {
+  margin: 0;
+  font-size: 0.88rem;
+  color: var(--text-muted);
+}
+
+.profile-bar {
+  display: inline-flex;
+  background-color: var(--surface-subtle);
+  padding: 0.25rem;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  gap: 0.2rem;
+}
+
+.profile-chip {
+  border: 0;
+  background: transparent;
+  padding: 0.35rem 0.85rem;
+  border-radius: 999px;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.profile-chip.is-active {
+  background-color: var(--surface);
+  color: var(--green);
+  box-shadow: var(--shadow-sm);
+}
+
+.home-main {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.card {
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 1.15rem;
+  box-shadow: var(--shadow-sm);
+}
+
+.card-row-between {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 0.65rem;
+}
+
+.card-title {
+  margin: 0 0 0.65rem;
+  font-size: 1.05rem;
+  font-weight: 700;
+}
+
+.card-row-between .card-title {
+  margin-bottom: 0;
+}
+
+.muted-weight {
+  font-weight: 400;
+  font-size: 0.9rem;
+  color: var(--text-muted);
+}
+
+.btn-text {
+  border: 0;
+  background: none;
+  padding: 0;
+  font-size: 0.88rem;
+  color: var(--green);
+  text-decoration: underline;
+}
+
+.date-input,
+.select-input {
+  width: 100%;
+  padding: 0.65rem 0.8rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background-color: var(--surface);
+  font-size: 0.96rem;
+}
+
+.date-input:focus,
+.select-input:focus {
+  outline: 2px solid var(--green);
+  outline-offset: 1px;
+}
+
+.helper-text {
+  margin: 0.6rem 0 0;
+  font-size: 0.9rem;
+  color: var(--text-muted);
+}
+
+/* Framsteg & Statusrutor */
+.progress-caption {
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--green);
+}
+
+.progress-track {
+  height: 10px;
+  background-color: var(--surface-subtle);
+  border-radius: 999px;
+  overflow: hidden;
+  margin-bottom: 0.9rem;
+}
+
+.progress-fill {
+  height: 100%;
+  background-color: var(--green);
+  border-radius: 999px;
+  transition: width 0.3s ease;
+}
+
+.status-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.6rem;
+}
+
+.status-box {
+  padding: 0.65rem 0.5rem;
+  border-radius: var(--radius-md);
+  text-align: center;
+  border: 1px solid transparent;
+}
+
+.status-number {
+  display: block;
+  font-size: 1.25rem;
+  font-weight: 750;
+  line-height: 1.2;
+}
+
+.status-label {
+  display: block;
+  font-size: 0.78rem;
+  margin-top: 0.15rem;
+}
+
+.status-red {
+  background-color: var(--red-soft);
+  border-color: var(--red-border);
+  color: var(--red-text);
+}
+
+.status-yellow {
+  background-color: var(--yellow-soft);
+  border-color: var(--yellow-border);
+  color: var(--yellow-text);
+}
+
+.status-green {
+  background-color: var(--green-soft);
+  border-color: var(--green-border);
+  color: var(--green);
+}
+
+/* Lägesval & Starta */
+.mode-group {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.55rem;
+  margin-bottom: 1rem;
+}
+
+@media (min-width: 560px) {
+  .mode-group {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.mode-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: left;
+  padding: 0.75rem 0.85rem;
+  border-radius: var(--radius-md);
+  border: 1.5px solid var(--border);
+  background-color: var(--surface);
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.mode-btn strong {
+  font-size: 0.94rem;
+}
+
+.mode-btn span {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  margin-top: 0.15rem;
+}
+
+.mode-btn.is-active {
+  border-color: var(--green);
+  background-color: var(--green-soft);
+}
+
+.field-group {
+  margin-bottom: 0.85rem;
+}
+
+.field-label {
+  display: block;
+  font-size: 0.9rem;
+  font-weight: 600;
+  margin-bottom: 0.35rem;
+}
+
+.checkbox-row {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  font-size: 0.92rem;
+  color: var(--text);
+  margin-bottom: 1.1rem;
+  cursor: pointer;
+}
+
+.checkbox-row input {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--green);
+}
+
+.btn-primary {
+  border: 0;
+  border-radius: var(--radius-md);
+  background-color: var(--green);
+  color: #ffffff;
+  font-weight: 700;
+  padding: 0.85rem 1.25rem;
+  font-size: 1rem;
+  transition: background-color 0.15s ease;
+}
+
+.btn-primary:hover {
+  background-color: var(--green-hover);
+}
+
+.btn-secondary {
+  border: 1.5px solid var(--green);
+  border-radius: var(--radius-md);
+  background-color: var(--surface);
+  color: var(--green);
+  font-weight: 700;
+  padding: 0.8rem 1.1rem;
+  font-size: 0.95rem;
+}
+
+.btn-secondary:hover {
+  background-color: var(--green-soft);
+}
+
+.btn-start {
+  width: 100%;
+  font-size: 1.05rem;
+  padding: 0.95rem;
+}
+
+/* Elevens kontrollvyer */
+.quick-links {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.65rem;
+}
+
+@media (min-width: 560px) {
+  .quick-links {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.nav-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: left;
+  padding: 0.9rem 1rem;
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+}
+
+.nav-card strong {
+  font-size: 0.95rem;
+  color: var(--text);
+}
+
+.nav-card span {
+  font-size: 0.82rem;
+  color: var(--text-muted);
+  margin-top: 0.2rem;
+}
+
+.nav-card:hover {
+  border-color: var(--green);
+}
+
+.home-footer {
+  margin-top: 1.75rem;
+  text-align: center;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  display: flex;
+  justify-content: center;
+  gap: 0.6rem;
+}
+
+.home-footer a {
+  color: var(--text-muted);
+  text-decoration: none;
+}
+
+.home-footer a:hover {
+  color: var(--green);
+  text-decoration: underline;
+}
+
+/* =========================================================
+   VY 2: PLUGGVY (MOBIL FÖRST – LÅST BILD + MJUK RULLNING)
+   ========================================================= */
+
+.study-view {
+  height: 100vh;
+  height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background-color: var(--bg);
+}
+
+.study-topbar {
+  flex: 0 0 auto;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 0.75rem;
+  background-color: var(--surface);
+  border-bottom: 1px solid var(--border);
+  gap: 0.5rem;
+}
+
+.topbar-btn {
+  border: 1px solid transparent;
+  background: transparent;
+  padding: 0.35rem 0.6rem;
+  border-radius: var(--radius-sm);
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.topbar-btn:hover {
+  background-color: var(--surface-subtle);
+}
+
+.topbar-btn[aria-pressed="true"] {
+  background-color: var(--yellow-soft);
+  border-color: var(--yellow-border);
+  color: var(--yellow-text);
+}
+
+.topbar-progress {
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+.topbar-timer {
+  font-size: 0.88rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  background-color: var(--surface-subtle);
+  padding: 0.2rem 0.55rem;
+  border-radius: var(--radius-sm);
+}
+
+.study-workspace {
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  overflow: hidden;
+}
+
+/* Låst bildzon överst på mobil (ca 36–40 % av skärmen) */
+.media-pane {
+  flex: 0 0 36vh;
+  flex: 0 0 36dvh;
+  min-height: 185px;
+  max-height: 40dvh;
+  background-color: #dfe9e1;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  overflow: hidden;
+  transition: flex-basis 0.2s ease, max-height 0.2s ease;
+}
+
+.media-pane.is-whiteboard-open {
+  flex-basis: 42dvh;
+  max-height: 45dvh;
+}
+
+.still-image-box,
+.whiteboard-box {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.visual-stage {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.4rem;
+}
+
+.scene-svg {
+  max-width: 100%;
+  max-height: 100%;
+  width: auto;
+  height: auto;
+  display: block;
+  border-radius: var(--radius-sm);
+}
+
+/* Kompakt Whiteboard-text (max 2 rader) & enkel knapprad */
+.whiteboard-subtitle {
+  margin: 0;
+  padding: 0.35rem 0.85rem;
+  background-color: var(--surface);
+  border-top: 1px solid var(--border);
+  font-size: 0.85rem;
+  line-height: 1.35;
+  text-align: center;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.whiteboard-controls {
+  display: flex;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.35rem 0.75rem 0.45rem;
+  background-color: var(--surface);
+}
+
+.btn-wb {
+  border: 1px solid var(--border);
+  background-color: var(--surface-subtle);
+  padding: 0.28rem 0.75rem;
+  border-radius: var(--radius-sm);
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+
+.btn-wb:hover {
+  border-color: var(--green);
+}
+
+/* Mjukt rullande fråge- och svarszon under bilden */
+.content-pane {
+  flex: 1 1 auto;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior: contain;
+  padding: 1rem 1rem 2.5rem;
+}
+
+.content-inner {
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+.question-topic {
+  margin: 0 0 0.3rem;
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--green);
+}
+
+.question-title {
+  margin: 0 0 1rem;
+  font-size: 1.1rem;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.options-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.option-btn {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  width: 100%;
+  text-align: left;
+  padding: 0.8rem 0.9rem;
+  background-color: var(--surface);
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.option-btn:hover {
+  border-color: var(--green);
+}
+
+.option-letter {
+  flex: 0 0 28px;
+  height: 28px;
+  border-radius: 50%;
+  background-color: var(--surface-subtle);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 0.88rem;
+}
+
+.option-text {
+  font-size: 0.96rem;
+  line-height: 1.35;
+}
+
+.option-btn.is-correct {
+  border-color: var(--green);
+  background-color: var(--green-soft);
+}
+
+.option-btn.is-correct .option-letter {
+  background-color: var(--green);
+  color: #ffffff;
+}
+
+.option-btn.is-wrong {
+  border-color: var(--red-text);
+  background-color: var(--red-soft);
+}
+
+.option-btn.is-wrong .option-letter {
+  background-color: var(--red-text);
+  color: #ffffff;
+}
+
+/* Facit-ruta */
+.feedback-panel {
+  margin-top: 1rem;
+  padding: 1rem;
+  border-radius: var(--radius-md);
+  background-color: var(--green-soft);
+  border: 1px solid var(--green-border);
+}
+
+.feedback-panel.is-wrong-feedback {
+  background-color: var(--yellow-soft);
+  border-color: var(--yellow-border);
+}
+
+.feedback-heading {
+  margin: 0 0 0.35rem;
+  font-weight: 750;
+  font-size: 1rem;
+}
+
+.feedback-text {
+  margin: 0 0 0.9rem;
+  font-size: 0.94rem;
+}
+
+.feedback-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+.feedback-actions button {
+  flex: 1 1 200px;
+}
+
+.report-row {
+  margin-top: 1.25rem;
+  text-align: center;
+}
+
+.btn-report {
+  border: 0;
+  background: none;
+  font-size: 0.82rem;
+  color: var(--text-muted);
+  text-decoration: underline;
+  padding: 0.25rem 0.5rem;
+}
+
+.btn-report:hover {
+  color: var(--text);
+}
+
+/* =========================================================
+   DATOR & CHROMEBOOK (SIDA VID SIDA: BILD VÄNSTER, TEXT HÖGER)
+   ========================================================= */
+
+@media (min-width: 860px) {
+  .study-topbar {
+    padding: 0 1.5rem;
+    height: 54px;
+  }
+
+  .study-workspace {
+    flex-direction: row;
+    align-items: stretch;
+    max-width: 1180px;
+    width: 100%;
+    margin: 0 auto;
+    padding: 1.25rem 1.5rem;
+    gap: 1.75rem;
+  }
+
+  .media-pane,
+  .media-pane.is-whiteboard-open {
+    flex: 0 0 46%;
+    max-width: 520px;
+    height: auto;
+    max-height: none;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-sm);
+  }
+
+  .content-pane {
+    flex: 1 1 auto;
+    padding: 0.5rem 0.5rem 2rem;
+  }
+
+  .question-title {
+    font-size: 1.22rem;
+  }
+}
+
+/* Liggande mobilskärm: sida vid sida så bilden inte trycker bort frågan */
+@media (max-height: 500px) and (orientation: landscape) {
+  .study-workspace {
+    flex-direction: row;
+  }
+
+  .media-pane,
+  .media-pane.is-whiteboard-open {
+    flex: 0 0 44%;
+    max-height: none;
+    height: auto;
+    border-bottom: 0;
+    border-right: 1px solid var(--border);
+  }
+}
