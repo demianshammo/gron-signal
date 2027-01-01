@@ -1,1 +1,242 @@
-
+[
+  {
+    "id": "vm-001",
+    "category": "trafikregler",
+    "level": "grund",
+    "sceneId": "sign-stop",
+    "question": "Du närmar dig en korsning med vägmärket Stopplikt och ser att den korsande vägen är helt fri från trafik. Vad måste du göra?",
+    "options": [
+      "Sakta ner till krypfart och rulla försiktigt förbi linjen.",
+      "Stanna helt vid stopplinjen innan du kör vidare.",
+      "Bara stanna om sikten är skymd åt höger eller vänster.",
+      "Stanna enbart om det kommer trafik från höger."
+    ],
+    "correctIndex": 1,
+    "explanation": "Vid stopplikt måste du alltid stanna helt så att hjulen står stilla vid stopplinjen (eller precis innan du kör in på den korsande vägen om stopplinje saknas), även om vägen är tom.",
+    "lawRef": "Trafikförordningen (1998:1276) 3 kap. 19 § samt Vägmärkesförordningen (2007:90) 2 kap. 7 § (märke B2 Stopplikt)."
+  },
+  {
+    "id": "vm-002",
+    "category": "trafikregler",
+    "level": "grund",
+    "sceneId": "sign-main-road",
+    "question": "Vilka två regler gäller när du kör på en väg som är utmärkt med vägmärket Huvudled?",
+    "options": [
+      "Du får alltid köra i 90 km/h och parkera fritt längs vägkanten.",
+      "Högerregeln gäller i alla korsningar och du får inte stanna för avstigning.",
+      "Trafik från korsande vägar har väjningsplikt, och det är förbjudet att parkera på huvudled om inget P-märke tillåter det.",
+      "Märket upphör automatiskt efter varje vägkorsning."
+    ],
+    "correctIndex": 2,
+    "explanation": "På en huvudled har förare som kommer in från korsande vägar väjningsplikt. Dessutom råder generellt parkeringsförbud på huvudled om inget vägmärke uttryckligen tillåter parkering.",
+    "lawRef": "Trafikförordningen (1998:1276) 3 kap. 21 § och 3 kap. 53 § 8 p. samt Vägmärkesförordningen (2007:90) 2 kap. 7 § (märke B4)."
+  },
+  {
+    "id": "vm-003",
+    "category": "trafikregler",
+    "level": "medel",
+    "sceneId": "sign-main-road-end",
+    "question": "Du passerar märket Huvudled upphör och närmar dig strax därefter en fyrvägskorsning helt utan väjningsmärken eller trafikljus. Vad gäller i korsningen?",
+    "options": [
+      "Högerregeln gäller – du ska väja för fordon som närmar sig från höger.",
+      "Du har fortfarande företräde i den första korsningen efter märket.",
+      "Du har väjningsplikt mot trafik både från höger och vänster.",
+      "Utfartsregeln gäller för alla fordon på den korsande vägen."
+    ],
+    "correctIndex": 0,
+    "explanation": "När huvudleden har upphört och inga andra väjningsmärken eller trafiksignaler finns i korsningen gäller högerregeln.",
+    "lawRef": "Vägmärkesförordningen (2007:90) 2 kap. 7 § (märke B5 Huvudled upphör) samt Trafikförordningen (1998:1276) 3 kap. 18 §."
+  },
+  {
+    "id": "vm-004",
+    "category": "trafikregler",
+    "level": "grund",
+    "sceneId": "sign-no-entry",
+    "question": "Vad betyder det runda röda vägmärket med ett vitt vågrätt streck (Förbud mot infart med fordon)?",
+    "options": [
+      "Gatan är en återvändsgränd utan utfart.",
+      "All fordonstrafik är förbjuden i båda riktningarna på gatan.",
+      "Det är förbjudet att köra in med fordon från detta håll, men mötande fordon kan komma ut från gatan.",
+      "Förbudet gäller bara bilar och lastbilar, inte cyklar eller mopeder."
+    ],
+    "correctIndex": 2,
+    "explanation": "Märket förbjuder infart med alla typer av fordon (även cykel) i just den riktningen, ofta vid slutet av en enkelriktad gata där trafik får köra ut mot dig.",
+    "lawRef": "Vägmärkesförordningen (2007:90) 2 kap. 9 § (märke C1 Förbud mot infart med fordon)."
+  },
+  {
+    "id": "vm-005",
+    "category": "trafikregler",
+    "level": "medel",
+    "sceneId": "sign-no-vehicles",
+    "question": "Vad innebär ett runt gult vägmärke med röd kant helt utan symbol i mitten?",
+    "options": [
+      "Endast motordrivna fordon är förbjudna – det är tillåtet att cykla.",
+      "Förbud mot trafik med alla slags fordon i båda färdriktningarna.",
+      "Rekommenderad lägre hastighet genom ett bostadsområde.",
+      "Väjningsplikt mot mötande trafik på smal väg."
+    ],
+    "correctIndex": 1,
+    "explanation": "Märke C2 betyder Förbud mot trafik med fordon i båda riktningarna. Förbudet omfattar även cykel om man cyklar (leder du cykeln räknas du däremot som gående).",
+    "lawRef": "Vägmärkesförordningen (2007:90) 2 kap. 9 § (märke C2 Förbud mot trafik med fordon)."
+  },
+  {
+    "id": "vm-006",
+    "category": "trafikregler",
+    "level": "medel",
+    "sceneId": "sign-no-parking",
+    "question": "Du ser vägmärket Förbud mot att parkera fordon (blå botten med ett rött snedstreck). Vad är ändå tillåtet att göra vid kanten här?",
+    "options": [
+      "Lämna bilen låst i högst 5 minuter medan du hämtar ett paket i en butik.",
+      "Sitta kvar i förarsätet med motorn igång medan du väntar i 10 minuter.",
+      "Ingenting – du får varken stanna eller parkera vid märket.",
+      "Stanna för på- eller avstigning samt för på- eller avlastning av gods."
+    ],
+    "correctIndex": 3,
+    "explanation": "Vid parkeringsförbud är det tillåtet att stanna för att direkt släppa på eller av passagerare eller för aktiv på- och avlastning av gods, eftersom det inte räknas som parkering.",
+    "lawRef": "Vägmärkesförordningen (2007:90) 2 kap. 9 § (märke C35) samt Förordning (2001:651) om vägtrafikdefinitioner."
+  },
+  {
+    "id": "vm-007",
+    "category": "trafikregler",
+    "level": "grund",
+    "sceneId": "sign-no-stopping",
+    "question": "Får du stanna i 15 sekunder vid vägmärket med rött kryss på blå botten för att släppa av en passagerare?",
+    "options": [
+      "Nej, märket förbjuder både parkering och kort stopp för avstigning.",
+      "Ja, så länge du inte stänger av motorn eller lämnar förarplatsen.",
+      "Ja, stopp under 2 minuter räknas aldrig som ett förbud.",
+      "Ja, om du slår på varningsblinkers medan passageraren kliver ur."
+    ],
+    "correctIndex": 0,
+    "explanation": "Märke C39 (rött kryss) betyder förbud mot att både stanna och parkera fordon. Du får endast stanna om trafiken tvingar dig (till exempel vid kö eller rött ljus).",
+    "lawRef": "Vägmärkesförordningen (2007:90) 2 kap. 9 § (märke C39 Förbud mot att stanna och parkera fordon)."
+  },
+  {
+    "id": "vm-008",
+    "category": "trafikregler",
+    "level": "prov",
+    "sceneId": "sign-no-overtaking",
+    "question": "Du passerar märket Förbud mot omkörning (utan tilläggstavla). Vilket fordon är det ändå tillåtet att köra om om sikten är fri och mittlinjen är streckad?",
+    "options": [
+      "En långsamtgående jordbrukstraktor utan släp.",
+      "En A-traktor som har LGF-skylt baktill.",
+      "En tvåhjulig motorcykel utan sidvagn eller en tvåhjulig moped.",
+      "En husbil som håller sig långt ut till höger på vägrenen."
+    ],
+    "correctIndex": 2,
+    "explanation": "Förbud mot omkörning (C27) gäller omkörning av andra motordrivna fordon än tvåhjuliga mopeder och tvåhjuliga motorcyklar utan sidvagn. Traktor och A-traktor har fyra hjul och får inte köras om om inte en tilläggstavla tillåter det.",
+    "lawRef": "Vägmärkesförordningen (2007:90) 2 kap. 9 § (märke C27 Förbud mot omkörning)."
+  },
+  {
+    "id": "vm-009",
+    "category": "trafikregler",
+    "level": "medel",
+    "sceneId": "sign-living-street",
+    "question": "Vilka regler gäller när du kör personbil inne i ett gångfartsområde?",
+    "options": [
+      "Högst 30 km/h, fri parkering längs husväggar och gående ska väja.",
+      "Högst gångfart, väjningsplikt mot gående och parkering endast på särskilt anordnade P-platser.",
+      "Högst 20 km/h och högerregeln gäller mellan bilar och fotgängare.",
+      "Du får bara köra in om du bor på gatan och får parkera i högst 1 timme."
+    ],
+    "correctIndex": 1,
+    "explanation": "I ett gångfartsområde får fordon inte föras med högre hastighet än gångfart (ca 5-7 km/h), du har väjningsplikt mot gående och du får inte parkera på annan plats än särskilt anordnade parkeringsplatser.",
+    "lawRef": "Trafikförordningen (1998:1276) 8 kap. 1 § samt Vägmärkesförordningen (2007:90) 2 kap. 13 § (märke E9)."
+  },
+  {
+    "id": "vm-010",
+    "category": "trafikregler",
+    "level": "prov",
+    "sceneId": "sign-living-street-end",
+    "question": "Du passerar märket Gångfartsområde upphör och ska köra ut på en korsande gata där en bil närmar sig från vänster. Vem ska väja?",
+    "options": [
+      "Bilen från vänster ska väja enligt högerregeln.",
+      "Den som först når korsningen har företräde.",
+      "Bilen på gatan ska väja om gatan har 30-gräns.",
+      "Du har väjningsplikt mot all trafik på gatan enligt utfartsregeln."
+    ],
+    "correctIndex": 3,
+    "explanation": "När du kör ut från ett gångfartsområde eller en gågata gäller utfartsregeln – du har väjningsplikt mot varje fordon på vägen du kör in på, både från vänster och höger.",
+    "lawRef": "Trafikförordningen (1998:1276) 3 kap. 21 § andra stycket (utfartsregeln från gångfartsområde)."
+  },
+  {
+    "id": "vm-011",
+    "category": "trafikregler",
+    "level": "grund",
+    "sceneId": "sign-motorway",
+    "question": "Vad gäller för trafik på en väg som är utmärkt med vägmärket Motorväg?",
+    "options": [
+      "Det är förbjudet att vända, backa, stanna samt köra fordon som inte är konstruerade för minst 40 km/h.",
+      "Lägsta tillåtna hastighet är alltid 70 km/h under hela färden.",
+      "Det är tillåtet att backa kort på vägrenen om du precis råkat missa en avfart.",
+      "Moped klass I (EU-moped, 45 km/h) är tillåten på motorvägens vägren."
+    ],
+    "correctIndex": 0,
+    "explanation": "På motorväg och motortrafikled är det förbjudet att vända, backa, stanna eller parkera. Endast motorfordon konstruerade för minst 40 km/h får trafikera vägen – men mopeder (även klass I) är uttryckligen förbjudna.",
+    "lawRef": "Trafikförordningen (1998:1276) 9 kap. 1 § (trafik på motorväg)."
+  },
+  {
+    "id": "vm-012",
+    "category": "trafiksakerhet",
+    "level": "medel",
+    "sceneId": "sign-children",
+    "question": "Varför krävs extra låg fart och god sidomarginal när du passerar vägmärket Varning för barn?",
+    "options": [
+      "Märket sänker automatiskt den lagliga hastighetsgränsen till 20 km/h.",
+      "Barn är impulsiva, syns sämre bakom bilar och har svårt att bedöma bilars fart och avstånd.",
+      "Märket innebär att det är förbjudet att köra motordrivna fordon under skoltid.",
+      "Du måste alltid tuta kort för att uppmärksamma barn längs trottoaren."
+    ],
+    "correctIndex": 1,
+    "explanation": "Yngre barn styrs av lek och impulser i stunden och har ännu inte färdigutvecklad syn, hörselriktning eller förmåga att bedöma hur snabbt en bil närmar sig.",
+    "lawRef": "Vägmärkesförordningen (2007:90) 2 kap. 5 § (märke A22) samt Trafikförordningen (1998:1276) 3 kap. 14-15 §§."
+  },
+  {
+    "id": "vm-013",
+    "category": "trafiksakerhet",
+    "level": "medel",
+    "sceneId": "sign-roadworks",
+    "question": "Vid ett vägarbete finns tillfälliga gula vägmarkeringar målade på asfalten samtidigt som de vanliga vita linjerna syns kvar. Vilka linjer ska du följa?",
+    "options": [
+      "De vita linjerna gäller alltid framför tillfälliga markeringar.",
+      "Du får själv välja det spår som ser rakast ut genom arbetsområdet.",
+      "De gula vägmarkeringarna gäller framför de ordinarie vita markeringarna.",
+      "Gula linjer på körbanan betyder bara parkeringsförbud."
+    ],
+    "correctIndex": 2,
+    "explanation": "När tillfälliga gula vägmarkeringar används samtidigt med ordinarie vita markeringar (till exempel vid vägarbete) gäller alltid de gula markeringarna framför de vita.",
+    "lawRef": "Vägmärkesförordningen (2007:90) 4 kap. 10 § (gul vägmarkering gäller framför vit markering)."
+  },
+  {
+    "id": "vm-014",
+    "category": "trafikregler",
+    "level": "prov",
+    "sceneId": "sign-priority-oncoming",
+    "question": "Du närmar dig ett smalt vägavsnitt med ett runt vägmärke där pilen i din färdriktning är röd och den mötande pilen är svart. Samtidigt ser du en mötande bil. Vad gäller?",
+    "options": [
+      "Du har väjningsplikt och ska släppa fram den mötande bilen om ni inte kan mötas fritt.",
+      "Den mötande bilen har väjningsplikt eftersom din pil är rödmarkerad.",
+      "Största fordonet har alltid företräde genom passagen.",
+      "Ni ska båda köra in samtidigt i krypfart."
+    ],
+    "correctIndex": 0,
+    "explanation": "Märke B6 (Väjningsplikt mot mötande trafik) har en röd pil i din körriktning – en bra minnesregel är att röd pil betyder vänta/väj om båda fordonen inte kan mötas säkert.",
+    "lawRef": "Vägmärkesförordningen (2007:90) 2 kap. 7 § (märke B6 Väjningsplikt mot mötande trafik)."
+  },
+  {
+    "id": "vm-015",
+    "category": "trafikregler",
+    "level": "prov",
+    "sceneId": "sign-parking-times",
+    "question": "Under ett P-märke sitter tre tilläggstavlor med klockslag: 9-18 i vit text, (9-15) inom parentes och 9-15 i röd text. Vilka dagar gäller tiderna inom parentes (9-15)?",
+    "options": [
+      "Alla söndagar och röda helgdagar.",
+      "Vanliga helgfria vardagar måndag till fredag.",
+      "Endast under semesterperioden juni till augusti.",
+      "Vardag före söndag och helgdag (till exempel lördagar, julafton och midsommarafton)."
+    ],
+    "correctIndex": 3,
+    "explanation": "På tilläggstavlor avser vita siffror utan parentes vardag utom dag före sön- och helgdag (oftast mån-fre), siffror inom parentes avser vardag före sön- och helgdag (oftast lördag), och röda siffror avser söndag och helgdag.",
+    "lawRef": "Vägmärkesförordningen (2007:90) 2 kap. 29 § (tidsangivelser på tilläggstavlor)."
+  }
+]
