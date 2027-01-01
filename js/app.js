@@ -1,9 +1,10 @@
 /* =========================================================
-   GRON SIGNAL - HUVUDAPP, MJUK ANIMERING & SMART NAVIGERING
-   (js/app.js)
-   - Inga "Steg 1, Steg 2, Steg 3" i rost eller text
-   - Fixad knapplogik vid 1 fraga & pa sista svaret i genomgang
-   - Tydlig nedtoning av lasa/inaktiva knappar
+   GRON SIGNAL - HUVUDAPP, INFO-BUBBLOR, FRAGEUPPLASNING & ANIMERING
+   (js/app.js?v=4)
+   - ⓘ-bubblor som fungerar bade med muspekare (dator) & tryck (mobil)
+   - 🔊 Lyssna pa fraga + svarsalternativ A-D med visuell markering
+   - Smartare val av svensk rost + lugnare tempo
+   - Automatisk visuell uppspelning av rorlig trafikscen direkt efter svar
    ========================================================= */
 
 (function () {
@@ -72,7 +73,7 @@
       captions: [
         { at: 0.0, text: "Röd bil lämnar en parkeringsplats – här gäller utfartsregeln." },
         { at: 0.22, text: "Röd bil stannar före utfarten och lämnar dig fri väg på gatan." },
-        { at: 0.55, text: "När du passerat rullar röd bil ut bakom dig." }
+        { at: 0.56, text: "När du passerat rullar röd bil ut bakom dig." }
       ]
     },
     {
@@ -91,11 +92,11 @@
       correctIndex: 1,
       explanation: "På vägar med högsta tillåtna hastighet 50 km/h eller lägre ska du sakta ner och vid behov stanna så att bussen kan lämna hållplatsen. (På 60-väg eller högre har bussen väjningsplikt.)",
       lawRef: "Trafikförordningen (1998:1276) 3 kap. 45 § (företräde för buss vid hållplats på väg med högst 50 km/h).",
-      voiceScript: "Eftersom hastighetsgränsen är 50 bromsar du mjukt in när bussen blinkar ut från hållplatsen, så att den tryggt kan rulla in i körfältet framför dig.",
+      voiceScript: "Eftersom hastighetsgränsen är femtio bromsar du mjukt in när bussen blinkar ut från hållplatsen, så att den tryggt kan rulla in i körfältet framför dig.",
       captions: [
         { at: 0.0, text: "På 50-väg har bussen företräde ut från hållplatsen när den blinkar." },
         { at: 0.26, text: "Du saktar in i god tid och ger bussen fri plats." },
-        { at: 0.66, text: "Bussen rullar ut i körfältet och du följer lugnt efter." }
+        { at: 0.68, text: "Bussen rullar ut i körfältet och du följer lugnt efter." }
       ]
     },
     {
@@ -117,7 +118,7 @@
       voiceScript: "Du väntar före väjningslinjen tills den vita bilen inne i rondellen har passerat. Sedan följer du cirkulationen och blinkar höger när du ska köra ut.",
       captions: [
         { at: 0.0, text: "Väj före hajtänderna för den vita bilen som redan är i rondellen." },
-        { at: 0.35, text: "När det är fritt från vänster rullar du mjukt in i cirkulationen." },
+        { at: 0.31, text: "När det är fritt från vänster rullar du mjukt in i cirkulationen." },
         { at: 0.56, text: "Blinka höger efter första utfarten för att visa att du kör ut." }
       ]
     },
@@ -137,10 +138,10 @@
       correctIndex: 2,
       explanation: "När farten tredubblas (från 30 till 90 km/h, alltså 3 gånger högre fart) ökar bromssträckan med 3 × 3 = 9 gånger. Reaktionssträckan blir 3 gånger längre.",
       lawRef: "Trafikförordningen (1998:1276) 3 kap. 14 § (anpassa farten så att du kan stanna framför varje förutsebart hinder).",
-      voiceScript: "När farten tredubblas från 30 till 90 ökar rörelseenergin nio gånger. Bilen i 30 stannar på drygt fyra meter, medan bilen i 90 behöver över fyrtio meter.",
+      voiceScript: "När farten tredubblas från trettio till nittio ökar rörelseenergin nio gånger. Bilen i trettio stannar på drygt fyra meter, medan bilen i nittio behöver över fyrtio meter.",
       captions: [
         { at: 0.0, text: "Båda bilarna börjar bromsa vid den gula linjen." },
-        { at: 0.38, text: " Vid 30 km/h stannar bilen redan efter ca 4,5 meter." },
+        { at: 0.38, text: "Vid 30 km/h stannar bilen redan efter ca 4,5 meter." },
         { at: 0.65, text: "Vid 90 km/h (3× farten) blir bromssträckan 3 × 3 = 9 gånger längre!" }
       ]
     },
@@ -149,7 +150,6 @@
       category: "trafiksakerhet",
       level: "grund",
       sceneId: "sign-wildlife",
-      animDuration: 7600,
       question: "När på dygnet är risken för viltolyckor med älg och rådjur som störst, och hur minskar du risken bäst?",
       options: [
         "Mitt på dagen – håll dig nära mittlinjen i full fart.",
@@ -159,13 +159,7 @@
       ],
       correctIndex: 1,
       explanation: "Älg och rådjur rör sig mest i gryning och skymning. Sänkt fart och en rörlig, bred blick mot skogsbryn och diken ger dig tid att stanna – och tänk på att fler djur ofta följer efter.",
-      lawRef: "Vägmärkesförordningen (2007:90) 2 kap. 5 § (A19 Varning för djur) samt Trafikförordningen 3 kap. 14–15 §§.",
-      voiceScript: "I gryning och skymning rör sig viltet som mest. Med sänkt fart och en bred blick mot skogsbrynen ser du älgen tidigt och hinner stanna lugnt.",
-      captions: [
-        { at: 0.0, text: "I gryning och skymning söker älg och rådjur föda nära vägen." },
-        { at: 0.25, text: "Sänkt fart och bred blick mot dikena gör att du hinner bromsa mjukt." },
-        { at: 0.58, text: "Bilen står stilla med god marginal medan älgen passerar." }
-      ]
+      lawRef: "Vägmärkesförordningen (2007:90) 2 kap. 5 § (A19 Varning för djur) samt Trafikförordningen 3 kap. 14–15 §§."
     },
     {
       id: "fo-001",
@@ -204,7 +198,6 @@
       category: "miljo",
       level: "grund",
       sceneId: "sign-eco",
-      animDuration: 7400,
       question: "Du ser långt fram att trafikljuset slår om till rött. Hur saktar du in för att spara mest bränsle i en modern bil?",
       options: [
         "Tryck ner kopplingen direkt och rulla i friläge fram till ljuset.",
@@ -214,12 +207,7 @@
       ],
       correctIndex: 1,
       explanation: "När du släpper gasen med växeln ilagd (motorbromsar) stängs bränsletillförseln av helt – 0,0 liter/mil. I friläge drar motorn däremot bränsle på tomgång.",
-      lawRef: "Kursplan för B-körkort (TSFS 2011:20) område Miljö (planerad körning och motorbromsning).",
-      voiceScript: "Släpper du gasen tidigt med växeln kvar i stängs bränslet av helt under motorbromsningen, och ofta hinner ljuset slå om till grönt innan du behöver stanna.",
-      captions: [
-        { at: 0.0, text: "Släpp gasen tidigt med växeln i – då drar motorn 0,00 L/mil." },
-        { at: 0.68, text: "Ljuset hinner slå om till grönt så du rullar vidare utan stopp." }
-      ]
+      lawRef: "Kursplan för B-körkort (TSFS 2011:20) område Miljö (planerad körning och motorbromsning)."
     },
     {
       id: "pe-001",
@@ -250,16 +238,19 @@
   var exitExamArmedUntil = 0;
 
   var inlineWb = { active: false, question: null, playing: false, audioOn: true, finished: false };
-  var inlineSpeakingId = null;
+  var speechToken = 0;
+  var activeSpeechMode = ""; // "" | "question" | "explanation" | "wb"
 
   function injectStyles() {
-    if (document.getElementById("gs-v3-styles")) return;
+    if (document.getElementById("gs-v4-styles")) return;
     var st = document.createElement("style");
-    st.id = "gs-v3-styles";
+    st.id = "gs-v4-styles";
     st.textContent =
       ".btn:disabled,.inline-wb-btn:disabled{opacity:0.38;cursor:not-allowed;pointer-events:none}" +
       ".option-card.is-selected{background:var(--blue-soft);border-color:var(--blue)}" +
       ".option-card.is-selected .option-letter{background:var(--blue);border-color:var(--blue);color:#fff}" +
+      ".option-card.is-reading{border-color:#f59e0b;background:#fffbeb;box-shadow:0 0 0 2px rgba(245,158,11,0.22)}" +
+      ".option-card.is-reading .option-letter{background:#f59e0b;border-color:#f59e0b;color:#fff}" +
       ".option-result-tag{margin-left:auto;flex:0 0 auto;font-size:0.74rem;font-weight:800;padding:3px 8px;border-radius:999px;white-space:nowrap}" +
       ".tag-correct{background:#0d7a5f;color:#fff}.tag-wrong{background:#dc2626;color:#fff}" +
       ".law-box{margin-top:10px;padding:10px 12px;border-radius:10px;background:#eef6ff;border-left:4px solid #2563eb;font-size:0.84rem;color:#1e3a8a;line-height:1.45}" +
@@ -268,9 +259,14 @@
       ".explain-actions .btn-whiteboard{margin-top:0;flex:1 1 210px;width:auto}" +
       ".btn-audio-read{background:#fff;border:1.5px solid var(--border-strong);color:var(--text-main)}" +
       ".btn-audio-read.is-speaking{background:var(--warn-soft);border-color:#f59e0b;color:var(--warn)}" +
-      ".study-visual-zone{flex-direction:column;gap:8px}" +
-      ".study-visual-zone.has-player{height:auto;min-height:270px;max-height:48dvh}" +
+      ".question-listen-row{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}" +
+      ".btn-listen-q{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:999px;border:1.5px solid var(--border-strong);background:var(--bg-subtle);font-size:0.8rem;font-weight:700;color:var(--text-secondary);transition:all 0.14s ease}" +
+      ".btn-listen-q:hover{border-color:var(--brand);color:var(--brand);background:#f4fbf8}" +
+      ".btn-listen-q.is-speaking{background:var(--warn-soft);border-color:#f59e0b;color:var(--warn)}" +
+      ".study-visual-zone{position:relative;flex-direction:column;gap:8px}" +
+      ".study-visual-zone.has-player{height:auto;min-height:275px;max-height:49dvh}" +
       "@media(min-width:900px){.study-visual-zone.has-player{max-height:none}}" +
+      ".stage-anim-badge{position:absolute;top:12px;left:14px;z-index:5;background:rgba(15,23,42,0.86);border:1px solid #334155;color:#fde68a;font-size:0.73rem;font-weight:700;padding:4px 10px;border-radius:999px;pointer-events:none}" +
       ".inline-wb-bar{width:100%;max-width:720px;background:#1e293b;border:1px solid #334155;border-radius:12px;padding:9px 12px;color:#f8fafc}" +
       ".inline-wb-caption{margin:0 0 7px;font-size:0.85rem;line-height:1.35;color:#fde68a;font-weight:600;min-height:1.25em}" +
       ".inline-wb-progress{width:100%;height:5px;background:#0f172a;border-radius:999px;overflow:hidden;margin-bottom:8px}" +
@@ -280,6 +276,13 @@
       ".inline-wb-btn.is-active{background:var(--brand);border-color:var(--brand-bright);color:#fff}" +
       ".level-help-line{width:100%;font-size:0.82rem;color:var(--text-muted);margin:6px 0 12px}" +
       ".chip-btn.is-locked{opacity:0.72;border-style:dashed}" +
+      ".info-tip-btn{display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;margin-left:4px;border-radius:50%;border:1px solid var(--border-strong);background:#fff;color:var(--brand);font-size:0.76rem;font-weight:800;line-height:1;vertical-align:middle;padding:0}" +
+      ".info-tip-btn:hover{background:var(--brand);color:#fff;border-color:var(--brand)}" +
+      ".info-tip-pill{display:inline-flex;align-items:center;gap:4px;padding:5px 11px;border-radius:999px;border:1px dashed var(--brand);background:var(--brand-soft);color:var(--brand);font-size:0.79rem;font-weight:700}" +
+      ".gs-popover{position:fixed;z-index:150;width:min(320px,calc(100vw - 24px));background:#0f172a;color:#f8fafc;border:1px solid #334155;border-radius:14px;padding:12px 14px;box-shadow:0 16px 36px rgba(15,23,42,0.35);font-size:0.84rem;line-height:1.45}" +
+      ".gs-popover-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:4px}" +
+      ".gs-popover-title{font-weight:800;color:#6ee7b7;font-size:0.85rem}" +
+      ".gs-popover-close{background:none;border:none;color:#94a3b8;font-size:0.95rem;padding:2px 4px;line-height:1}" +
       ".overview-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(44px,1fr));gap:8px;margin:14px 0}" +
       ".ov-tile{position:relative;height:42px;border-radius:10px;border:1.5px solid var(--border-strong);background:#fff;font-weight:800;font-size:0.86rem;display:flex;align-items:center;justify-content:center}" +
       ".ov-tile.is-answered{background:var(--blue-soft);border-color:var(--blue);color:var(--blue)}" +
@@ -295,7 +298,94 @@
   }
 
   // =========================================================
-  // LJUD & NATURLIG SVENSK ROST (UTAN "STEG 1, STEG 2")
+  // ⓘ INFO-BUBBLOR (MUSPEKARE PA DATOR + TRYCK PA MOBIL)
+  // =========================================================
+  function initInfoTooltips() {
+    var pop = document.createElement("div");
+    pop.id = "gs-info-popover";
+    pop.className = "gs-popover hidden";
+    pop.setAttribute("role", "tooltip");
+    pop.innerHTML =
+      '<div class="gs-popover-head">' +
+        '<span id="gs-pop-title" class="gs-popover-title"></span>' +
+        '<button type="button" id="gs-pop-close" class="gs-popover-close" aria-label="Stäng">✕</button>' +
+      "</div>" +
+      '<div id="gs-pop-body"></div>';
+    document.body.appendChild(pop);
+
+    var pinnedBtn = null;
+
+    function hidePop() {
+      pinnedBtn = null;
+      pop.classList.add("hidden");
+    }
+
+    function showPopFor(btn) {
+      var title = btn.getAttribute("data-tip-title") || "Förklaring";
+      var body = btn.getAttribute("data-tip") || "";
+      document.getElementById("gs-pop-title").textContent = title;
+      document.getElementById("gs-pop-body").textContent = body;
+      pop.classList.remove("hidden");
+
+      var rect = btn.getBoundingClientRect();
+      var pw = pop.offsetWidth || 300;
+      var ph = pop.offsetHeight || 110;
+      var left = rect.left + rect.width / 2 - pw / 2;
+      left = Math.max(12, Math.min(window.innerWidth - pw - 12, left));
+
+      var top = rect.bottom + 8;
+      if (top + ph > window.innerHeight - 12) {
+        top = Math.max(12, rect.top - ph - 8);
+      }
+      pop.style.left = left + "px";
+      pop.style.top = top + "px";
+    }
+
+    document.getElementById("gs-pop-close").addEventListener("click", function (e) {
+      e.stopPropagation();
+      hidePop();
+    });
+
+    document.addEventListener("click", function (e) {
+      var tipBtn = e.target.closest("[data-tip]");
+      if (tipBtn) {
+        e.preventDefault();
+        e.stopPropagation();
+        if (pinnedBtn === tipBtn) {
+          hidePop();
+        } else {
+          pinnedBtn = tipBtn;
+          showPopFor(tipBtn);
+        }
+        return;
+      }
+      if (!e.target.closest("#gs-info-popover")) {
+        hidePop();
+      }
+    });
+
+    document.addEventListener("mouseover", function (e) {
+      if (pinnedBtn) return;
+      if (!window.matchMedia || !window.matchMedia("(hover: hover)").matches) return;
+      var tipBtn = e.target.closest("[data-tip]");
+      if (tipBtn) showPopFor(tipBtn);
+    });
+
+    document.addEventListener("mouseout", function (e) {
+      if (pinnedBtn) return;
+      var tipBtn = e.target.closest("[data-tip]");
+      if (tipBtn && !tipBtn.contains(e.relatedTarget)) {
+        pop.classList.add("hidden");
+      }
+    });
+
+    window.addEventListener("scroll", function () {
+      if (!pop.classList.contains("hidden")) hidePop();
+    }, { passive: true });
+  }
+
+  // =========================================================
+  // FORBATTRAD SVENSK ROSTMOTOR + FRAGE- & SVARSUPPLASNING
   // =========================================================
   function playTone(ok) {
     try {
@@ -318,53 +408,175 @@
     } catch (e) {}
   }
 
+  function pickBestSwedishVoice() {
+    if (!("speechSynthesis" in window)) return null;
+    var voices = window.speechSynthesis.getVoices() || [];
+    var best = null;
+    var bestScore = -999;
+
+    for (var i = 0; i < voices.length; i += 1) {
+      var v = voices[i];
+      var lang = (v.lang || "").toLowerCase();
+      if (lang.indexOf("sv") !== 0) continue;
+
+      var name = (v.name || "").toLowerCase();
+      var score = 10;
+      if (lang === "sv-se" || lang === "sv_se") score += 5;
+      if (name.indexOf("natural") !== -1 || name.indexOf("neural") !== -1 || name.indexOf("online") !== -1) score += 45;
+      if (name.indexOf("enhanced") !== -1 || name.indexOf("premium") !== -1) score += 35;
+      if (name.indexOf("sofie") !== -1 || name.indexOf("mattias") !== -1 || name.indexOf("hillevi") !== -1) score += 28;
+      if (name.indexOf("alva") !== -1 || name.indexOf("klara") !== -1 || name.indexOf("google") !== -1) score += 22;
+      if (name.indexOf("espeak") !== -1 || name.indexOf("compact") !== -1) score -= 20;
+
+      if (score > bestScore) {
+        bestScore = score;
+        best = v;
+      }
+    }
+    return best;
+  }
+
+  if ("speechSynthesis" in window) {
+    window.speechSynthesis.getVoices();
+    if (typeof window.speechSynthesis.onvoiceschanged !== "undefined") {
+      window.speechSynthesis.onvoiceschanged = function () {
+        window.speechSynthesis.getVoices();
+      };
+    }
+  }
+
+  function clearReadingHighlights() {
+    document.querySelectorAll(".option-card.is-reading").forEach(function (c) {
+      c.classList.remove("is-reading");
+    });
+    var qBtn = document.getElementById("btn-listen-question");
+    if (qBtn) {
+      qBtn.classList.remove("is-speaking");
+      qBtn.textContent = "🔊 Lyssna på fråga & svar";
+    }
+    var expBtn = document.getElementById("btn-speak-exp");
+    if (expBtn) {
+      expBtn.classList.remove("is-speaking");
+      expBtn.textContent = "🔊 Läs upp förklaring";
+    }
+  }
+
   function stopSpeech() {
-    inlineSpeakingId = null;
+    speechToken += 1;
+    activeSpeechMode = "";
     if ("speechSynthesis" in window) {
       try { window.speechSynthesis.cancel(); } catch (e) {}
     }
-    document.querySelectorAll(".btn-audio-read").forEach(function (b) {
-      b.classList.remove("is-speaking");
-      b.textContent = "🔊 Läs upp";
-    });
+    clearReadingHighlights();
   }
 
-  function speakSwedish(text, onDone) {
+  function cleanTextForSpeech(raw) {
+    return String(raw || "")
+      .replace(/km\/h/g, "kilometer i timmen")
+      .replace(/L\/mil/g, "liter per mil")
+      .replace(/mg\/l/g, "milligram per liter")
+      .replace(/1:a/g, "första")
+      .replace(/2:a/g, "andra")
+      .replace(/×/g, " gånger ")
+      .replace(/‰/g, " promille ");
+  }
+
+  function speakSingleSegment(text, myToken, onDone) {
     if (!("speechSynthesis" in window) || !text) {
-      if (onDone) setTimeout(onDone, 2500);
+      if (onDone) setTimeout(onDone, 1200);
       return;
     }
+    var spoken = cleanTextForSpeech(text);
     try {
-      window.speechSynthesis.cancel();
-      window.speechSynthesis.resume();
+      var u = new SpeechSynthesisUtterance(spoken);
+      var bestVoice = pickBestSwedishVoice();
+      if (bestVoice) u.voice = bestVoice;
+      u.lang = "sv-SE";
+      u.rate = 0.93;
+      u.pitch = 1.0;
+
+      var finished = false;
+      function done() {
+        if (finished) return;
+        finished = true;
+        if (speechToken === myToken && onDone) onDone();
+      }
+      u.onend = done;
+      u.onerror = done;
+      setTimeout(done, Math.max(2600, Math.min(14000, spoken.length * 80)));
+      window.speechSynthesis.speak(u);
+    } catch (e) {
+      if (onDone) setTimeout(onDone, 1500);
+    }
+  }
+
+  function speakSegmentsQueue(segments, modeName) {
+    stopSpeech();
+    var myToken = (speechToken += 1);
+    activeSpeechMode = modeName;
+
+    try {
+      if ("speechSynthesis" in window) window.speechSynthesis.resume();
     } catch (e) {}
 
-    setTimeout(function () {
-      try {
-        var u = new SpeechSynthesisUtterance(text);
-        var voices = window.speechSynthesis.getVoices() || [];
-        for (var i = 0; i < voices.length; i += 1) {
-          if (voices[i].lang && voices[i].lang.toLowerCase().indexOf("sv") === 0) {
-            u.voice = voices[i];
-            break;
-          }
-        }
-        u.lang = "sv-SE";
-        u.rate = 0.98;
-        var done = false;
-        function fin() {
-          if (done) return;
-          done = true;
-          if (onDone) onDone();
-        }
-        u.onend = fin;
-        u.onerror = fin;
-        setTimeout(fin, Math.max(3500, Math.min(14000, text.length * 75)));
-        window.speechSynthesis.speak(u);
-      } catch (e) {
-        if (onDone) setTimeout(onDone, 2500);
+    var idx = 0;
+    function nextSeg() {
+      if (speechToken !== myToken) return;
+      if (idx >= segments.length) {
+        stopSpeech();
+        return;
       }
-    }, 45);
+      var seg = segments[idx];
+      idx += 1;
+      if (seg.onStart) seg.onStart();
+      speakSingleSegment(seg.text, myToken, function () {
+        if (speechToken !== myToken) return;
+        setTimeout(nextSeg, 200);
+      });
+    }
+
+    setTimeout(nextSeg, 50);
+  }
+
+  function toggleListenQuestionAndOptions(item) {
+    if (activeSpeechMode === "question") {
+      stopSpeech();
+      return;
+    }
+    // Om rorlig forklaring talar, tysta den
+    if (inlineWb.playing && inlineWb.audioOn) {
+      stopSpeech();
+    }
+
+    var q = item.question;
+    var cards = document.querySelectorAll("#options-list .option-card");
+    var qBtn = document.getElementById("btn-listen-question");
+
+    var segs = [
+      {
+        text: q.question,
+        onStart: function () {
+          if (qBtn) {
+            qBtn.classList.add("is-speaking");
+            qBtn.textContent = "⏹ Stoppa uppläsning";
+          }
+          cards.forEach(function (c) { c.classList.remove("is-reading"); });
+        }
+      }
+    ];
+
+    item.optionOrder.forEach(function (canIdx, dispIdx) {
+      segs.push({
+        text: "Alternativ " + LETTERS[dispIdx] + ". " + q.options[canIdx],
+        onStart: function () {
+          cards.forEach(function (c, i) {
+            c.classList.toggle("is-reading", i === dispIdx);
+          });
+        }
+      });
+    });
+
+    speakSegmentsQueue(segs, "question");
   }
 
   function showToast(msg) {
@@ -392,12 +604,26 @@
   }
 
   // =========================================================
-  // KONTINUERLIG RORLIG FORKLARING DIREKT I BILDRUTAN
+  // RORLIG FORKLARING DIREKT I BILDRUTAN
   // =========================================================
+  function updateStageAnimBadge(showBadge) {
+    var vz = document.querySelector(".study-visual-zone");
+    if (!vz) return;
+    var old = document.getElementById("stage-anim-badge");
+    if (old) old.remove();
+    if (showBadge) {
+      var b = document.createElement("div");
+      b.id = "stage-anim-badge";
+      b.className = "stage-anim-badge";
+      b.textContent = "▶ Rörlig förklaring efter svar";
+      vz.appendChild(b);
+    }
+  }
+
   function stopInlineWb(hideBar) {
     inlineWb.playing = false;
     if (window.Whiteboard) window.Whiteboard.pauseContinuous();
-    stopSpeech();
+    if (activeSpeechMode === "wb") stopSpeech();
     if (hideBar) {
       inlineWb.active = false;
       inlineWb.finished = false;
@@ -418,7 +644,8 @@
     return chosen;
   }
 
-  function launchContinuousPlayback(q, restartFromZero) {
+  function launchContinuousPlayback(q, restartFromZero, speakNow) {
+    updateStageAnimBadge(false);
     inlineWb.playing = true;
     inlineWb.finished = false;
     var playBtn = document.getElementById("iwb-play");
@@ -427,8 +654,8 @@
       playBtn.classList.add("is-active");
     }
 
-    if (inlineWb.audioOn && (restartFromZero || window.Whiteboard.getProgress() < 0.08)) {
-      speakSwedish(q.voiceScript || q.explanation);
+    if (speakNow && inlineWb.audioOn) {
+      speakSegmentsQueue([{ text: q.voiceScript || q.explanation }], "wb");
     }
 
     window.Whiteboard.playContinuous(
@@ -456,11 +683,16 @@
     );
   }
 
-  function startInlineWhiteboard(q) {
-    if (!window.Whiteboard || !window.Whiteboard.hasAnimation(q.sceneId)) return;
+  function startInlineWhiteboard(q, withVoice) {
+    if (!window.Whiteboard || typeof window.Whiteboard.hasAnimation !== "function" || !window.Whiteboard.hasAnimation(q.sceneId)) {
+      return;
+    }
     stopInlineWb(true);
     inlineWb.active = true;
     inlineWb.question = q;
+    if (typeof withVoice === "boolean") {
+      inlineWb.audioOn = withVoice;
+    }
 
     var vz = document.querySelector(".study-visual-zone");
     vz.classList.add("has-player");
@@ -486,7 +718,7 @@
           pBtn.classList.remove("is-active");
         }
       } else {
-        launchContinuousPlayback(q, inlineWb.finished);
+        launchContinuousPlayback(q, inlineWb.finished, inlineWb.audioOn);
       }
     });
 
@@ -494,13 +726,13 @@
       inlineWb.audioOn = !inlineWb.audioOn;
       document.getElementById("iwb-audio").textContent = inlineWb.audioOn ? "🔊 Röst: På" : "🔇 Röst: Av";
       if (!inlineWb.audioOn) {
-        stopSpeech();
-      } else if (inlineWb.playing) {
-        speakSwedish(q.voiceScript || q.explanation);
+        if (activeSpeechMode === "wb") stopSpeech();
+      } else {
+        speakSegmentsQueue([{ text: q.voiceScript || q.explanation }], "wb");
       }
     });
 
-    launchContinuousPlayback(q, true);
+    launchContinuousPlayback(q, true, Boolean(withVoice));
   }
 
   // =========================================================
@@ -591,15 +823,15 @@
     if (summary.readyGreenCount > 0) {
       banner.classList.remove("hidden");
       document.getElementById("daily-review-title").textContent =
-        summary.readyGreenCount + " gula frågor är redo att bli Grön Signal idag!";
-      document.getElementById("daily-review-sub").textContent = "Vilotiden är klar – svara rätt nu så blir de gröna (2/2).";
+        summary.readyGreenCount + " gula frågor (1/2) är redo att bli Grön Signal idag!";
+      document.getElementById("daily-review-sub").textContent = "Vilotiden är klar – svara rätt nu så blir de 2/2 Grön Signal.";
       rBtn.classList.remove("hidden");
     } else if (summary.restingYellowCount > 0) {
       banner.classList.remove("hidden");
       document.getElementById("daily-review-title").textContent =
         summary.restingYellowCount + " gula frågor (1/2) vilar just nu";
       document.getElementById("daily-review-sub").textContent =
-        "Hjärnan sparar reglerna i sömnen. Kom tillbaka imorgon för att göra dem gröna.";
+        "Hjärnan sparar reglerna i sömnen. Kom tillbaka imorgon för att göra dem 2/2 gröna.";
       rBtn.classList.add("hidden");
     } else {
       banner.classList.add("hidden");
@@ -655,14 +887,16 @@
 
     listEl.innerHTML = filtered.map(function (q) {
       var r = window.GronStorage.getQuestionRecord(q.id);
+      var hasAnim = window.Whiteboard && window.Whiteboard.hasAnimation(q.sceneId);
       var dot = r.status === "mastered" ? "dot-green" : r.status === "learning" ? "dot-yellow" : r.status === "wrong" ? "dot-red" : "dot-neutral";
       var label = r.status === "mastered" ? "Grön (2/2)" : r.status === "learning" ? "På väg (1/2)" : r.status === "wrong" ? "Felsvar" : "Flaggad";
       return (
         '<button type="button" class="review-item" data-qid="' + q.id + '">' +
           '<div style="min-width:0;">' +
-            '<div style="display:flex;align-items:center;gap:8px;margin-bottom:4px;">' +
+            '<div style="display:flex;align-items:center;gap:8px;margin-bottom:4px;flex-wrap:wrap;">' +
               '<span class="status-dot ' + dot + '"></span>' +
               '<strong style="font-size:0.84rem;">' + (CATEGORY_META[q.category] || { short: q.category }).short + "</strong>" +
+              (hasAnim ? '<span class="meta-pill">▶ Rörlig scen</span>' : "") +
               (r.flagged ? '<span class="meta-pill meta-neutral">⚑ Flaggad</span>' : "") +
             "</div>" +
             '<div style="font-size:0.9rem;color:var(--text-secondary);">' + q.question + "</div>" +
@@ -722,6 +956,7 @@
   }
 
   function switchView(name) {
+    stopSpeech();
     stopInlineWb(true);
     var isStudy = name === "study";
     document.body.classList.toggle("in-study-mode", isStudy);
@@ -738,9 +973,6 @@
     }
   }
 
-  // =========================================================
-  // FRAGEURVAL
-  // =========================================================
   function buildQueue(categoryKey, limit) {
     var summary = window.GronStorage.getSummary(questionBank);
     var pool = categoryKey
@@ -771,25 +1003,8 @@
   }
 
   // =========================================================
-  // PLUGGVY, PROVOVERSIKT & SMART EFTERGRANSKNING
+  // PLUGGVY, LYSSNA-KNAPP, PROVOVERSIKT & EFTERGRANSKNING
   // =========================================================
-  function ensureOverviewTopButton() {
-    var right = document.querySelector(".study-topbar-right");
-    if (!right || document.getElementById("btn-exam-overview")) return;
-    var btn = document.createElement("button");
-    btn.type = "button";
-    btn.id = "btn-exam-overview";
-    btn.className = "topbar-pill-btn hidden";
-    btn.textContent = "☷ Provöversikt";
-    btn.addEventListener("click", function () {
-      if (session && session.mode === "exam" && !session.finished) {
-        session.showingOverview = !session.showingOverview;
-        renderStudyScreen();
-      }
-    });
-    right.insertBefore(btn, right.firstChild);
-  }
-
   function startSession(cfg) {
     if (!cfg.questions || cfg.questions.length === 0) {
       showToast("Inga frågor matchar ditt val just nu.");
@@ -813,7 +1028,7 @@
 
     switchView("study");
     startTimer();
-    renderStudyScreen();
+    renderStudyScreen(false);
   }
 
   function formatClock(sec) {
@@ -893,34 +1108,36 @@
       b.addEventListener("click", function () {
         session.index = Number(b.getAttribute("data-jump"));
         session.showingOverview = false;
-        renderStudyScreen();
+        renderStudyScreen(false);
       });
     });
     document.getElementById("btn-back-to-q").addEventListener("click", function () {
       session.showingOverview = false;
-      renderStudyScreen();
+      renderStudyScreen(false);
     });
     document.getElementById("btn-submit-exam-now").addEventListener("click", function () {
       finalizeSession(false);
     });
   }
 
-  function renderStudyScreen() {
+  function renderStudyScreen(autoPlayVisualNow) {
     if (!session) return;
+    stopSpeech();
     stopInlineWb(true);
-    ensureOverviewTopButton();
 
     var ovBtn = document.getElementById("btn-exam-overview");
-    if (session.mode === "exam" && !session.finished) {
-      var ansCnt = session.items.filter(function (x) { return x.chosenCanonical !== null; }).length;
-      ovBtn.classList.remove("hidden");
-      ovBtn.textContent = "☷ Översikt (" + ansCnt + "/" + session.items.length + ")";
-    } else {
-      ovBtn.classList.add("hidden");
+    if (ovBtn) {
+      if (session.mode === "exam" && !session.finished) {
+        var ansCnt = session.items.filter(function (x) { return x.chosenCanonical !== null; }).length;
+        ovBtn.classList.remove("hidden");
+        ovBtn.textContent = "☷ Översikt (" + ansCnt + "/" + session.items.length + ")";
+      } else {
+        ovBtn.classList.add("hidden");
+      }
     }
 
     var contentZone = document.getElementById("study-content-zone");
-    contentZone.scrollTop = 0;
+    if (!autoPlayVisualNow) contentZone.scrollTop = 0;
     var inner = contentZone.querySelector(".study-content-inner");
 
     var item = session.items[session.index];
@@ -928,6 +1145,12 @@
     var rec = window.GronStorage.getQuestionRecord(q.id);
     var totalItems = session.items.length;
     var isLastItem = session.index === totalItems - 1;
+    var hasAnim = Boolean(
+      window.Whiteboard &&
+      typeof window.Whiteboard.hasAnimation === "function" &&
+      window.Whiteboard.hasAnimation(q.sceneId)
+    );
+    var showFacit = session.finished || (session.mode === "training" && item.answered);
 
     document.getElementById("study-progress-text").textContent =
       (session.finished ? "Granska svar " : "Fråga ") + (session.index + 1) + " av " + totalItems;
@@ -938,15 +1161,14 @@
     document.getElementById("btn-flag-question").setAttribute("aria-pressed", rec.flagged ? "true" : "false");
 
     window.Whiteboard.renderStatic(document.getElementById("question-visual-stage"), q.sceneId);
+    updateStageAnimBadge(hasAnim && !showFacit && session.mode === "training");
 
     if (session.mode === "exam" && !session.finished && session.showingOverview) {
       renderExamOverviewPanel(inner);
       return;
     }
 
-    var showFacit = session.finished || (session.mode === "training" && item.answered);
     var isCorrect = item.chosenCanonical === q.correctIndex;
-    var hasAnim = window.Whiteboard && window.Whiteboard.hasAnimation(q.sceneId);
 
     var reviewHeaderHtml = "";
     if (session.finished && session.summaryMeta) {
@@ -1020,14 +1242,13 @@
           (q.lawRef ? '<div class="law-box"><strong>⚖️ Lagstöd &amp; regelkälla</strong>' + q.lawRef + "</div>" : "") +
           '<div class="explain-actions">' +
             (hasAnim
-              ? '<button type="button" id="btn-play-inline-wb" class="btn btn-sm btn-whiteboard">▶ Se &amp; hör rörlig förklaring</button>'
+              ? '<button type="button" id="btn-play-inline-wb" class="btn btn-sm btn-whiteboard">▶ Spela &amp; hör rörlig förklaring</button>'
               : "") +
-            '<button type="button" id="btn-speak-exp" class="btn btn-sm btn-audio-read">🔊 Läs upp</button>' +
+            '<button type="button" id="btn-speak-exp" class="btn btn-sm btn-audio-read">🔊 Läs upp förklaring</button>' +
           "</div>" +
         "</div>";
     }
 
-    // Smart nederkant: undvik onodig 1/1-granskning och lat sista svaret leda tillbaka hem!
     var leftFooterHtml = '<button type="button" id="btn-report-error" class="text-link-btn muted-link">Rapportera fel</button>';
     var rightFooterHtml = "";
 
@@ -1067,10 +1288,17 @@
 
     inner.innerHTML =
       reviewHeaderHtml +
+      '<div class="question-listen-row">' +
+        '<button type="button" id="btn-listen-question" class="btn-listen-q">🔊 Lyssna på fråga &amp; svar</button>' +
+      "</div>" +
       '<p id="question-text" class="question-text">' + q.question + "</p>" +
       '<div id="options-list" class="options-list">' + optionsHtml + "</div>" +
       facitHtml +
       '<div class="study-footer-bar">' + leftFooterHtml + rightFooterHtml + "</div>";
+
+    document.getElementById("btn-listen-question").addEventListener("click", function () {
+      toggleListenQuestionAndOptions(item);
+    });
 
     inner.querySelectorAll(".option-card").forEach(function (b) {
       b.addEventListener("click", function () {
@@ -1079,19 +1307,29 @@
     });
 
     var wbPlayBtn = document.getElementById("btn-play-inline-wb");
-    if (wbPlayBtn) wbPlayBtn.addEventListener("click", function () { startInlineWhiteboard(q); });
+    if (wbPlayBtn) {
+      wbPlayBtn.addEventListener("click", function () {
+        startInlineWhiteboard(q, true);
+      });
+    }
 
     var spkBtn = document.getElementById("btn-speak-exp");
     if (spkBtn) {
       spkBtn.addEventListener("click", function () {
-        if (inlineSpeakingId === q.id) { stopSpeech(); return; }
-        stopSpeech();
-        inlineSpeakingId = q.id;
+        if (activeSpeechMode === "explanation") {
+          stopSpeech();
+          return;
+        }
         spkBtn.classList.add("is-speaking");
         spkBtn.textContent = "⏹ Stoppa";
-        speakSwedish("Rätt svar är: " + q.options[q.correctIndex] + ". " + q.explanation + " Lagstöd: " + (q.lawRef || ""), function () {
-          stopSpeech();
-        });
+        speakSegmentsQueue(
+          [
+            { text: "Rätt svar är: " + q.options[q.correctIndex] },
+            { text: q.explanation },
+            { text: q.lawRef ? "Lagstöd: " + q.lawRef : "" }
+          ],
+          "explanation"
+        );
       });
     }
 
@@ -1107,7 +1345,7 @@
     var prevBtn = document.getElementById("btn-prev-q");
     if (prevBtn) {
       prevBtn.addEventListener("click", function () {
-        if (session.index > 0) { session.index -= 1; renderStudyScreen(); }
+        if (session.index > 0) { session.index -= 1; renderStudyScreen(false); }
       });
     }
 
@@ -1115,15 +1353,15 @@
     if (nextBtn) {
       nextBtn.addEventListener("click", function () {
         if (session.finished) {
-          if (session.index < session.items.length - 1) { session.index += 1; renderStudyScreen(); }
+          if (session.index < session.items.length - 1) { session.index += 1; renderStudyScreen(false); }
           return;
         }
         if (session.index < session.items.length - 1) {
           session.index += 1;
-          renderStudyScreen();
+          renderStudyScreen(false);
         } else if (session.mode === "exam") {
           session.showingOverview = true;
-          renderStudyScreen();
+          renderStudyScreen(false);
         } else {
           finalizeSession(false);
         }
@@ -1143,7 +1381,7 @@
     inner.querySelectorAll("[data-rev-idx]").forEach(function (b) {
       b.addEventListener("click", function () {
         session.index = Number(b.getAttribute("data-rev-idx"));
-        renderStudyScreen();
+        renderStudyScreen(false);
       });
     });
 
@@ -1155,16 +1393,22 @@
     }
     var dHome = document.getElementById("btn-done-home");
     if (dHome) dHome.addEventListener("click", function () { switchView("home"); });
+
+    // Starta den rorliga trafikscenen visuellt direkt nar eleven precis svarat i traningslage!
+    if (autoPlayVisualNow && hasAnim) {
+      startInlineWhiteboard(q, false);
+    }
   }
 
   function onOptionSelect(chosenCan) {
     if (!session || session.finished) return;
+    stopSpeech();
     var item = session.items[session.index];
     var q = item.question;
 
     if (session.mode === "exam") {
       item.chosenCanonical = chosenCan;
-      renderStudyScreen();
+      renderStudyScreen(false);
       return;
     }
 
@@ -1193,7 +1437,7 @@
       });
     }
 
-    renderStudyScreen();
+    renderStudyScreen(true);
     setTimeout(function () {
       var eb = document.getElementById("explanation-box");
       if (eb) eb.scrollIntoView({ behavior: "smooth", block: "nearest" });
@@ -1202,6 +1446,7 @@
 
   function finalizeSession(timeExpired) {
     if (!session) return;
+    stopSpeech();
     session.finished = true;
     session.showingOverview = false;
     if (timerInterval) { clearInterval(timerInterval); timerInterval = null; }
@@ -1256,12 +1501,9 @@
       wrongQuestions: wrongQs
     };
     session.index = 0;
-    renderStudyScreen();
+    renderStudyScreen(false);
   }
 
-  // =========================================================
-  // KNAPPKOPPLINGAR
-  // =========================================================
   function bindEvents() {
     document.querySelectorAll("[data-nav]").forEach(function (b) {
       b.addEventListener("click", function () { switchView(b.getAttribute("data-nav")); });
@@ -1344,6 +1586,16 @@
         startSession({ mode: "training", title: cat, questions: buildQueue(cat, 15) });
       });
     });
+
+    var ovTopBtn = document.getElementById("btn-exam-overview");
+    if (ovTopBtn) {
+      ovTopBtn.addEventListener("click", function () {
+        if (session && session.mode === "exam" && !session.finished) {
+          session.showingOverview = !session.showingOverview;
+          renderStudyScreen(false);
+        }
+      });
+    }
 
     document.getElementById("btn-exit-study").addEventListener("click", function () {
       if (session && session.mode === "exam" && !session.finished) {
@@ -1436,6 +1688,7 @@
 
   document.addEventListener("DOMContentLoaded", function () {
     injectStyles();
+    initInfoTooltips();
     bindEvents();
     renderAllViews();
     loadJsonFiles();
