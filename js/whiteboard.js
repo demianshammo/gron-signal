@@ -1,22 +1,22 @@
 /* =========================================================
    GRON SIGNAL - KONTINUERLIG 60 FPS GRAFIK & KURVBANOR
-   (js/whiteboard.js)
-   - Mjuk sammanhangande tidslinje (inga hackiga steg)
-   - Exakta cirkelbagar och tidsmarginaler utan krockar
-   - Rorlig forklaring enbart dar rorelse forklarar regeln
+   (js/whiteboard.js?v=4)
+   - Rorlig animering ENBART pa 5 trafiksituationer (korsning,
+     rondell, utfartsregeln, buss pa 50-vag, bromsstracka)
+   - Skarpa stillbilder pa vilt/alg, alkohol, vinterdack, slap & miljo
+   - Krockfria cirkelbagar i rondell & vanstersvang
    ========================================================= */
 
 (function () {
   "use strict";
 
+  // Endast scener dar bilrorelse forklarar trafikregeln
   var ANIMATED_SCENES = {
     "signal-left-yield": true,
     "parking-exit": true,
     "bus-50": true,
     "roundabout": true,
-    "sign-speed-90": true,
-    "sign-wildlife": true,
-    "sign-eco": true
+    "sign-speed-90": true
   };
 
   var animState = {
@@ -62,7 +62,6 @@
     return '<g transform="translate(' + x + "," + y + ") scale(" + s + ')">' + inner + "</g>";
   }
 
-  // Detaljerad 2D-bil uppifran med styrbara bromsljus och blinkers
   function drawTopCar(actorId, palette, label, opts) {
     var o = opts || {};
     var colors = {
@@ -79,30 +78,23 @@
           ? '<polygon points="-11,-25 -21,-64 -2,-64 -6,-25" fill="#fef08a" opacity="0.13"/>' +
             '<polygon points="6,-25 2,-64 21,-64 11,-25" fill="#fef08a" opacity="0.13"/>'
           : "") +
-        // 4 svarta dack
         '<rect x="-15.5" y="-18" width="4" height="10" rx="1.8" fill="#090d16" stroke="#334155" stroke-width="0.7"/>' +
         '<rect x="11.5" y="-18" width="4" height="10" rx="1.8" fill="#090d16" stroke="#334155" stroke-width="0.7"/>' +
         '<rect x="-15.5" y="9" width="4" height="10" rx="1.8" fill="#090d16" stroke="#334155" stroke-width="0.7"/>' +
         '<rect x="11.5" y="9" width="4" height="10" rx="1.8" fill="#090d16" stroke="#334155" stroke-width="0.7"/>' +
-        // Sidospeglar
         '<rect x="-16.5" y="-9" width="4" height="2.8" rx="1.2" fill="' + c.body + '" stroke="' + c.stroke + '" stroke-width="0.7"/>' +
         '<rect x="12.5" y="-9" width="4" height="2.8" rx="1.2" fill="' + c.body + '" stroke="' + c.stroke + '" stroke-width="0.7"/>' +
-        // Kaross
         '<rect x="-13" y="-25" width="26" height="50" rx="8" fill="' + c.body + '" stroke="' + c.stroke + '" stroke-width="1.4"/>' +
         '<line x1="-8" y1="-23" x2="-7" y2="-15" stroke="' + c.stroke + '" stroke-width="0.8" opacity="0.55"/>' +
         '<line x1="8" y1="-23" x2="7" y2="-15" stroke="' + c.stroke + '" stroke-width="0.8" opacity="0.55"/>' +
-        // Vindruta + synlig ratt
         '<path d="M-10,-14 Q0,-17 10,-14 L8.5,-5 L-8.5,-5 Z" fill="#0f172a" opacity="0.82"/>' +
         '<circle cx="-4.2" cy="-9.2" r="2.6" fill="none" stroke="#cbd5e1" stroke-width="1.1" opacity="0.85"/>' +
-        // Tak & bakruta
         '<rect x="-9" y="-4" width="18" height="15" rx="3" fill="' + c.roof + '"/>' +
         '<path d="M-8.5,12.5 L8.5,12.5 L10,19 L-10,19 Z" fill="#0f172a" opacity="0.8"/>' +
-        // Stralkastare + dynamiska bromsljus
         '<rect x="-10" y="-25" width="5" height="2.2" rx="1" fill="#fef9c3"/>' +
         '<rect x="5" y="-25" width="5" height="2.2" rx="1" fill="#fef9c3"/>' +
         '<rect data-part="' + actorId + '-brakeL" x="-10" y="22.8" width="5.5" height="2.4" rx="1" fill="#7f1d1d"/>' +
         '<rect data-part="' + actorId + '-brakeR" x="4.5" y="22.8" width="5.5" height="2.4" rx="1" fill="#7f1d1d"/>' +
-        // Dynamiska blinkers
         '<circle data-part="' + actorId + '-blinkL" cx="-11.5" cy="-23" r="3.3" fill="#fbbf24" opacity="0"/>' +
         '<circle data-part="' + actorId + '-blinkR" cx="11.5" cy="-23" r="3.3" fill="#fbbf24" opacity="0"/>' +
         '<circle data-part="' + actorId + '-blinkRL" cx="-11.5" cy="23" r="3" fill="#fbbf24" opacity="0"/>' +
@@ -155,30 +147,8 @@
     );
   }
 
-  function drawCockpitOverlay() {
-    return (
-      '<path d="M0,0 L42,0 L18,210 L0,210 Z" fill="#0b1120"/>' +
-      '<path d="M480,0 L438,0 L462,210 L480,210 Z" fill="#0b1120"/>' +
-      '<rect x="202" y="10" width="76" height="22" rx="7" fill="#0f172a" stroke="#475569" stroke-width="2"/>' +
-      '<rect x="206" y="13" width="68" height="16" rx="4" fill="#1e293b"/>' +
-      '<path d="M0,204 Q240,188 480,204 L480,260 L0,260 Z" fill="#0f172a" stroke="#334155" stroke-width="1.5"/>' +
-      '<rect x="100" y="198" width="140" height="44" rx="12" fill="#020617" stroke="#38bdf8" stroke-width="1.5"/>' +
-      '<text data-part="hud-main" x="170" y="218" text-anchor="middle" font-size="13.5" font-weight="900" fill="#38bdf8"></text>' +
-      '<text data-part="hud-sub" x="170" y="234" text-anchor="middle" font-size="10.5" font-weight="700" fill="#6ee7b7"></text>' +
-      '<g data-actor="wheel">' +
-        '<circle cx="0" cy="0" r="48" fill="none" stroke="#1e293b" stroke-width="11"/>' +
-        '<circle cx="0" cy="0" r="48" fill="none" stroke="#475569" stroke-width="2"/>' +
-        '<path d="M-43,2 L-14,4 M43,2 L14,4 M0,14 L0,44" stroke="#334155" stroke-width="8" stroke-linecap="round"/>' +
-        '<circle cx="0" cy="4" r="15" fill="#1e293b" stroke="#64748b" stroke-width="1.5"/>' +
-        '<circle cx="0" cy="4" r="5" fill="#0d7a5f"/>' +
-      "</g>"
-    );
-  }
-
-  // =========================================================
-  // SCENUPPBYGGNAD (7 RORLIGA SCENER + 3 SKARPA FAKTABILDER)
-  // =========================================================
   function buildSceneMarkup(sceneId) {
+    // 1. RORLIG: Korsning med gront ljus, vajningsplikt & vanstersvang
     if (sceneId === "signal-left-yield") {
       return (
         '<svg data-scene="' + sceneId + '" viewBox="0 0 480 260" role="img" aria-label="Korsning med grönt trafikljus och väjningsplikt">' +
@@ -212,6 +182,7 @@
       );
     }
 
+    // 2. RORLIG: Utfartsregeln fran parkeringsplats
     if (sceneId === "parking-exit") {
       return (
         '<svg data-scene="' + sceneId + '" viewBox="0 0 480 260" role="img" aria-label="Utfartsregeln från parkeringsplats">' +
@@ -234,6 +205,7 @@
       );
     }
 
+    // 3. RORLIG: Buss vid hallplats pa 50-vag
     if (sceneId === "bus-50") {
       return (
         '<svg data-scene="' + sceneId + '" viewBox="0 0 480 260" role="img" aria-label="Buss blinkar ut från hållplats på 50-väg">' +
@@ -251,6 +223,7 @@
       );
     }
 
+    // 4. RORLIG: Cirkulationsplats (rondell med exakt cirkelbana R=50)
     if (sceneId === "roundabout") {
       return (
         '<svg data-scene="' + sceneId + '" viewBox="0 0 480 260" role="img" aria-label="Cirkulationsplats">' +
@@ -259,10 +232,9 @@
             '<rect width="480" height="260" fill="#141e30"/>' +
             '<rect x="206" y="0" width="68" height="260" fill="#334155"/>' +
             '<rect x="0" y="90" width="480" height="68" fill="#334155"/>' +
-            '<circle cx="240" cy="124" r="73" fill="#334155"/>' +
-            '<circle cx="240" cy="124" r="49" fill="none" stroke="#475569" stroke-width="1.2" stroke-dasharray="5 6"/>' +
+            '<circle cx="240" cy="124" r="74" fill="#334155"/>' +
+            '<circle cx="240" cy="124" r="50" fill="none" stroke="#475569" stroke-width="1.2" stroke-dasharray="5 6"/>' +
             '<circle cx="240" cy="124" r="26" fill="#1e3a2f" stroke="#94a3b8" stroke-width="4"/>' +
-            // Hajtander vid sodra infarten (y = 197)
             '<path d="M243,197 l4,-6 l4,6 M253,197 l4,-6 l4,6 M263,197 l4,-6 l4,6" fill="#e2e8f0"/>' +
             drawTopCar("carWhite", "white", "", {}) +
             drawTopCar("carDu", "blue", "DU", {}) +
@@ -272,6 +244,7 @@
       );
     }
 
+    // 5. RORLIG: Bromsstracka 30 mot 90 km/h
     if (sceneId === "sign-speed-90") {
       return (
         '<svg data-scene="' + sceneId + '" viewBox="0 0 480 260" role="img" aria-label="Bromssträcka 30 mot 90 km/h">' +
@@ -291,57 +264,26 @@
       );
     }
 
+    // 6. STILLBILD: Viltvarning (autentisk svensk A19 Algskylt langs skymningsvag - inget animerat djur)
     if (sceneId === "sign-wildlife") {
       return (
-        '<svg data-scene="' + sceneId + '" viewBox="0 0 480 260" role="img" aria-label="Förarvy i skymning med viltvarning">' +
-          '<defs><clipPath id="clip-s6"><rect width="480" height="260" rx="14"/></clipPath></defs>' +
-          '<g clip-path="url(#clip-s6)">' +
-            '<rect width="480" height="106" fill="#172554"/>' +
-            '<rect y="82" width="480" height="28" fill="#312e81" opacity="0.6"/>' +
-            '<rect y="102" width="480" height="158" fill="#132a20"/>' +
-            '<polygon points="62,56 38,118 86,118" fill="#0f221a"/>' +
-            '<polygon points="118,64 96,120 140,120" fill="#152e23"/>' +
-            '<polygon points="362,62 338,120 386,120" fill="#152e23"/>' +
-            '<polygon points="418,54 390,120 446,120" fill="#0f221a"/>' +
-            '<polygon points="214,102 266,102 446,214 34,214" fill="#334155"/>' +
-            '<polygon points="220,116 260,116 376,204 104,204" fill="#fef08a" opacity="0.12"/>' +
-            '<line x1="240" y1="104" x2="240" y2="206" stroke="#e2e8f0" stroke-width="2.5" stroke-dasharray="9 8"/>' +
-            '<line x1="364" y1="128" x2="364" y2="178" stroke="#94a3b8" stroke-width="3"/>' +
-            sign("warning-moose", null, 364, 114, 0.52) +
-            '<g data-actor="moose">' +
-              '<path d="M-11,-1 L-15,-9 L-11,-7 L-9,-12 L-6,-7 L-3,-10 L-5,-2 Z" fill="#92400e"/>' +
-              '<path d="M-19,4 C-19,1 -16,-1 -12,-1 L-8,-2 C-5,-5 -1,-5 3,-3 L12,-2 C16,-1 18,2 17,7 L15,12 L-10,12 L-13,8 L-14,12 L-16,8 L-19,7 Z" fill="#78350f"/>' +
-              '<path d="M-10,11 L-14,25 M-5,11 L-3,25 M8,11 L6,25 M13,11 L15,25" stroke="#78350f" stroke-width="3" stroke-linecap="round"/>' +
-            "</g>" +
-            drawCockpitOverlay() +
-          "</g>" +
+        '<svg data-scene="' + sceneId + '" viewBox="0 0 480 260" role="img" aria-label="Skogsväg i skymning med vägmärke Varning för älg">' +
+          '<rect width="480" height="112" rx="14" fill="#172554"/>' +
+          '<rect y="84" width="480" height="34" fill="#312e81" opacity="0.55"/>' +
+          '<rect y="110" width="480" height="150" rx="14" fill="#132a20"/>' +
+          '<polygon points="56,52 28,124 84,124" fill="#0f221a"/>' +
+          '<polygon points="116,62 90,126 142,126" fill="#152e23"/>' +
+          '<polygon points="366,62 340,126 392,126" fill="#152e23"/>' +
+          '<polygon points="426,50 396,124 456,124" fill="#0f221a"/>' +
+          '<polygon points="212,110 268,110 426,260 54,260" fill="#334155"/>' +
+          '<line x1="240" y1="114" x2="240" y2="254" stroke="#e2e8f0" stroke-width="3" stroke-dasharray="11 10"/>' +
+          '<line x1="362" y1="138" x2="362" y2="216" stroke="#94a3b8" stroke-width="4"/>' +
+          sign("warning-moose", null, 362, 112, 0.88) +
         "</svg>"
       );
     }
 
-    if (sceneId === "sign-eco") {
-      return (
-        '<svg data-scene="' + sceneId + '" viewBox="0 0 480 260" role="img" aria-label="Förarvy vid motorbromsning">' +
-          '<defs><clipPath id="clip-s9"><rect width="480" height="260" rx="14"/></clipPath></defs>' +
-          '<g clip-path="url(#clip-s9)">' +
-            '<rect width="480" height="104" fill="#0f2942"/>' +
-            '<rect y="104" width="480" height="156" fill="#1e3a2f"/>' +
-            '<polygon points="212,104 268,104 446,214 34,214" fill="#334155"/>' +
-            '<line x1="240" y1="106" x2="240" y2="206" stroke="#e2e8f0" stroke-width="2.5" stroke-dasharray="9 8"/>' +
-            '<g data-actor="tlight">' +
-              '<line x1="13" y1="54" x2="13" y2="86" stroke="#94a3b8" stroke-width="3"/>' +
-              '<rect x="0" y="0" width="26" height="56" rx="6" fill="#0f172a" stroke="#cbd5e1" stroke-width="1.5"/>' +
-              '<circle data-part="tl-red" cx="13" cy="14" r="5.5" fill="#ef4444" opacity="1"/>' +
-              '<circle cx="13" cy="28" r="4.5" fill="#334155"/>' +
-              '<circle data-part="tl-green" cx="13" cy="42" r="5.5" fill="#22c55e" opacity="0.18"/>' +
-            "</g>" +
-            drawCockpitOverlay() +
-          "</g>" +
-        "</svg>"
-      );
-    }
-
-    // SKARPA STILLA FAKTABILDER (utan patvingad animering)
+    // 7. STILLBILD: Vinterdack & vintervaglag
     if (sceneId === "sign-slippery") {
       return (
         '<svg data-scene="' + sceneId + '" viewBox="0 0 480 260" role="img" aria-label="Vinterdäck och vinterväglag">' +
@@ -359,6 +301,7 @@
       );
     }
 
+    // 8. STILLBILD: Personbil + slapvagn
     if (sceneId === "sign-trailer") {
       return (
         '<svg data-scene="' + sceneId + '" viewBox="0 0 480 260" role="img" aria-label="Personbil med tillkopplat släp">' +
@@ -382,7 +325,29 @@
       );
     }
 
-    // Alkohol & korformaga (skarp stillbild utan avslojad promillesiffra)
+    // 9. STILLBILD: Sparsam korning mot rott trafikljus
+    if (sceneId === "sign-eco") {
+      return (
+        '<svg data-scene="' + sceneId + '" viewBox="0 0 480 260" role="img" aria-label="Bil närmar sig rött trafikljus">' +
+          '<rect width="480" height="260" rx="14" fill="#141e30"/>' +
+          '<rect x="28" y="178" width="424" height="44" rx="8" fill="#334155"/>' +
+          '<line x1="36" y1="200" x2="380" y2="200" stroke="#e2e8f0" stroke-width="2" stroke-dasharray="8 8"/>' +
+          '<g transform="translate(88, 146) scale(1.25)">' +
+            drawSideCar("", "#059669", "ECO") +
+          "</g>" +
+          '<g transform="translate(392, 92)">' +
+            '<line x1="16" y1="68" x2="16" y2="90" stroke="#94a3b8" stroke-width="4"/>' +
+            '<rect x="0" y="0" width="32" height="70" rx="8" fill="#0f172a" stroke="#cbd5e1" stroke-width="2"/>' +
+            '<circle cx="16" cy="18" r="7" fill="#ef4444"/>' +
+            '<circle cx="16" cy="35" r="6" fill="#334155"/>' +
+            '<circle cx="16" cy="52" r="6" fill="#334155"/>' +
+          "</g>' +
+          '<text x="240" y="48" text-anchor="middle" font-size="14" font-weight="800" fill="#a7f3d0">Planerad inbromsning mot rött ljus</text>' +
+        "</svg>"
+      );
+    }
+
+    // 10. STILLBILD: Alkohol & korformaga
     return (
       '<svg data-scene="' + sceneId + '" viewBox="0 0 480 260" role="img" aria-label="Alkohol och körförmåga">' +
         '<rect width="480" height="260" rx="14" fill="#141e30"/>' +
@@ -398,9 +363,6 @@
     );
   }
 
-  // =========================================================
-  // EXAKT POSE-BERAKNING VID TIDPUNKT p (0.0 -> 1.0)
-  // =========================================================
   function setPose(svg, actorId, x, y, r, s) {
     var el = svg.querySelector('[data-actor="' + actorId + '"]');
     if (!el) return;
@@ -420,7 +382,7 @@
   }
 
   function setBlinker(svg, actorId, side, isOn, p) {
-    var pulse = isOn ? (Math.floor(p * 22) % 2 === 0 ? "1" : "0.15") : "0";
+    var pulse = isOn ? (Math.floor(p * 22) % 2 === 0 ? "1" : "0.18") : "0";
     var f = svg.querySelector('[data-part="' + actorId + "-blink" + side + '"]');
     var b = svg.querySelector('[data-part="' + actorId + "-blinkR" + side + '"]');
     if (f) f.setAttribute("opacity", pulse);
@@ -432,21 +394,13 @@
     if (el) el.setAttribute(attr, val);
   }
 
-  function setPartText(svg, partId, txt) {
-    var el = svg.querySelector('[data-part="' + partId + '"]');
-    if (el) el.textContent = txt;
-  }
-
   function updateSceneAtProgress(svg, sceneId, p, isStaticPreview) {
     if (!svg) return;
 
-    // 1. Gront ljus + Vajningsplikt + Vanstersvang
     if (sceneId === "signal-left-yield") {
-      // Motande bil B (x=215, r=180) kor rakt soderut och ar helt ute ur korsningen vid p=0.50
       var yB = p <= 0.52 ? 32 + 204 * (p / 0.52) : 236 + 75 * ((p - 0.52) / 0.48);
       setPose(svg, "carB", 215, yB, 180, 1);
 
-      // Din bla bil A (x=265) rullar fram till y=152, vantar pa B, foljer sedan cirkelbage R=43 till y=109
       if (p <= 0.25) {
         var u1 = easeOutQuad(p / 0.25);
         setPose(svg, "carA", 265, 210 - 58 * u1, 0, 1);
@@ -471,7 +425,6 @@
       return;
     }
 
-    // 2. Utfartsregeln fran P-plats
     if (sceneId === "parking-exit") {
       var yDu = 224 - 280 * p;
       setPose(svg, "carDu", 262, yDu, 0, 1);
@@ -485,23 +438,23 @@
         setPose(svg, "carRed", 344 - 26 * rp1, 134, -90, 1);
         setBrakes(svg, "carRed", p > 0.10);
         setBlinker(svg, "carRed", "R", true, p);
-      } else if (p <= 0.54) {
+      } else if (p <= 0.55) {
         setPose(svg, "carRed", 318, 134, -90, 1);
         setBrakes(svg, "carRed", true);
         setBlinker(svg, "carRed", "R", true, p);
-      } else if (p <= 0.62) {
-        var rp2 = subRange(p, 0.54, 0.62);
+      } else if (p <= 0.63) {
+        var rp2 = subRange(p, 0.55, 0.63);
         setPose(svg, "carRed", 318 - 24 * rp2, 134, -90, 1);
         setBrakes(svg, "carRed", false);
         setBlinker(svg, "carRed", "R", true, p);
-      } else if (p <= 0.84) {
-        var rp3 = smoothstep(subRange(p, 0.62, 0.84));
+      } else if (p <= 0.85) {
+        var rp3 = smoothstep(subRange(p, 0.63, 0.85));
         var rth = rp3 * (Math.PI / 2);
         setPose(svg, "carRed", 294 - 32 * Math.sin(rth), 102 + 32 * Math.cos(rth), -90 + 90 * rp3, 1);
         setBrakes(svg, "carRed", false);
         setBlinker(svg, "carRed", "R", true, p);
       } else {
-        var rp4 = subRange(p, 0.84, 1.0);
+        var rp4 = subRange(p, 0.85, 1.0);
         setPose(svg, "carRed", 262, 102 - 58 * rp4, 0, 1);
         setBrakes(svg, "carRed", false);
         setBlinker(svg, "carRed", "R", false, p);
@@ -509,35 +462,33 @@
       return;
     }
 
-    // 3. Buss vid hallplats pa 50-vag
     if (sceneId === "bus-50") {
       if (isStaticPreview || p === 0) {
-        setPose(svg, "carDu", 258, 224, 0, 1);
+        setPose(svg, "carDu", 258, 226, 0, 1);
         setBrakes(svg, "carDu", false);
-        setPose(svg, "bus", 298, 114, 0, 1);
+        setPose(svg, "bus", 300, 114, 0, 1);
         setBlinker(svg, "bus", "L", true, 0);
         return;
       }
-
       if (p <= 0.28) {
         var bd1 = easeOutQuad(p / 0.28);
-        setPose(svg, "carDu", 258, 224 - 28 * bd1, 0, 1);
+        setPose(svg, "carDu", 258, 226 - 30 * bd1, 0, 1);
         setBrakes(svg, "carDu", p > 0.08);
-      } else if (p <= 0.66) {
+      } else if (p <= 0.68) {
         setPose(svg, "carDu", 258, 196, 0, 1);
         setBrakes(svg, "carDu", true);
       } else {
-        var bd2 = smoothstep(subRange(p, 0.66, 1.0));
+        var bd2 = smoothstep(subRange(p, 0.68, 1.0));
         setPose(svg, "carDu", 258, 196 - 62 * bd2, 0, 1);
         setBrakes(svg, "carDu", false);
       }
 
-      if (p <= 0.24) {
-        setPose(svg, "bus", 298, 114, 0, 1);
+      if (p <= 0.25) {
+        setPose(svg, "bus", 300, 114, 0, 1);
         setBlinker(svg, "bus", "L", true, p);
       } else if (p <= 0.68) {
-        var bu1 = smoothstep(subRange(p, 0.24, 0.68));
-        setPose(svg, "bus", 298 - 40 * smoothstep(bu1), 114 - 58 * bu1, -15 * Math.sin(bu1 * Math.PI), 1);
+        var bu1 = smoothstep(subRange(p, 0.25, 0.68));
+        setPose(svg, "bus", 300 - 42 * smoothstep(bu1), 114 - 58 * bu1, -15 * Math.sin(bu1 * Math.PI), 1);
         setBlinker(svg, "bus", "L", true, p);
       } else {
         var bu2 = subRange(p, 0.68, 1.0);
@@ -547,73 +498,57 @@
       return;
     }
 
-    // 4. Cirkulationsplats (Rondell med akta cirkelbana R=49 runt (240,124) - noll overtramp)
+    // Rondell med exakt cirkelbana R=50 runt (240,124) och 90+ px avstand mellan bilarna
     if (sceneId === "roundabout") {
-      // Vit bil inne i cirkulationen
-      if (p <= 0.56) {
-        var wu1 = p / 0.56;
-        var aDeg = -170 + 260 * wu1; // -170 deg -> +90 deg
+      if (p <= 0.48) {
+        var wu1 = p / 0.48;
+        var aDeg = -155 + 245 * wu1; // -155 -> +90 deg
         var aRad = (aDeg * Math.PI) / 180;
-        setPose(svg, "carWhite", 240 + 49 * Math.cos(aRad), 124 - 49 * Math.sin(aRad), -aDeg, 1);
-        setBlinker(svg, "carWhite", "R", !isStaticPreview && aDeg > 18, p);
-      } else if (p <= 0.76) {
-        var wu2 = subRange(p, 0.56, 0.76);
-        setPose(svg, "carWhite", 240 - 72 * wu2, 75 + 32 * smoothstep(wu2), -90 - 20 * Math.sin(wu2 * Math.PI), 1);
+        setPose(svg, "carWhite", 240 + 50 * Math.cos(aRad), 124 - 50 * Math.sin(aRad), -aDeg, 1);
+        setBlinker(svg, "carWhite", "R", !isStaticPreview && aDeg > 35, p);
+      } else if (p <= 0.66) {
+        var wu2 = subRange(p, 0.48, 0.66);
+        setPose(svg, "carWhite", 240 - 48 * wu2, 74 + 33 * smoothstep(wu2), -90 - 16 * Math.sin(wu2 * Math.PI), 1);
         setBlinker(svg, "carWhite", "R", true, p);
       } else {
-        var wu3 = subRange(p, 0.76, 1.0);
-        setPose(svg, "carWhite", 168 - 132 * wu3, 107, -90, 1);
+        var wu3 = subRange(p, 0.66, 1.0);
+        setPose(svg, "carWhite", 192 - 150 * wu3, 107, -90, 1);
         setBlinker(svg, "carWhite", "R", false, p);
       }
 
-      // Din bla bil (vajar bakom hajtander y=197 tills vit bil passerat, kor sedan in pa R=49 och blinkar hoger vid utfart)
       if (isStaticPreview || p === 0) {
-        setPose(svg, "carDu", 257, 228, 0, 1);
+        setPose(svg, "carDu", 257, 232, 0, 1);
         setBrakes(svg, "carDu", false);
         setBlinker(svg, "carDu", "R", false, 0);
-      } else if (p <= 0.20) {
-        var du1 = easeOutQuad(p / 0.20);
-        setPose(svg, "carDu", 257, 228 - 6 * du1, 0, 1);
+      } else if (p <= 0.30) {
+        var du1 = easeOutQuad(Math.min(1, p / 0.18));
+        setPose(svg, "carDu", 257, 232 - 7 * du1, 0, 1);
         setBrakes(svg, "carDu", true);
         setBlinker(svg, "carDu", "R", false, p);
-      } else if (p <= 0.35) {
-        setPose(svg, "carDu", 257, 222, 0, 1);
-        setBrakes(svg, "carDu", true);
-        setBlinker(svg, "carDu", "R", false, p);
-      } else if (p <= 0.55) {
-        var du2 = subRange(p, 0.35, 0.55);
-        setPose(
-          svg,
-          "carDu",
-          257 + 32 * Math.sin((du2 * Math.PI) / 2),
-          222 - 98 * du2,
-          24 * Math.sin(du2 * Math.PI),
-          1
-        );
+      } else if (p <= 0.46) {
+        var du2 = smoothstep(subRange(p, 0.30, 0.46));
+        // Glider mjukt fran (257, 225) in pa cirkeln R=50 vid alpha=-35 deg (281, 152.7), rot=+35
+        setPose(svg, "carDu", 257 + 24 * du2, 225 - 72.3 * du2, 35 * du2, 1);
         setBrakes(svg, "carDu", false);
         setBlinker(svg, "carDu", "R", false, p);
-      } else if (p <= 0.76) {
-        var du3 = subRange(p, 0.55, 0.76);
-        setPose(
-          svg,
-          "carDu",
-          289 - 32 * smoothstep(du3),
-          124 - 72 * du3,
-          -25 * Math.sin(du3 * Math.PI),
-          1
-        );
+      } else if (p <= 0.74) {
+        var du3 = subRange(p, 0.46, 0.74);
+        var dDeg = -35 + 90 * du3; // -35 -> +55 deg längs R=50
+        var dRad = (dDeg * Math.PI) / 180;
+        setPose(svg, "carDu", 240 + 50 * Math.cos(dRad), 124 - 50 * Math.sin(dRad), -dDeg, 1);
         setBrakes(svg, "carDu", false);
-        setBlinker(svg, "carDu", "R", true, p);
+        setBlinker(svg, "carDu", "R", dDeg > 5, p);
       } else {
-        var du4 = subRange(p, 0.76, 1.0);
-        setPose(svg, "carDu", 257, 52 - 42 * du4, 0, 1);
+        var du4 = subRange(p, 0.74, 1.0);
+        // Fran (268.7, 83, rot=-55) mjukt ut i norra utfarten x=257, rot=0
+        var steer = smoothstep(Math.min(1, du4 * 1.6));
+        setPose(svg, "carDu", 268.7 - 11.7 * steer, 83 - 74 * du4, -55 * (1 - steer), 1);
         setBrakes(svg, "carDu", false);
         setBlinker(svg, "carDu", "R", p < 0.94, p);
       }
       return;
     }
 
-    // 5. Bromsstracka 30 vs 90 km/h
     if (sceneId === "sign-speed-90") {
       if (isStaticPreview || p === 0) {
         setPose(svg, "car30", 14, 60, 0, 1);
@@ -640,61 +575,9 @@
         setPartAttr(svg, "bar90", "x2", (114 + d90).toFixed(1));
         setPartAttr(svg, "txt90", "opacity", u90 > 0.6 ? "1" : "0");
       }
-      return;
-    }
-
-    // 6. Viltvarning i skymning (2.5D forarvy)
-    if (sceneId === "sign-wildlife") {
-      setPose(svg, "wheel", 170, 250, isStaticPreview ? 0 : -2.5 * Math.sin(p * Math.PI), 1);
-      if (isStaticPreview || p === 0) {
-        setPose(svg, "moose", 396, 134, 0, 0.72);
-        setPartText(svg, "hud-main", "70 km/h");
-        setPartText(svg, "hud-sub", "Landsväg • Viltvarning");
-        return;
-      }
-      var mx = 396 - 268 * smoothstep(p);
-      var my = 134 + 8 * Math.min(1, p * 1.6);
-      var ms = 0.72 + 0.18 * Math.min(1, p * 1.6);
-      setPose(svg, "moose", mx, my, 0, ms);
-
-      if (p < 0.56) {
-        var spd = Math.max(0, Math.round(70 * (1 - easeOutQuad(p / 0.56))));
-        setPartText(svg, "hud-main", spd + " km/h");
-        setPartText(svg, "hud-sub", "Bred blick • Mjuk inbromsning");
-      } else {
-        setPartText(svg, "hud-main", "0 km/h (Stannat)");
-        setPartText(svg, "hud-sub", "Älgen passerar med god marginal");
-      }
-      return;
-    }
-
-    // 7. Motorbromsning (2.5D forarvy)
-    if (sceneId === "sign-eco") {
-      setPose(svg, "wheel", 170, 250, 0, 1);
-      if (isStaticPreview || p === 0) {
-        setPose(svg, "tlight", 284, 96, 0, 0.72);
-        setPartAttr(svg, "tl-red", "opacity", "1");
-        setPartAttr(svg, "tl-green", "opacity", "0.18");
-        setPartText(svg, "hud-main", "Rött ljus framöver");
-        setPartText(svg, "hud-sub", "Hur saktar du in bäst?");
-        return;
-      }
-      setPose(svg, "tlight", 284 + 46 * p, 96 - 16 * p, 0, 0.72 + 0.4 * p);
-      var isGreen = p >= 0.68;
-      setPartAttr(svg, "tl-red", "opacity", isGreen ? "0.18" : "1");
-      setPartAttr(svg, "tl-green", "opacity", isGreen ? "1" : "0.18");
-      setPartText(svg, "hud-main", isGreen ? "Grönt ljus!" : "0,00 L/mil");
-      setPartText(
-        svg,
-        "hud-sub",
-        isGreen ? "Rullar vidare utan stopp" : "Motorbroms med växeln i"
-      );
     }
   }
 
-  // =========================================================
-  // STYRNING AV UPPSPELNING (RENDERSTATIC, PLAY, PAUSE, RESTART)
-  // =========================================================
   function cancelActiveAnim() {
     if (animState.rafId) {
       cancelAnimationFrame(animState.rafId);
@@ -720,12 +603,8 @@
     animState.progress = clamp01(animState.progress + dt / animState.duration);
 
     var svg = animState.container.querySelector("svg");
-    if (svg) {
-      updateSceneAtProgress(svg, animState.sceneId, animState.progress, false);
-    }
-    if (animState.onProgress) {
-      animState.onProgress(animState.progress);
-    }
+    if (svg) updateSceneAtProgress(svg, animState.sceneId, animState.progress, false);
+    if (animState.onProgress) animState.onProgress(animState.progress);
 
     if (animState.progress < 1) {
       animState.rafId = requestAnimationFrame(tickContinuous);
