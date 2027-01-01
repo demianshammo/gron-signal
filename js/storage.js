@@ -1,35 +1,44 @@
-/* GRÖN SIGNAL – LAGRING, MINNESMOTOR & STATISTIK (js/storage.js) */
+/* GRON SIGNAL - LAGRING, MINNESMOTOR OCH STATISTIK (js/storage.js) */
 (function () {
   "use strict";
 
-  const STORAGE_KEY = "gron_signal_state_v1";
-  const PROFILES = ["Fru", "Son", "Jag"];
-  const HOUR_MS = 3600 * 1000;
-  const DAY_MS = 24 * HOUR_MS;
-  const NORMAL_COOLDOWN_MS = 18 * HOUR_MS;
-  const SHARP_COOLDOWN_MS = 4 * HOUR_MS;
-  const SHARP_MIN_GAP_QUESTIONS = 15;
-  const REFRESH_AFTER_MS = 14 * DAY_MS;
-  const IDLE_TIMEOUT_MS = 2 * 60 * 1000;
+  var STORAGE_KEY = "gron_signal_state_v1";
+  var PROFILES = ["Fru", "Son", "Jag"];
+  var HOUR_MS = 3600 * 1000;
+  var DAY_MS = 24 * HOUR_MS;
+  var NORMAL_COOLDOWN_MS = 18 * HOUR_MS;
+  var SHARP_COOLDOWN_MS = 4 * HOUR_MS;
+  var SHARP_MIN_GAP_QUESTIONS = 15;
+  var REFRESH_AFTER_MS = 14 * DAY_MS;
+  var IDLE_TIMEOUT_MS = 2 * 60 * 1000;
 
-  let memoryFallback = null;
-  let lastActivityAt = Date.now();
-  let unsavedSeconds = 0;
+  var memoryFallback = null;
+  var lastActivityAt = Date.now();
+  var unsavedSeconds = 0;
 
-  function localDateStr(date = new Date()) {
-    const y = date.getFullYear();
-    const m = String(date.getMonth() + 1).padStart(2, "0");
-    const d = String(date.getDate()).padStart(2, "0");
-    return `${y}-${m}-${d}`;
+  function pad2(num) {
+    return num < 10 ? "0" + num : String(num);
+  }
+
+  function localDateStr(date) {
+    var dt = date || new Date();
+    var y = dt.getFullYear();
+    var m = pad2(dt.getMonth() + 1);
+    var d = pad2(dt.getDate());
+    return y + "-" + m + "-" + d;
   }
 
   function daysUntilDate(dateStr) {
     if (!dateStr) return null;
-    const parts = dateStr.split("-").map(Number);
-    if (parts.length !== 3 || parts.some(Number.isNaN)) return null;
-    const now = new Date();
-    const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
-    const target = new Date(parts[0], parts[1] - 1, parts[2]);
+    var parts = dateStr.split("-");
+    if (parts.length !== 3) return null;
+    var y = Number(parts[0]);
+    var m = Number(parts[1]);
+    var d = Number(parts[2]);
+    if (isNaN(y) || isNaN(m) || isNaN(d)) return null;
+    var now = new Date();
+    var today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+    var target = new Date(y, m - 1, d);
     return Math.round((target - today) / DAY_MS);
   }
 
@@ -50,11 +59,11 @@
   }
 
   function createDefaultState() {
-    const profiles = {};
-    PROFILES.forEach((name) => {
-      profiles[name] = createEmptyProfile();
-    });
-    return { activeProfile: "Fru", profiles };
+    var profiles = {};
+    for (var i = 0; i < PROFILES.length; i += 1) {
+      profiles[PROFILES[i]] = createEmptyProfile();
+    }
+    return { activeProfile: "Fru", profiles: profiles };
   }
 
   function saveState(nextState) {
@@ -66,20 +75,25 @@
 
   function loadState() {
     try {
-      const raw = window.localStorage.getItem(STORAGE_KEY);
+      var raw = window.localStorage.getItem(STORAGE_KEY);
       if (!raw) {
-        const fresh = createDefaultState();
+        var fresh = createDefaultState();
         saveState(fresh);
         return fresh;
       }
-      const parsed = JSON.parse(raw);
+      var parsed = JSON.parse(raw);
       if (!parsed || typeof parsed !== "object" || !parsed.profiles) {
         return createDefaultState();
       }
-      PROFILES.forEach((name) => {
-        if (!parsed.profiles[name]) parsed.profiles[name] = createEmptyProfile();
-      });
-      if (!PROFILES.includes(parsed.activeProfile)) parsed.activeProfile = "Fru";
+      for (var i = 0; i < PROFILES.length; i += 1) {
+        var pName = PROFILES[i];
+        if (!parsed.profiles[pName]) {
+          parsed.profiles[pName] = createEmptyProfile();
+        }
+      }
+      if (PROFILES.indexOf(parsed.activeProfile) === -1) {
+        parsed.activeProfile = "Fru";
+      }
       return parsed;
     } catch (e) {
       if (!memoryFallback) memoryFallback = createDefaultState();
@@ -87,7 +101,7 @@
     }
   }
 
-  let state = loadState();
+  var state = loadState();
 
   function activeProfileObj() {
     return state.profiles[state.activeProfile];
@@ -98,7 +112,7 @@
   }
 
   function setActiveProfile(name) {
-    if (!PROFILES.includes(name)) return;
+    if (PROFILES.indexOf(name) === -1) return;
     state.activeProfile = name;
     saveState(state);
   }
@@ -117,23 +131,25 @@
     saveState(state);
   }
 
-  function getExamPlan(totalBankCount = 0, masteredCount = 0) {
-    const daysLeft = daysUntilDate(getExamDate());
-    const remaining = Math.max(0, totalBankCount - masteredCount);
+  function getExamPlan(totalBankCount, masteredCount) {
+    var total = totalBankCount || 0;
+    var mastered = masteredCount || 0;
+    var daysLeft = daysUntilDate(getExamDate());
+    var remaining = Math.max(0, total - mastered);
 
     if (daysLeft === null) {
-      const readyToBook = totalBankCount > 0 && masteredCount / totalBankCount >= 0.8;
+      var readyToBook = total > 0 && mastered / total >= 0.8;
       return {
         mode: "calm",
-        label: "Lugnt läge",
+        label: "Lugnt l\u00e4ge",
         pillClass: "mode-calm",
         daysLeft: null,
         cooldownMs: NORMAL_COOLDOWN_MS,
         minQuestionsBetween: 0,
         dailyTarget: 15,
         hint: readyToBook
-          ? "Du har nått över 80 % Grön Signal! Klara ett par övningsprov så är du redo att boka tid."
-          : "Inte bokat än? Ingen fara – appen säger till när du har Grön Signal att boka."
+          ? "Du har n\u00e5tt \u00f6ver 80 % Gr\u00f6n Signal! Klara ett par \u00f6vningsprov s\u00e5 \u00e4r du redo att boka tid."
+          : "Inte bokat \u00e4n? Ingen fara \u2013 appen s\u00e4ger till n\u00e4r du har Gr\u00f6n Signal att boka."
       };
     }
 
@@ -142,54 +158,69 @@
         mode: "calm",
         label: "Datum passerat",
         pillClass: "mode-calm",
-        daysLeft,
+        daysLeft: daysLeft,
         cooldownMs: NORMAL_COOLDOWN_MS,
         minQuestionsBetween: 0,
         dailyTarget: 15,
-        hint: "Valt provdatum har passerat. Välj ett nytt datum eller klicka på 'Ej bokat'."
+        hint: "Valt provdatum har passerat. V\u00e4lj ett nytt datum eller klicka p\u00e5 'Ej bokat'."
       };
     }
 
     if (daysLeft <= 7) {
-      let hint = `${daysLeft} dagar kvar – skarpt läge: fokus på provnivå, felsvar och tyngsta områdena.`;
-      if (daysLeft === 0) hint = "Provdag idag! Kör bara några lugna repetitionsfrågor och lita på din kunskap.";
-      else if (daysLeft === 1) hint = "1 dag kvar – ta en lätt repetition av dina felsvar och sov gott inatt.";
+      var hint =
+        daysLeft +
+        " dagar kvar \u2013 skarpt l\u00e4ge: fokus p\u00e5 provniv\u00e5, felsvar och tyngsta omr\u00e5dena.";
+      if (daysLeft === 0) {
+        hint =
+          "Provdag idag! K\u00f6r bara n\u00e5gra lugna repetitionsfr\u00e5gor och lita p\u00e5 din kunskap.";
+      } else if (daysLeft === 1) {
+        hint =
+          "1 dag kvar \u2013 ta en l\u00e4tt repetition av dina felsvar och sov gott inatt.";
+      }
       return {
         mode: "sharp",
-        label: "Skarpt läge",
+        label: "Skarpt l\u00e4ge",
         pillClass: "mode-sharp",
-        daysLeft,
+        daysLeft: daysLeft,
         cooldownMs: SHARP_COOLDOWN_MS,
         minQuestionsBetween: SHARP_MIN_GAP_QUESTIONS,
         dailyTarget: Math.max(20, remaining),
-        hint
+        hint: hint
       };
     }
 
     if (daysLeft <= 14) {
-      const dailyTarget = Math.max(15, Math.ceil(remaining / Math.max(1, daysLeft - 1)));
+      var focusTarget = Math.max(15, Math.ceil(remaining / Math.max(1, daysLeft - 1)));
       return {
         mode: "focus",
-        label: "Fokusläge",
+        label: "Fokusl\u00e4ge",
         pillClass: "mode-focus",
-        daysLeft,
+        daysLeft: daysLeft,
         cooldownMs: NORMAL_COOLDOWN_MS,
         minQuestionsBetween: 0,
-        dailyTarget,
-        hint: `${daysLeft} dagar kvar – fokus på dina svagaste områden (mål: ca ${dailyTarget} frågor/dag).`
+        dailyTarget: focusTarget,
+        hint:
+          daysLeft +
+          " dagar kvar \u2013 fokus p\u00e5 dina svagaste omr\u00e5den (m\u00e5l: ca " +
+          focusTarget +
+          " fr\u00e5gor/dag)."
       };
     }
 
-    const dailyTarget = Math.max(10, Math.ceil(remaining / Math.max(1, daysLeft - 2)));
+    var planTarget = Math.max(10, Math.ceil(remaining / Math.max(1, daysLeft - 2)));
     return {
       mode: "plan",
-      label: "Planerat läge",
+      label: "Planerat l\u00e4ge",
       pillClass: "mode-calm",
-      daysLeft,
+      daysLeft: daysLeft,
       cooldownMs: NORMAL_COOLDOWN_MS,
       minQuestionsBetween: 0,
-      dailyTarget,
-      hint: `${daysLeft} dagar kvar till provet – lagom takt är ca ${dailyTarget} frågor/dag.`
+      dailyTarget: planTarget,
+      hint:
+        daysLeft +
+        " dagar kvar till provet \u2013 lagom takt \u00e4r ca " +
+        planTarget +
+        " fr\u00e5gor/dag."
     };
   }
 
@@ -209,79 +240,91 @@
   }
 
   function ensureQuestionRecord(qId) {
-    const prof = activeProfileObj();
+    var prof = activeProfileObj();
     if (!prof.questions[qId]) prof.questions[qId] = defaultRecord();
     return prof.questions[qId];
   }
 
   function getQuestionRecord(qId) {
-    const rec = activeProfileObj().questions[qId];
+    var rec = activeProfileObj().questions[qId];
     return rec ? Object.assign({}, rec) : defaultRecord();
   }
 
-  function isReadyForGreen(qId, totalBankCount = 0, masteredCount = 0) {
-    const prof = activeProfileObj();
-    const rec = prof.questions[qId];
+  function isReadyForGreen(qId, totalBankCount, masteredCount) {
+    var prof = activeProfileObj();
+    var rec = prof.questions[qId];
     if (!rec || rec.status !== "learning") return false;
     if (Date.now() < (rec.nextEligibleAt || 0)) return false;
-    const plan = getExamPlan(totalBankCount, masteredCount);
+    var plan = getExamPlan(totalBankCount || 0, masteredCount || 0);
     if (plan.minQuestionsBetween > 0) {
-      if ((prof.answerSeq || 0) - (rec.seqAtLearning || 0) < plan.minQuestionsBetween) return false;
+      if ((prof.answerSeq || 0) - (rec.seqAtLearning || 0) < plan.minQuestionsBetween) {
+        return false;
+      }
     }
     return true;
   }
 
   function needsRefresh(qId) {
-    const rec = activeProfileObj().questions[qId];
-    return Boolean(rec && rec.status === "mastered" && Date.now() - (rec.lastAnsweredAt || 0) > REFRESH_AFTER_MS);
+    var rec = activeProfileObj().questions[qId];
+    return Boolean(
+      rec &&
+        rec.status === "mastered" &&
+        Date.now() - (rec.lastAnsweredAt || 0) > REFRESH_AFTER_MS
+    );
   }
 
   function toggleFlag(qId) {
-    const rec = ensureQuestionRecord(qId);
+    var rec = ensureQuestionRecord(qId);
     rec.flagged = !rec.flagged;
     saveState(state);
     return rec.flagged;
   }
 
   function updateStudyStreak(prof) {
-    const today = localDateStr();
+    var today = localDateStr();
     if (prof.lastStudyDate === today) {
       if (!prof.streakDays) prof.streakDays = 1;
       return;
     }
-    const yDate = new Date();
+    var yDate = new Date();
     yDate.setDate(yDate.getDate() - 1);
-    prof.streakDays = prof.lastStudyDate === localDateStr(yDate) ? (prof.streakDays || 0) + 1 : 1;
+    prof.streakDays =
+      prof.lastStudyDate === localDateStr(yDate) ? (prof.streakDays || 0) + 1 : 1;
     prof.lastStudyDate = today;
   }
 
   function formatRemainingWait(rec, prof, plan) {
-    const hoursLeft = Math.ceil(Math.max(0, (rec.nextEligibleAt || 0) - Date.now()) / HOUR_MS);
+    var msLeft = Math.max(0, (rec.nextEligibleAt || 0) - Date.now());
+    var hoursLeft = Math.ceil(msLeft / HOUR_MS);
     if (plan.minQuestionsBetween > 0) {
-      const qLeft = Math.max(0, plan.minQuestionsBetween - ((prof.answerSeq || 0) - (rec.seqAtLearning || 0)));
-      if (hoursLeft > 0 && qLeft > 0) return `om ca ${hoursLeft} tim (och efter ${qLeft} andra frågor)`;
-      if (qLeft > 0) return `efter ${qLeft} andra frågor`;
+      var gap = (prof.answerSeq || 0) - (rec.seqAtLearning || 0);
+      var qLeft = Math.max(0, plan.minQuestionsBetween - gap);
+      if (hoursLeft > 0 && qLeft > 0) {
+        return "om ca " + hoursLeft + " tim (och efter " + qLeft + " andra fr\u00e5gor)";
+      }
+      if (qLeft > 0) return "efter " + qLeft + " andra fr\u00e5gor";
     }
-    if (hoursLeft <= 1) return "om mindre än 1 timme";
-    if (hoursLeft >= 12) return "efter en natts sömn (imorgon)";
-    return `om ca ${hoursLeft} timmar`;
+    if (hoursLeft <= 1) return "om mindre \u00e4n 1 timme";
+    if (hoursLeft >= 12) return "efter en natts s\u00f6mn (imorgon)";
+    return "om ca " + hoursLeft + " timmar";
   }
 
-  function recordAnswer(qId, isCorrect, opts = {}) {
-    const prof = activeProfileObj();
-    const rec = ensureQuestionRecord(qId);
-    const prevStatus = rec.status;
-    const now = Date.now();
-    const plan = getExamPlan(opts.totalBankCount || 0, opts.masteredCount || 0);
+  function recordAnswer(qId, isCorrect, opts) {
+    var options = opts || {};
+    var prof = activeProfileObj();
+    var rec = ensureQuestionRecord(qId);
+    var prevStatus = rec.status;
+    var now = Date.now();
+    var plan = getExamPlan(options.totalBankCount || 0, options.masteredCount || 0);
 
     prof.answerSeq = (prof.answerSeq || 0) + 1;
     rec.attempts += 1;
     rec.lastAnsweredAt = now;
     updateStudyStreak(prof);
 
-    let memoryNote = "";
-    let upgradedToGreen = false;
-    let heldAtYellow = false;
+    var memoryNote = "";
+    var upgradedToGreen = false;
+    var heldAtYellow = false;
 
     if (!isCorrect) {
       prof.totalWrong += 1;
@@ -289,7 +332,8 @@
       rec.status = "wrong";
       rec.streak = 0;
       rec.nextEligibleAt = 0;
-      memoryNote = "Felsvar (Röd) – sparad i Mina frågor så du enkelt kan träna bort den.";
+      memoryNote =
+        "Felsvar (R\u00f6d) \u2013 sparad i Mina fr\u00e5gor s\u00e5 du enkelt kan tr\u00e4na bort den.";
     } else {
       prof.totalCorrect += 1;
       rec.correctCount += 1;
@@ -301,42 +345,54 @@
         rec.nextEligibleAt = now + plan.cooldownMs;
         memoryNote =
           plan.mode === "sharp"
-            ? "På väg (1/2 Gul) – i skarpt läge kan den bli Grön Signal om 4 timmar (och 15 andra frågor)."
-            : "På väg (1/2 Gul) – vilar nu så hjärnan sparar regeln i sömnen. Kan bli Grön Signal imorgon.";
+            ? "P\u00e5 v\u00e4g (1/2 Gul) \u2013 i skarpt l\u00e4ge kan den bli Gr\u00f6n Signal om 4 timmar (och 15 andra fr\u00e5gor)."
+            : "P\u00e5 v\u00e4g (1/2 Gul) \u2013 vilar nu s\u00e5 hj\u00e4rnan sparar regeln i s\u00f6mnen. Kan bli Gr\u00f6n Signal imorgon.";
       } else if (prevStatus === "learning") {
-        const timeOk = now >= (rec.nextEligibleAt || 0);
-        const gapOk =
+        var timeOk = now >= (rec.nextEligibleAt || 0);
+        var gapOk =
           plan.minQuestionsBetween === 0 ||
           prof.answerSeq - (rec.seqAtLearning || 0) >= plan.minQuestionsBetween;
 
-        if (timeOk && gapOk && !opts.isSameSessionRetry) {
+        if (timeOk && gapOk && !options.isSameSessionRetry) {
           rec.status = "mastered";
           rec.streak = 2;
           rec.masteredAt = now;
           upgradedToGreen = true;
-          memoryNote = "Grön Signal (2/2)! Du kom ihåg regeln efter vila – nu är frågan behärskad.";
+          memoryNote =
+            "Gr\u00f6n Signal (2/2)! Du kom ih\u00e5g regeln efter vila \u2013 nu \u00e4r fr\u00e5gan beh\u00e4rskad.";
         } else {
           heldAtYellow = true;
-          memoryNote = `Rätt! För att bli helt Grön Signal (2/2) behöver du klara frågan igen ${formatRemainingWait(rec, prof, plan)}.`;
+          memoryNote =
+            "R\u00e4tt! F\u00f6r att bli helt Gr\u00f6n Signal (2/2) beh\u00f6ver du klara fr\u00e5gan igen " +
+            formatRemainingWait(rec, prof, plan) +
+            ".";
         }
       } else {
         rec.status = "mastered";
         rec.streak = 2;
-        memoryNote = "Grön Signal (2/2) – starkt, kunskapen sitter fortfarande!";
+        memoryNote = "Gr\u00f6n Signal (2/2) \u2013 starkt, kunskapen sitter fortfarande!";
       }
     }
 
     saveState(state);
-    return { status: rec.status, prevStatus, upgradedToGreen, heldAtYellow, memoryNote };
+    return {
+      status: rec.status,
+      prevStatus: prevStatus,
+      upgradedToGreen: upgradedToGreen,
+      heldAtYellow: heldAtYellow,
+      memoryNote: memoryNote
+    };
   }
 
   function recordExamResult(exam) {
-    const prof = activeProfileObj();
-    const examSetId = exam.examSetId || `set_${Date.now()}`;
-    const hadPrev = prof.examHistory.some((e) => e.examSetId === examSetId);
-    const entry = {
-      id: `exam_${Date.now()}`,
-      examSetId,
+    var prof = activeProfileObj();
+    var examSetId = exam.examSetId || "set_" + Date.now();
+    var hadPrev = prof.examHistory.some(function (e) {
+      return e.examSetId === examSetId;
+    });
+    var entry = {
+      id: "exam_" + Date.now(),
+      examSetId: examSetId,
       dateStr: localDateStr(),
       timestamp: Date.now(),
       score: exam.score,
@@ -348,29 +404,39 @@
       durationSec: exam.durationSec || 0
     };
     prof.examHistory.unshift(entry);
-    if (prof.examHistory.length > 30) prof.examHistory = prof.examHistory.slice(0, 30);
+    if (prof.examHistory.length > 30) {
+      prof.examHistory = prof.examHistory.slice(0, 30);
+    }
     saveState(state);
     return entry;
   }
 
-  function getSummary(questions = []) {
-    const prof = activeProfileObj();
-    const totalBank = questions.length;
-    let exploredCount = 0;
-    let masteredCount = 0;
-    let wrongCount = 0;
-    let learningCount = 0;
-    let flaggedCount = 0;
-    const byCategory = {};
+  function getSummary(questions) {
+    var qList = questions || [];
+    var prof = activeProfileObj();
+    var totalBank = qList.length;
+    var exploredCount = 0;
+    var masteredCount = 0;
+    var wrongCount = 0;
+    var learningCount = 0;
+    var flaggedCount = 0;
+    var byCategory = {};
 
-    questions.forEach((q) => {
+    for (var i = 0; i < qList.length; i += 1) {
+      var q = qList[i];
       if (!byCategory[q.category]) {
-        byCategory[q.category] = { total: 0, explored: 0, mastered: 0, wrong: 0, learning: 0 };
+        byCategory[q.category] = {
+          total: 0,
+          explored: 0,
+          mastered: 0,
+          wrong: 0,
+          learning: 0
+        };
       }
-      const cat = byCategory[q.category];
+      var cat = byCategory[q.category];
       cat.total += 1;
-      const rec = prof.questions[q.id];
-      if (!rec) return;
+      var rec = prof.questions[q.id];
+      if (!rec) continue;
       if (rec.flagged) flaggedCount += 1;
       if (rec.attempts > 0) {
         exploredCount += 1;
@@ -386,87 +452,99 @@
         learningCount += 1;
         cat.learning += 1;
       }
-    });
+    }
 
-    let readyGreenCount = 0;
-    let restingYellowCount = 0;
-    questions.forEach((q) => {
-      const rec = prof.questions[q.id];
-      if (rec && rec.status === "learning") {
-        if (isReadyForGreen(q.id, totalBank, masteredCount)) readyGreenCount += 1;
+    var readyGreenCount = 0;
+    var restingYellowCount = 0;
+    for (var j = 0; j < qList.length; j += 1) {
+      var qItem = qList[j];
+      var r = prof.questions[qItem.id];
+      if (r && r.status === "learning") {
+        if (isReadyForGreen(qItem.id, totalBank, masteredCount)) readyGreenCount += 1;
         else restingYellowCount += 1;
       }
-    });
+    }
 
     return {
-      totalBank,
-      exploredCount,
-      masteredCount,
-      wrongCount,
-      learningCount,
-      readyGreenCount,
-      restingYellowCount,
-      flaggedCount,
+      totalBank: totalBank,
+      exploredCount: exploredCount,
+      masteredCount: masteredCount,
+      wrongCount: wrongCount,
+      learningCount: learningCount,
+      readyGreenCount: readyGreenCount,
+      restingYellowCount: restingYellowCount,
+      flaggedCount: flaggedCount,
       exploredPct: totalBank > 0 ? Math.round((exploredCount / totalBank) * 100) : 0,
       masteredPct: totalBank > 0 ? Math.round((masteredCount / totalBank) * 100) : 0,
-      byCategory
+      byCategory: byCategory
     };
   }
 
   function getActiveStreakDays(prof) {
     if (!prof.lastStudyDate || !prof.streakDays) return 0;
-    const today = localDateStr();
-    const yDate = new Date();
+    var today = localDateStr();
+    var yDate = new Date();
     yDate.setDate(yDate.getDate() - 1);
-    return prof.lastStudyDate === today || prof.lastStudyDate === localDateStr(yDate) ? prof.streakDays : 0;
+    return prof.lastStudyDate === today || prof.lastStudyDate === localDateStr(yDate)
+      ? prof.streakDays
+      : 0;
   }
 
   function getWeekSeconds(prof) {
-    let sum = 0;
-    const now = new Date();
-    for (let i = 0; i < 7; i += 1) {
-      const d = new Date(now.getFullYear(), now.getMonth(), now.getDate() - i);
+    var sum = 0;
+    var now = new Date();
+    for (var i = 0; i < 7; i += 1) {
+      var d = new Date(now.getFullYear(), now.getMonth(), now.getDate() - i);
       sum += prof.dailySeconds[localDateStr(d)] || 0;
     }
     return sum;
   }
 
-  function getStats(questions = []) {
-    const prof = activeProfileObj();
-    const summary = getSummary(questions);
-    const totalAnswers = (prof.totalCorrect || 0) + (prof.totalWrong || 0);
+  function getStats(questions) {
+    var prof = activeProfileObj();
+    var summary = getSummary(questions || []);
+    var totalAnswers = (prof.totalCorrect || 0) + (prof.totalWrong || 0);
+    var passedList = prof.examHistory.filter(function (e) {
+      return e.passed;
+    });
+    var firstTryList = prof.examHistory.filter(function (e) {
+      return e.firstTryPass;
+    });
+
     return {
       totalSeconds: prof.totalSeconds || 0,
       weekSeconds: getWeekSeconds(prof),
       totalCorrect: prof.totalCorrect || 0,
       totalWrong: prof.totalWrong || 0,
-      accuracyPct: totalAnswers > 0 ? Math.round((prof.totalCorrect / totalAnswers) * 100) : null,
+      accuracyPct:
+        totalAnswers > 0 ? Math.round((prof.totalCorrect / totalAnswers) * 100) : null,
       examsTotal: prof.examHistory.length,
-      examsPassed: prof.examHistory.filter((e) => e.passed).length,
-      firstTryPassed: prof.examHistory.filter((e) => e.firstTryPass).length,
+      examsPassed: passedList.length,
+      firstTryPassed: firstTryList.length,
       streakDays: getActiveStreakDays(prof),
       examHistory: prof.examHistory.slice(0, 10),
       byCategory: summary.byCategory
     };
   }
 
-  function formatDuration(seconds = 0) {
-    const mins = Math.floor(seconds / 60);
-    if (mins < 1 && seconds > 0) return "under 1 min";
-    if (mins < 60) return `${mins} min`;
-    const h = Math.floor(mins / 60);
-    const rem = mins % 60;
-    return rem > 0 ? `${h} tim ${rem} min` : `${h} tim`;
+  function formatDuration(seconds) {
+    var sec = seconds || 0;
+    var mins = Math.floor(sec / 60);
+    if (mins < 1 && sec > 0) return "under 1 min";
+    if (mins < 60) return mins + " min";
+    var h = Math.floor(mins / 60);
+    var rem = mins % 60;
+    return rem > 0 ? h + " tim " + rem + " min" : h + " tim";
   }
 
   function saveFeedbackReport(report) {
-    const prof = activeProfileObj();
-    const entry = {
-      id: `fb_${Date.now()}`,
+    var prof = activeProfileObj();
+    var entry = {
+      id: "fb_" + Date.now(),
       profile: state.activeProfile,
       questionId: report.questionId || "okand",
       type: report.type || "sprak",
-      comment: (report.comment || "").trim(),
+      comment: String(report.comment || "").trim(),
       createdAt: new Date().toISOString()
     };
     prof.feedbackReports.unshift(entry);
@@ -478,15 +556,16 @@
     lastActivityAt = Date.now();
   }
 
-  ["pointerdown", "keydown", "touchstart", "scroll"].forEach((evt) => {
-    window.addEventListener(evt, pingActivity, { passive: true });
-  });
+  var events = ["pointerdown", "keydown", "touchstart", "scroll"];
+  for (var eIdx = 0; eIdx < events.length; eIdx += 1) {
+    window.addEventListener(events[eIdx], pingActivity, { passive: true });
+  }
 
-  setInterval(() => {
+  setInterval(function () {
     if (document.visibilityState !== "visible") return;
     if (Date.now() - lastActivityAt > IDLE_TIMEOUT_MS) return;
-    const prof = activeProfileObj();
-    const today = localDateStr();
+    var prof = activeProfileObj();
+    var today = localDateStr();
     prof.totalSeconds = (prof.totalSeconds || 0) + 1;
     prof.dailySeconds[today] = (prof.dailySeconds[today] || 0) + 1;
     unsavedSeconds += 1;
@@ -496,7 +575,7 @@
     }
   }, 1000);
 
-  document.addEventListener("visibilitychange", () => {
+  document.addEventListener("visibilitychange", function () {
     if (document.visibilityState !== "visible" && unsavedSeconds > 0) {
       unsavedSeconds = 0;
       saveState(state);
@@ -506,23 +585,23 @@
   });
 
   window.GronStorage = {
-    PROFILES,
-    getActiveProfileName,
-    setActiveProfile,
-    resetActiveProfile,
-    getExamDate,
-    setExamDate,
-    getExamPlan,
-    getQuestionRecord,
-    isReadyForGreen,
-    needsRefresh,
-    toggleFlag,
-    recordAnswer,
-    recordExamResult,
-    getSummary,
-    getStats,
-    formatDuration,
-    saveFeedbackReport,
-    pingActivity
+    PROFILES: PROFILES,
+    getActiveProfileName: getActiveProfileName,
+    setActiveProfile: setActiveProfile,
+    resetActiveProfile: resetActiveProfile,
+    getExamDate: getExamDate,
+    setExamDate: setExamDate,
+    getExamPlan: getExamPlan,
+    getQuestionRecord: getQuestionRecord,
+    isReadyForGreen: isReadyForGreen,
+    needsRefresh: needsRefresh,
+    toggleFlag: toggleFlag,
+    recordAnswer: recordAnswer,
+    recordExamResult: recordExamResult,
+    getSummary: getSummary,
+    getStats: getStats,
+    formatDuration: formatDuration,
+    saveFeedbackReport: saveFeedbackReport,
+    pingActivity: pingActivity
   };
 })();
