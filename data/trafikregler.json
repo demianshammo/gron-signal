@@ -1,1 +1,242 @@
-
+[
+  {
+    "id": "tr-101",
+    "category": "trafikregler",
+    "level": "grund",
+    "sceneId": "scene-right-rule",
+    "question": "Du kör rakt fram i en fyrvägskorsning i ett villaområde utan vägmärken eller trafikljus. En personbil B närmar sig från gatan på din högra sida. Vad gäller?",
+    "options": [
+      "Du har företräde eftersom du kör rakt fram utan att svänga.",
+      "Du har väjningsplikt mot bilen från höger enligt högerregeln och ska sänka farten i god tid.",
+      "Den bil som håller högst hastighet mot korsningen kör först.",
+      "Bilen från höger har väjningsplikt om dess gata ser något smalare ut."
+    ],
+    "correctIndex": 1,
+    "explanation": "När två fordons kurser skär varandra i en korsning utan väjningsmärken eller huvudled gäller högerregeln. Du ska sänka farten tydligt och i god tid visa att du tänker väja.",
+    "lawRef": "Trafikförordningen (1998:1276) 3 kap. 18 § (högerregeln) och 3 kap. 5 § (tydligt visa avsikt att väja)."
+  },
+  {
+    "id": "tr-102",
+    "category": "trafikregler",
+    "level": "prov",
+    "sceneId": "scene-t-junction",
+    "question": "Du kör rakt fram på den genomgående vägen i en T-korsning där huvudledsskylt och väjningsmärken saknas. Från den anslutande gatan till höger kommer en bil. Vem ska väja?",
+    "options": [
+      "Bilen från höger ska väja eftersom dess väg slutar i T-korsningen.",
+      "Utfartsregeln gäller alltid i alla T-korsningar.",
+      "Du ska väja för bilen från höger – högerregeln gäller även i T-korsningar.",
+      "Den som kör rakt fram har alltid företräde framför svängande trafik."
+    ],
+    "correctIndex": 2,
+    "explanation": "En vanlig missuppfattning är att den raka vägen i en T-korsning har företräde. Saknas vägmärken (och högervägen är en riktig gata, inte en fastighetsutfart) gäller högerregeln fullt ut.",
+    "lawRef": "Trafikförordningen (1998:1276) 3 kap. 18 § (högerregeln i vägkorsning)."
+  },
+  {
+    "id": "tr-103",
+    "category": "trafikregler",
+    "level": "grund",
+    "sceneId": "sign-crosswalk",
+    "question": "Vilken skyldighet har du mot gående när du närmar dig ett obevakat övergångsställe?",
+    "options": [
+      "Du har väjningsplikt mot gående som har gått ut på eller just ska gå ut på övergångsstället.",
+      "Du behöver bara väja om fotgängaren redan har hunnit ut i ditt eget körfält.",
+      "Fotgängare och bilister har ömsesidig väjningsplikt utan företräde för någon.",
+      "Du måste alltid stanna helt före övergångsstället även om ingen gående finns i närheten."
+    ],
+    "correctIndex": 0,
+    "explanation": "Vid ett obevakat övergångsställe har förare väjningsplikt mot gående som har gått ut på eller just ska gå ut på övergångsstället. Sänk farten mjukt i god tid så att den gående ser att du släpper fram.",
+    "lawRef": "Trafikförordningen (1998:1276) 3 kap. 61 § (väjningsplikt vid obevakat övergångsställe)."
+  },
+  {
+    "id": "tr-104",
+    "category": "trafikregler",
+    "level": "medel",
+    "sceneId": "sign-crosswalk",
+    "question": "Du kör på en gata med två körfält i din riktning. Bilen i körfältet bredvid dig har saktat in precis före ett obevakat övergångsställe. Hur måste du agera?",
+    "options": [
+      "Passera i oförändrad fart om du inte ser någon fotgängare framför din egen bil.",
+      "Tuta kort för att varna eventuella gående och rulla sedan förbi.",
+      "Byta till vägrenen och passera på utsidan.",
+      "Sakta ner och stanna – det är förbjudet att köra om eller passera ett fordon strax före ett obevakat övergångsställe."
+    ],
+    "correctIndex": 3,
+    "explanation": "Det stillastående eller inbromsande fordonet skymmer sikten mot gående som redan kan vara på väg över. Det är därför förbjudet att köra om eller passera andra fordon strax före eller på ett obevakat övergångsställe.",
+    "lawRef": "Trafikförordningen (1998:1276) 3 kap. 40 § (omkörningsförbud vid obevakat övergångsställe)."
+  },
+  {
+    "id": "tr-105",
+    "category": "trafikregler",
+    "level": "grund",
+    "sceneId": "scene-stop-10m",
+    "question": "Hur nära ett övergångsställe eller en vägkorsning är det förbjudet att stanna eller parkera ett fordon?",
+    "options": [
+      "Inom 5 meter.",
+      "Inom 10 meter före ett övergångsställe samt i eller inom 10 meter från en vägkorsning.",
+      "Inom 15 meter före och efter ett övergångsställe.",
+      "Inom 30 meter i tätort."
+    ],
+    "correctIndex": 1,
+    "explanation": "För att inte skymma sikten är det förbjudet att både stanna och parkera inom 10 meter före ett övergångsställe, en cykelpassage eller en cykelöverfart, samt i en vägkorsning eller inom 10 meter från korsande körbanas närmaste ytterkant.",
+    "lawRef": "Trafikförordningen (1998:1276) 3 kap. 52 § (10-metersregeln)."
+  },
+  {
+    "id": "tr-106",
+    "category": "trafikregler",
+    "level": "medel",
+    "sceneId": "scene-bus-70",
+    "question": "Du kör på en väg där högsta tillåtna hastighet är 70 km/h. Vid en hållplats står en buss och blinkar vänster för att köra ut. Vem har väjningsplikt?",
+    "options": [
+      "Du har väjningsplikt och måste stanna för bussen på alla vägar upp till 70 km/h.",
+      "Ni har lika stort ansvar och den som accelererar först har företräde.",
+      "Bussföraren har väjningsplikt mot dig, eftersom bussens företräde bara gäller på vägar med högst 50 km/h.",
+      "Du måste alltid byta till mötande körfält för att släppa ut bussen."
+    ],
+    "correctIndex": 2,
+    "explanation": "Skyldigheten att sakta in och släppa ut buss från hållplats gäller bara på vägar där hastighetsgränsen är 50 km/h eller lägre. På 60-väg, 70-väg och uppåt har bussföraren väjningsplikt – men håll ändå god beredskap.",
+    "lawRef": "Trafikförordningen (1998:1276) 3 kap. 21 § och 3 kap. 45 §."
+  },
+  {
+    "id": "tr-107",
+    "category": "trafikregler",
+    "level": "medel",
+    "sceneId": "scene-highway-merge",
+    "question": "Du kör i höger körfält på en motorväg och närmar dig en påfart (accelerationsfält) där en bil B är på väg ut på motorvägen. Vad gäller?",
+    "options": [
+      "Ömsesidigt samspel gäller – föraren på påfarten ska anpassa sin fart och du på motorvägen ska underlätta infarten.",
+      "Du på motorvägen har ovillkorlig förkörsrätt och ska aldrig ändra fart eller körfält.",
+      "Högerregeln gäller så att du alltid måste bromsa för trafik från påfarten.",
+      "Bilen på påfarten måste stanna helt vid slutet av accelerationsfältet."
+    ],
+    "correctIndex": 0,
+    "explanation": "Vid påfart via accelerationsfält har ingen av er ensam företrädesrätt eller vanlig väjningsplikt. Båda förarna ska visa ömsesidig hänsyn, och du som kör på motorvägen ska underlätta infarten (t.ex. anpassa farten eller byta till ett fritt vänsterkörfält).",
+    "lawRef": "Trafikförordningen (1998:1276) 3 kap. 44 § första stycket (samspel vid accelerationsfält)."
+  },
+  {
+    "id": "tr-108",
+    "category": "trafikregler",
+    "level": "prov",
+    "sceneId": "scene-right-overtake",
+    "question": "På en väg med två körfält i din färdriktning är hastighetsgränsen 70 km/h. Bilen i vänster körfält håller 60 km/h. Får du passera bilen genom att köra i det högra körfältet?",
+    "options": [
+      "Nej, det är alltid förbjudet att passera på höger sida i Sverige.",
+      "Ja, på väg med minst två körfält i samma riktning och högst 70 km/h är det tillåtet att välja lämpligaste körfält och passera till höger.",
+      "Bara om bilen i vänster körfält blinkar vänster.",
+      "Bara om det är tät kö i under 30 km/h."
+    ],
+    "correctIndex": 1,
+    "explanation": "När det finns minst två markerade körfält i samma färdriktning och högsta tillåtna hastighet är 70 km/h eller lägre får du köra i det körfält som passar din fortsatta färd bäst – och då även passera fordon till höger.",
+    "lawRef": "Trafikförordningen (1998:1276) 3 kap. 7 § fjärde stycket och 3 kap. 31 §."
+  },
+  {
+    "id": "tr-109",
+    "category": "trafikregler",
+    "level": "prov",
+    "sceneId": "scene-police-priority",
+    "question": "Du kör på huvudled mot en korsning där trafikljuset lyser grönt, men mitt i korsningen står en polisman med uppsträckt hand (stopptecken). Vad gäller?",
+    "options": [
+      "Trafikljuset gäller högst så länge det fungerar och lyser grönt.",
+      "Huvudledsskylten ger dig rätt att rulla förbi om ingen korsande trafik syns.",
+      "Du får köra om du svänger höger istället för att köra rakt fram.",
+      "Du måste stanna – polismans tecken gäller alltid högst, före både trafiksignaler, vägmärken och trafikregler."
+    ],
+    "correctIndex": 3,
+    "explanation": "Rangordningen i trafiken är alltid: 1. Polismans tecken, 2. Trafiksignaler (trafikljus), 3. Vägmärken, 4. Allmänna trafikregler (såsom högerregeln).",
+    "lawRef": "Trafikförordningen (1998:1276) 2 kap. 2 § och 2 kap. 3 § (prioritetsordning i trafiken)."
+  },
+  {
+    "id": "tr-110",
+    "category": "trafikregler",
+    "level": "grund",
+    "sceneId": "scene-solid-line",
+    "question": "Framför dig på en landsväg kör en traktor i 30 km/h. Mittlinjen har en heldragen vit spärrlinje på din sida och sikten framåt är fri. Får du korsa linjen för att köra om?",
+    "options": [
+      "Nej, du får inte överskrida en heldragen spärrlinje med något hjul för att köra om en rullande traktor.",
+      "Ja, traktorer och LGF-fordon är alltid undantagna från spärrlinjer.",
+      "Ja, om endast bilens vänstra hjulpar passerar över den heldragna linjen.",
+      "Ja, om du inte överskrider vägens hastighetsgräns under omkörningen."
+    ],
+    "correctIndex": 0,
+    "explanation": "Ett fordon får inte med något hjul överskrida en heldragen spärrlinje på sin sida. Undantag gäller bara vid t.ex. ett stillastående hinder på vägen eller utfart till fastighet – inte för att köra om en traktor i rullning.",
+    "lawRef": "Vägmärkesförordningen (2007:90) 4 kap. 2-3 §§ (spärrlinje)."
+  },
+  {
+    "id": "tr-111",
+    "category": "trafikregler",
+    "level": "medel",
+    "sceneId": "scene-default-speed",
+    "question": "Vilka är Sveriges bashastigheter inom respektive utanför tättbebyggt område när inga hastighetsskyltar anger något annat?",
+    "options": [
+      "30 km/h inom tättbebyggt område och 80 km/h utanför.",
+      "40 km/h inom tättbebyggt område och 90 km/h utanför.",
+      "50 km/h inom tättbebyggt område och 70 km/h utanför tättbebyggt område.",
+      "50 km/h inom tättbebyggt område och 80 km/h utanför."
+    ],
+    "correctIndex": 2,
+    "explanation": "Om inga vägmärken eller lokala föreskrifter visar en annan gräns är den generella bashastigheten 50 km/h inom tättbebyggt område och 70 km/h utanför tättbebyggt område.",
+    "lawRef": "Trafikförordningen (1998:1276) 3 kap. 17 § (bashastighet)."
+  },
+  {
+    "id": "tr-112",
+    "category": "trafikregler",
+    "level": "prov",
+    "sceneId": "scene-bicycle-passage",
+    "question": "Du svänger höger i en korsning och ska direkt efter svängen korsa en obevakad cykelpassage där en cyklist närmar sig. Vad gäller?",
+    "options": [
+      "Cyklisten måste alltid stanna och vänta eftersom det inte är en cykelöverfart.",
+      "Du ska köra med låg hastighet och ge cyklisten som är ute på eller just ska ut på passagen tillfälle att passera.",
+      "Högerregeln avgör beroende på vilket håll cyklisten kommer ifrån.",
+      "Du har företräde så länge du slog på höger blinkers i god tid före svängen."
+    ],
+    "correctIndex": 1,
+    "explanation": "När du korsar en obevakad cykelpassage i samband med att du svänger i en korsning (eller kör ut ur en cirkulationsplats) måste du hålla låg fart och ge cyklister och mopedister klass II tillfälle att passera.",
+    "lawRef": "Trafikförordningen (1998:1276) 3 kap. 60 § andra stycket (korsande av cykelpassage efter sväng)."
+  },
+  {
+    "id": "tr-113",
+    "category": "trafikregler",
+    "level": "medel",
+    "sceneId": "scene-parking-24h",
+    "question": "Hur länge i följd får du parkera en personbil på en vanlig gata en helgfri tisdag om ingen tilläggstavla anger någon tidsgräns?",
+    "options": [
+      "Högst 12 timmar i följd.",
+      "Högst 7 dygn i följd.",
+      "Obegränsad tid så länge bilen inte hindrar sopbilen.",
+      "Högst 24 timmar i följd på vardagar (utom vardag före söndag och helgdag)."
+    ],
+    "correctIndex": 3,
+    "explanation": "Enligt 24-timmarsregeln får ett fordon parkeras högst 24 timmar i följd på allmän plats på vardagar, utom vardag före söndag och helgdag (under helgen får bilen alltså stå kvar till måndag om inget annat skyltas).",
+    "lawRef": "Trafikförordningen (1998:1276) 3 kap. 49 a § (24-timmarsregeln)."
+  },
+  {
+    "id": "tr-114",
+    "category": "trafikregler",
+    "level": "medel",
+    "sceneId": "scene-emergency-vehicle",
+    "question": "En ambulans med påslagna blåljus och sirener närmar sig bakifrån på en landsväg. Hur ska du agera?",
+    "options": [
+      "Lämna fri väg genom att tydligt hålla åt sidan och vid behov sakta ner eller stanna.",
+      "Öka farten över hastighetsgränsen så att du inte bromsar upp ambulansen.",
+      "Tvärbromsa mitt i ditt körfält så att ambulansen kan välja sida själv.",
+      "Köra mot rött ljus i nästa korsning utan att se efter korsande trafik."
+    ],
+    "correctIndex": 0,
+    "explanation": "Trafikanter är skyldiga att lämna fri väg för utryckningsfordon som avger larm med blåljus och siren. Visa tydligt att du sett fordonet genom att hålla åt sidan och vid behov stanna på en säker plats.",
+    "lawRef": "Trafikförordningen (1998:1276) 2 kap. 5 § (skyldighet att lämna fri väg för utryckningsfordon)."
+  },
+  {
+    "id": "tr-115",
+    "category": "trafikregler",
+    "level": "prov",
+    "sceneId": "scene-zipper-merge",
+    "question": "Två körfält i samma färdriktning går ihop till ett körfält längre fram. Hur ska sammanvävningen ske enligt lagen?",
+    "options": [
+      "Förarna i det vänstra körfältet har alltid full väjningsplikt mot höger körfält.",
+      "Förarna i det högra körfältet ska väja enligt högerregeln.",
+      "Fordonen i båda körfälten ska anpassa sig ömsesidigt till varandra (blixtlåsprincipen) framme där körfälten går ihop.",
+      "Alla måste byta körfält minst 500 meter innan vägen smalnar av."
+    ],
+    "correctIndex": 2,
+    "explanation": "När två körfält löper samman till ett ska förarna under ömsesidigt hänsynstagande anpassa sig till de nya förhållandena – i praktiken genom att släppa in vartannat fordon (blixtlåsprincipen) framme vid sammangåendet.",
+    "lawRef": "Trafikförordningen (1998:1276) 3 kap. 44 § andra stycket (sammangående körfält)."
+  }
+]
