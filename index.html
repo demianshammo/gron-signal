@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#157A4C">
+  <meta name="description" content="Grön Signal – B-körkortsteori på enkel vardagssvenska.">
+  <title>Grön Signal – Körkortsteori</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="assets/icon-192.png" type="image/png">
+  <link rel="apple-touch-icon" href="assets/icon-192.png">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- =========================================================
+       VY 1: STARTSIDA
+       ========================================================= -->
+  <main id="view-home" class="view view-home">
+    <div class="home-container">
+
+      <!-- Sidhuvud med logga och profilbyte -->
+      <header class="home-header">
+        <div class="brand">
+          <span class="brand-signal" aria-hidden="true"></span>
+          <div>
+            <h1 class="brand-title">Grön Signal</h1>
+            <p class="brand-subtitle">B-körkortsteori på enkel svenska</p>
+          </div>
+        </div>
+
+        <!-- Profilval (upp till 4 profiler för familj/handledare) -->
+        <div class="profile-box" aria-label="Välj vem som pluggar">
+          <span class="profile-label">Vem pluggar?</span>
+          <div id="profile-list" class="profile-pills">
+            <button type="button" class="pill-btn is-active" data-profile="p1">Jag</button>
+            <button type="button" class="pill-btn" data-profile="p2">Fru</button>
+            <button type="button" class="pill-btn" data-profile="p3">Son</button>
+            <button type="button" id="btn-edit-profiles" class="pill-btn pill-muted" title="Byt namn på profiler">Byt namn</button>
+          </div>
+        </div>
+      </header>
+
+      <!-- Kort 1: Valfritt provdatum -->
+      <section class="card" aria-labelledby="heading-exam-date">
+        <div class="card-row-between">
+          <h2 id="heading-exam-date" class="card-title">Provdatum <span class="text-muted">(valfritt)</span></h2>
+          <button type="button" id="btn-clear-date" class="link-btn hidden">Ta bort datum</button>
+        </div>
+        <div class="exam-date-controls">
+          <input type="date" id="input-exam-date" class="date-input" aria-label="Välj datum för ditt teoriprov">
+        </div>
+        <p id="exam-plan-text" class="plan-banner">
+          Inget datum valt än. Du pluggar i lugn takt och varje fråga vilar minst en natt innan den blir grön.
+        </p>
+      </section>
+
+      <!-- Kort 2: Framsteg & kontrollvyer -->
+      <section class="card" aria-labelledby="heading-progress">
+        <div class="card-row-between">
+          <h2 id="heading-progress" class="card-title">Ditt läge mot Grön Signal</h2>
+          <span id="readiness-badge" class="status-pill">På uppvärmning</span>
+        </div>
+
+        <div class="progress-track" aria-hidden="true">
+          <div id="progress-fill-green" class="progress-fill-green" style="width: 0%"></div>
+          <div id="progress-fill-yellow" class="progress-fill-yellow" style="width: 0%"></div>
+        </div>
+
+        <div class="signal-grid">
+          <div class="signal-stat signal-green">
+            <span id="count-green" class="signal-number">0</span>
+            <span class="signal-label">Behärskade (2/2)</span>
+          </div>
+          <div class="signal-stat signal-yellow">
+            <span id="count-yellow" class="signal-number">0</span>
+            <span class="signal-label">På väg (1/2)</span>
+          </div>
+          <div class="signal-stat signal-red">
+            <span id="count-red" class="signal-number">0</span>
+            <span class="signal-label">Felsvar</span>
+          </div>
+        </div>
+
+        <div class="control-buttons">
+          <button type="button" id="btn-open-questions" class="btn-secondary">Mina frågor</button>
+          <button type="button" id="btn-open-stats" class="btn-secondary">Min statistik</button>
+        </div>
+      </section>
+
+      <!-- Kort 3: Välj läge, område och starta -->
+      <section class="card" aria-labelledby="heading-start">
+        <h2 id="heading-start" class="card-title">Välj pass</h2>
+
+        <!-- Val av läge -->
+        <div class="mode-grid" role="group" aria-label="Välj pluggläge">
+          <button type="button" class="mode-card is-active" data-mode="training">
+            <span class="mode-title">Träna i egen takt</span>
+            <span class="mode-desc">Förklaring direkt efter varje svar</span>
+          </button>
+          <button type="button" class="mode-card" data-mode="exam">
+            <span class="mode-title">Teoriprov (70 frågor)</span>
+            <span class="mode-desc">50 minuter · Godkänt 52 av 65</span>
+          </button>
+        </div>
+
+        <!-- Val av område (visas i Träningsläge) -->
+        <div id="training-options" class="training-options">
+          <p class="sub-label">Område</p>
+          <div id="area-list" class="area-chips">
+            <button type="button" class="chip-btn is-active" data-area="all">Alla områden</button>
+            <button type="button" class="chip-btn" data-area="trafikregler">Trafikregler</button>
+            <button type="button" class="chip-btn" data-area="vagmarken">Vägmärken</button>
+            <button type="button" class="chip-btn" data-area="sakerhet_risk">Trafiksäkerhet</button>
+            <button type="button" class="chip-btn" data-area="fordon_slap">Fordon &amp; släp</button>
+            <button type="button" class="chip-btn" data-area="miljo">Miljö</button>
+            <button type="button" class="chip-btn" data-area="person">Personliga förutsättningar</button>
+          </div>
+
+          <label class="timer-toggle">
+            <input type="checkbox" id="toggle-training-timer">
+            <span>Visa klocka under träningen (valfritt)</span>
+          </label>
+        </div>
+
+        <button type="button" id="btn-start-study" class="btn-primary btn-large">
+          Starta passet
+        </button>
+
+        <button type="button" id="btn-open-lexicon" class="btn-ghost">
+          Öppna vägmärkeslexikon
+        </button>
+      </section>
+
+      <!-- Diskret sidfot utan tekniktext -->
+      <footer class="home-footer">
+        <a href="docs/hjalp.html">Så funkar Grön Signal</a>
+        <span aria-hidden="true">·</span>
+        <a href="docs/villkor.html">Villkor</a>
+        <span aria-hidden="true">·</span>
+        <a href="docs/integritet.html">Integritet</a>
+      </footer>
+
+    </div>
+  </main>
+
+
+  <!-- =========================================================
+       VY 2: PLUGGVY (Helt separat vy utan tungt toppsjok)
+       ========================================================= -->
+  <section id="view-study" class="view view-study hidden" aria-label="Pluggvy">
+
+    <!-- Smal topprad: Tillbaka | Fråga X/Y | Tid | Flagga -->
+    <header class="study-topbar">
+      <button type="button" id="btn-back-home" class="topbar-btn">
+        ← Tillbaka
+      </button>
+
+      <div id="study-progress-text" class="topbar-progress">
+        Fråga 1 av 15
+      </div>
+
+      <div class="topbar-right">
+        <span id="study-timer" class="topbar-timer hidden">00:00</span>
+        <button type="button" id="btn-flag" class="topbar-btn flag-btn" aria-pressed="false">
+          ⚑ Flagga
+        </button>
+      </div>
+    </header>
+
+    <!-- Delad arbetsyta: Låst bild överst på mobil / Sida vid sida på dator -->
+    <div class="study-layout">
+
+      <!-- BILD- & WHITEBOARDZON (Låst) -->
+      <div id="visual-pane" class="visual-pane">
+        <!-- Stilla, ren bild medan man svarar (inga spelarknappar här) -->
+        <div id="visual-stage" class="visual-stage">
+          <svg viewBox="0 0 400 240" class="scene-svg" role="img" aria-label="Korsning med trafikljus och två bilar">
+            <!-- Gräsyta -->
+            <rect width="400" height="240" fill="#dfe9e2"/>
+            <!-- Korsande vägar -->
+            <rect x="150" y="0" width="100" height="240" fill="#4a5250"/>
+            <rect x="0" y="85" width="400" height="70" fill="#4a5250"/>
+            <!-- Mittlinjer -->
+            <line x1="200" y1="8" x2="200" y2="75" stroke="#ffffff" stroke-width="3" stroke-dasharray="10 8"/>
+            <line x1="200" y1="165" x2="200" y2="232" stroke="#ffffff" stroke-width="3" stroke-dasharray="10 8"/>
+            <line x1="10" y1="120" x2="140" y2="120" stroke="#ffffff" stroke-width="3" stroke-dasharray="10 8"/>
+            <line x1="260" y1="120" x2="390" y2="120" stroke="#ffffff" stroke-width="3" stroke-dasharray="10 8"/>
+            <!-- Stopplinjer -->
+            <line x1="202" y1="162" x2="246" y2="162" stroke="#ffffff" stroke-width="4"/>
+            <line x1="154" y1="78" x2="198" y2="78" stroke="#ffffff" stroke-width="4"/>
+            <!-- Trafikljus med vanligt grönt ljus -->
+            <rect x="256" y="158" width="18" height="38" rx="4" fill="#1f2624" stroke="#ffffff" stroke-width="1.5"/>
+            <circle cx="265" cy="166" r="4" fill="#4f5956"/>
+            <circle cx="265" cy="177" r="4" fill="#4f5956"/>
+            <circle cx="265" cy="188" r="5" fill="#27c26c"/>
+            <!-- Mötande bil (kör rakt fram) -->
+            <rect x="166" y="34" width="22" height="36" rx="5" fill="#ffffff" stroke="#222b28" stroke-width="2"/>
+            <path d="M177 75 L177 96" stroke="#ffffff" stroke-width="2.5" stroke-dasharray="4 3"/>
+            <!-- Din bil (ska svänga vänster) -->
+            <rect x="212" y="172" width="22" height="36" rx="5" fill="#1e6fd9" stroke="#103d7a" stroke-width="2"/>
+            <circle cx="214" cy="174" r="3.5" fill="#ffb020"/>
+          </svg>
+        </div>
+
+        <!-- Kompakt Whiteboard-rad (DOLD tills man svarat och tryckt "Se varför") -->
+        <div id="whiteboard-bar" class="whiteboard-bar hidden">
+          <p id="wb-caption" class="wb-caption">
+            Du har vanligt grönt ljus och svänger vänster – släpp därför förbi mötande bil först.
+          </p>
+          <div class="wb-controls">
+            <button type="button" id="btn-wb-replay" class="wb-btn">↻ Spela om</button>
+            <button type="button" id="btn-wb-pause" class="wb-btn">Paus</button>
+            <button type="button" id="btn-wb-close" class="wb-btn">Stilla bild</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- TEXT- & SVARSZON (Rullar mjukt under bilden på mobil / Högersida på dator) -->
+      <div id="content-pane" class="content-pane">
+        <div class="content-inner">
+
+          <div class="question-meta">
+            <span id="question-area-tag" class="meta-tag">Trafikregler</span>
+            <span id="question-status-tag" class="meta-status">Ny fråga</span>
+          </div>
+
+          <h2 id="question-text" class="question-text">
+            Du sitter i den blå bilen och ska svänga vänster. Trafikljuset visar vanligt grönt ljus (ingen grön pil). Vad gäller?
+          </h2>
+
+          <!-- 4 korta svarsalternativ (slumpas A–D i JS) -->
+          <div id="options-list" class="options-list" role="group" aria-label="Svarsalternativ">
+            <button type="button" class="option-btn" data-index="0">
+              <span class="option-letter">A</span>
+              <span class="option-text">Jag måste släppa förbi den mötande bilen innan jag svänger.</span>
+            </button>
+            <button type="button" class="option-btn" data-index="1">
+              <span class="option-letter">B</span>
+              <span class="option-text">Den mötande bilen har rött ljus och ska stanna för mig.</span>
+            </button>
+            <button type="button" class="option-btn" data-index="2">
+              <span class="option-letter">C</span>
+              <span class="option-text">Jag får köra först eftersom jag redan är framme vid linjen.</span>
+            </button>
+            <button type="button" class="option-btn" data-index="3">
+              <span class="option-letter">D</span>
+              <span class="option-text">Högerregeln gäller mellan oss i korsningen.</span>
+            </button>
+          </div>
+
+          <!-- Facit & förklaring (DOLD tills man valt ett svar) -->
+          <div id="feedback-box" class="feedback-box hidden" aria-live="polite">
+            <p id="feedback-title" class="feedback-title">Rätt svar! På väg (1 av 2)</p>
+            <p id="feedback-text" class="feedback-text">
+              Vid vanligt grönt ljus har mötande trafik oftast också grönt. Du får köra in i korsningen, men du får inte svänga vänster förrän det är fritt från mötande bilar.
+            </p>
+
+            <!-- Knappen för rörlig förklaring visas FÖRST efter svar -->
+            <button type="button" id="btn-show-whiteboard" class="btn-secondary btn-whiteboard">
+              ▶ Se varför (rörlig förklaring)
+            </button>
+
+            <button type="button" id="btn-next-question" class="btn-primary btn-large">
+              Nästa fråga →
+            </button>
+
+            <div class="report-row">
+              <button type="button" id="btn-report-question" class="link-btn">
+                Rapportera fel i fråga (<span id="question-id">TR-001</span>)
+              </button>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- =========================================================
+       KONTROLLVY A: MINA FRÅGOR (Byggs färdigt med JS i Fas 1)
+       ========================================================= -->
+  <section id="view-my-questions" class="view subview hidden" aria-label="Mina frågor">
+    <header class="study-topbar">
+      <button type="button" class="topbar-btn js-back-home">← Tillbaka</button>
+      <div class="topbar-progress">Mina frågor</div>
+      <div class="topbar-right"></div>
+    </header>
+    <div class="home-container">
+      <div class="filter-bar">
+        <button type="button" class="chip-btn is-active" data-filter="red">Felsvar (Röd)</button>
+        <button type="button" class="chip-btn" data-filter="yellow">På väg (1/2)</button>
+        <button type="button" class="chip-btn" data-filter="green">Behärskade (2/2)</button>
+        <button type="button" class="chip-btn" data-filter="flagged">Flaggade</button>
+      </div>
+      <button type="button" id="btn-train-mistakes" class="btn-primary">
+        Träna bara på mina felsvar
+      </button>
+      <div id="my-questions-list" class="stack-list">
+        <p class="empty-state">Här samlas dina besvarade och flaggade frågor när du börjar träna.</p>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- =========================================================
+       KONTROLLVY B: MIN STATISTIK (Byggs färdigt med JS i Fas 1)
+       ========================================================= -->
+  <section id="view-my-stats" class="view subview hidden" aria-label="Min statistik">
+    <header class="study-topbar">
+      <button type="button" class="topbar-btn js-back-home">← Tillbaka</button>
+      <div class="topbar-progress">Min statistik</div>
+      <div class="topbar-right"></div>
+    </header>
+    <div class="home-container">
+      <div class="stats-summary-grid">
+        <div class="card stat-box">
+          <span id="stat-time-total" class="stat-value">0 min</span>
+          <span class="stat-label">Aktiv pluggtid (totalt)</span>
+        </div>
+        <div class="card stat-box">
+          <span id="stat-time-week" class="stat-value">0 min</span>
+          <span class="stat-label">Aktiv tid denna vecka</span>
+        </div>
+        <div class="card stat-box">
+          <span id="stat-accuracy" class="stat-value">0 %</span>
+          <span class="stat-label">Andel rätt svar</span>
+        </div>
+        <div class="card stat-box">
+          <span id="stat-streak" class="stat-value">0 dagar</span>
+          <span class="stat-label">Pluggsvit</span>
+        </div>
+      </div>
+
+      <section class="card">
+        <h2 class="card-title">Trafikverkets 5 områden</h2>
+        <div id="stats-area-bars" class="stack-list">
+          <p class="empty-state">Staplar för dina 5 områden visas så snart du har svarat på dina första frågor.</p>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2 class="card-title">Teoriprov &amp; historik</h2>
+        <p id="stat-exams-first-try" class="text-muted">Klarade prov på 1:a försöket: 0 av 0</p>
+        <div id="stats-exam-history" class="stack-list"></div>
+      </section>
+    </div>
+  </section>
+
+  <!-- Modulära JS-filer (laddas i rätt ordning när vi skapar dem) -->
+  <script src="js/storage.js" defer></script>
+  <script src="js/signs-svg.js" defer></script>
+  <script src="js/generators.js" defer></script>
+  <script src="js/whiteboard.js" defer></script>
+  <script src="js/feedback.js" defer></script>
+  <script src="js/app.js" defer></script>
+</body>
+</html>
