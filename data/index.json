@@ -1,0 +1,9 @@
+{
+  "files": [
+    "vagmarken.json",
+    "trafikregler.json",
+    "sakerhet_risk.json",
+    "fordon_slap.json",
+    "miljo_person.json"
+  ]
+}
