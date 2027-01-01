@@ -1,1 +1,19 @@
-
+{
+  "name": "Gr\u00f6n Signal - B-k\u00f6rkortsteori",
+  "short_name": "Gr\u00f6n Signal",
+  "description": "Tydlig och hj\u00e4rnsmart B-k\u00f6rkortsteori p\u00e5 enkel svenska.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f6f8f7",
+  "theme_color": "#0d7a5f",
+  "lang": "sv",
+  "icons": [
+    {
+      "src": "assets/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
