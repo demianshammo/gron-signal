@@ -1,1 +1,242 @@
-
+[
+  {
+    "id": "mp-101",
+    "category": "miljo",
+    "level": "grund",
+    "sceneId": "scene-eco",
+    "question": "Hur påverkas bilen om du kör under längre tid med för lågt lufttryck i däcken?",
+    "options": [
+      "Bränsleförbrukningen minskar men bromssträckan blir längre.",
+      "Rullmotståndet ökar, vilket ger högre bränsleförbrukning, snabbare däckslitage och sämre kursstabilitet.",
+      "Endast komforten påverkas, inte förbrukningen eller säkerheten.",
+      "Däcken slits bara i mitten av slitbanan och greppet i kurvor förbättras."
+    ],
+    "correctIndex": 1,
+    "explanation": "För lågt lufttryck gör att däcket trycks ihop mer mot asfalten. Det ökar rullmotståndet och bränsle- eller elförbrukningen, sliter ner däcken i förtid och gör bilen mer svårstyrd vid en undanmanöver.",
+    "lawRef": "Transportstyrelsens kursplan för behörighet B (TSFS 2011:20) område Miljö och Fordonskännedom."
+  },
+  {
+    "id": "mp-102",
+    "category": "miljo",
+    "level": "grund",
+    "sceneId": "scene-eco",
+    "question": "Varför släpper en bensin- eller dieseldriven personbil ut betydligt mer skadliga avgaser under de första kilometrarna efter en kallstart?",
+    "options": [
+      "Bilen kopplar ur ljuddämparen automatiskt vid låga temperaturer.",
+      "Bränslet innehåller mer svavel när motorn är kall.",
+      "Katalysatorn och avgasreningen fungerar effektivt först när de har nått hög arbetstemperatur.",
+      "Luftfiltret släpper inte igenom syre förrän kylarvätskan kokar."
+    ],
+    "correctIndex": 2,
+    "explanation": "En kall motor kräver mer bränsle och katalysatorn börjar rena avgaserna ordentligt först när den har värmts upp till flera hundra grader. Många korta bilresor med kall motor står därför för en oproportionerligt stor del av utsläppen.",
+    "lawRef": "Transportstyrelsens kursplan för behörighet B (TSFS 2011:20) område Miljö."
+  },
+  {
+    "id": "mp-103",
+    "category": "miljo",
+    "level": "medel",
+    "sceneId": "scene-eco",
+    "question": "Ungefär hur länge före avfärd är det lämpligt att ha en elektrisk motorvärmare inkopplad en kall vinterdag med några minusgrader?",
+    "options": [
+      "Cirka 1 till 1,5 timme före avfärd.",
+      "Hela natten (minst 8-10 timmar) så att hela motorrummet hålls varmt.",
+      "Högst 5 minuter före start.",
+      "Motorvärmare gör bara nytta om det är kallare än -25 grader."
+    ],
+    "correctIndex": 0,
+    "explanation": "Vid normala vintertemperaturer kring 0 till -15 grader räcker det i regel att ha motorvärmaren inkopplad cirka 1-1,5 timme (upp mot 2-3 timmar vid sträng kyla). Står den på hela natten förbrukas el i onödan utan att motorn blir varmare.",
+    "lawRef": "Transportstyrelsens kursplan för behörighet B (TSFS 2011:20) område Miljö."
+  },
+  {
+    "id": "mp-104",
+    "category": "miljo",
+    "level": "medel",
+    "sceneId": "scene-eco",
+    "question": "Hur bör du accelerera och växla med en manuellt växlad bil för att köra så bränslesnålt som möjligt upp till landsvägsfart?",
+    "options": [
+      "Smyga upp i fart mycket långsamt och stanna länge på varje låg växel.",
+      "Varva motorn nära rödmarkeringen på varje växel innan du växlar upp.",
+      "Använda samtliga växlar i strikt ordning 1-2-3-4-5 även på plan väg.",
+      "Accelerera bestämt, växla upp tidigt vid måttligt varvtal och gärna hoppa över växlar (till exempel från 2:an till 4:an eller 3:an till 5:an)."
+    ],
+    "correctIndex": 3,
+    "explanation": "Motorn arbetar mest effektivt på hög växel och lågt varvtal. Genom att nå marschfarten relativt raskt utan höga motorvarv och hoppa över mellansteg i växlingen minskar du pumpförluster och bränsleförbrukning.",
+    "lawRef": "Transportstyrelsens kursplan för behörighet B (TSFS 2011:20) område Miljö (sparsam körning)."
+  },
+  {
+    "id": "mp-105",
+    "category": "miljo",
+    "level": "grund",
+    "sceneId": "scene-eco",
+    "question": "Hur påverkar en tom takbox som lämnas kvar på biltaket förbrukningen när du kör på landsväg och motorväg?",
+    "options": [
+      "Den gör ingen skillnad så länge takboxen är tom och väger lite.",
+      "Den ökar luftmotståndet tydligt, vilket höjer bränsle- eller elförbrukningen särskilt i högre fart.",
+      "Den sänker förbrukningen genom att pressa bilen hårdare mot vägen.",
+      "Den påverkar bara förbrukningen i stadstrafik under 30 km/h."
+    ],
+    "correctIndex": 1,
+    "explanation": "I landsvägs- och motorvägsfart går en stor del av energin åt till att övervinna luftmotståndet. Takboxar och takräcken bör därför monteras av när de inte används.",
+    "lawRef": "Transportstyrelsens kursplan för behörighet B (TSFS 2011:20) område Miljö."
+  },
+  {
+    "id": "mp-106",
+    "category": "miljo",
+    "level": "prov",
+    "sceneId": "scene-eco",
+    "question": "Vilket ämne i bilens avgaser renas inte bort av en fungerande trevägskatalysator, utan står i direkt relation till hur mycket fossilt bränsle som förbränns?",
+    "options": [
+      "Kolmonoxid (CO).",
+      "Kolväten (HC).",
+      "Koldioxid (CO2).",
+      "Kväveoxider (NOx)."
+    ],
+    "correctIndex": 2,
+    "explanation": "Katalysatorn omvandlar skadliga kolväten, kolmonoxid och kväveoxider, men den tar inte bort växthusgasen koldioxid (CO2). För en bil som körs på fossilt bränsle minskar koldioxidutsläppet bara genom lägre bränsleförbrukning eller förnybara drivmedel.",
+    "lawRef": "Transportstyrelsens kursplan för behörighet B (TSFS 2011:20) område Miljö (avgasrening och växthuseffekt)."
+  },
+  {
+    "id": "mp-107",
+    "category": "miljo",
+    "level": "prov",
+    "sceneId": "scene-eco",
+    "question": "Vilken högsta tid för tomgångskörning i tätort gäller normalt enligt svenska kommuners lokala miljö- och hälsoskyddsföreskrifter?",
+    "options": [
+      "Högst 1 minut (om inte trafiken tvingar dig att stanna, exempelvis i bilkö).",
+      "Högst 5 minuter under sommarhalvåret och 15 minuter på vintern.",
+      "Obegränsad tid så länge föraren sitter kvar på förarplatsen.",
+      "Tomgångskörning är tillåten i upp till 10 minuter utanför skolor och sjukhus."
+    ],
+    "correctIndex": 0,
+    "explanation": "I de flesta svenska kommuner är det enligt lokala föreskrifter förbjudet att låta motorn gå på tomgång i mer än högst 1 minut, bland annat för att skydda boende och gående från onödiga avgaser och buller.",
+    "lawRef": "Miljöbalken (1998:808) 9 kap. 12 § samt Förordning (1998:899) om miljöfarlig verksamhet och hälsoskydd 40 §."
+  },
+  {
+    "id": "mp-108",
+    "category": "person",
+    "level": "grund",
+    "sceneId": "scene-driver-focus",
+    "question": "Du kör en längre sträcka och känner tydliga trötthetstecken som tunga ögonlock, gäspningar och svårighet att hålla jämn fart. Vad hjälper bäst?",
+    "options": [
+      "Öppna sidorutan och skruva upp bilstereon på hög volym.",
+      "Öka farten något så att körningen känns mer stimulerande.",
+      "Stanna på en säker rastplats och sov en kort stund (cirka 15-30 minuter), eller byt till en utvilad förare.",
+      "Äta godis eller socker så att tröttheten försvinner resten av resan."
+    ],
+    "correctIndex": 2,
+    "explanation": "Frisk luft, kall fläkt eller hög musik ger högst någon enstaka minuts skärpning och tar inte bort risken för mikrosömn. Det som på riktigt hjälper mot sömnbrist är en säker paus med en kort tupplur (gärna direkt efter en kopp kaffe, som hinner verka när du vaknar) eller förarbyte.",
+    "lawRef": "Trafikförordningen (1998:1276) 3 kap. 1 § (förbud mot att föra fordon vid uttröttning)."
+  },
+  {
+    "id": "mp-109",
+    "category": "person",
+    "level": "prov",
+    "sceneId": "scene-alcohol",
+    "question": "Vid vilken alkoholhalt i blodet går den fasta gränsen för att brottet ska bedömas som grovt rattfylleri i Sverige?",
+    "options": [
+      "0,5 promille i blodet (0,25 mg/l i utandningsluften).",
+      "1,0 promille i blodet (0,50 mg/l i utandningsluften).",
+      "1,5 promille i blodet (0,75 mg/l i utandningsluften).",
+      "0,8 promille i blodet (0,40 mg/l i utandningsluften)."
+    ],
+    "correctIndex": 1,
+    "explanation": "Gränsen för grovt rattfylleri går vid 1,0 promille alkohol i blodet eller 0,50 milligram per liter i utandningsluften. Ett rattfylleri under 1,0 promille kan dock också bedömas som grovt om föraren varit avsevärt påverkad eller om körningen inneburit påtaglig fara för trafiksäkerheten.",
+    "lawRef": "Lag (1951:649) om straff för vissa trafikbrott 4 a § (grovt rattfylleri)."
+  },
+  {
+    "id": "mp-110",
+    "category": "person",
+    "level": "medel",
+    "sceneId": "scene-driver-focus",
+    "question": "Svenska läkemedelsförpackningar saknar den äldre röda varningstriangeln. Vem ansvarar för att bedöma om du kan köra bil efter att ha tagit en medicin?",
+    "options": [
+      "Apoteket – om personalen inte muntligen förbjuder körning är det fritt fram att köra.",
+      "Läkaren som skrev receptet bär hela det juridiska ansvaret vid en olycka.",
+      "Receptfria läkemedel från apotek får alltid kombineras med bilkörning.",
+      "Du som förare har själv det juridiska ansvaret att kontrollera bipacksedeln och avstå från att köra om läkemedlet försämrar din körförmåga."
+    ],
+    "correctIndex": 3,
+    "explanation": "Eftersom samma läkemedel kan påverka olika personer olika mycket togs den röda varningstriangeln på mediciner bort. Du som förare är skyldig att läsa bipacksedeln, rådgöra med läkare eller apotek och låta bilen stå om du känner yrsel, dåsighet eller försämrad reaktionsförmåga.",
+    "lawRef": "Trafikförordningen (1998:1276) 3 kap. 1 § samt Lag (1951:649) om straff för vissa trafikbrott 4 §."
+  },
+  {
+    "id": "mp-111",
+    "category": "person",
+    "level": "grund",
+    "sceneId": "scene-driver-focus",
+    "question": "Vad gäller enligt lagen för användning av mobiltelefon när du kör personbil?",
+    "options": [
+      "Du får inte använda telefonen genom att hålla den i handen under färd, och även handsfree är förbjudet om användningen inverkar menligt på körningen.",
+      "Det är tillåtet att hålla telefonen i handen om du bara läser ett kort meddelande i under 50 km/h.",
+      "Du får hålla telefonen i handen så länge du använder högtalarfunktionen.",
+      "Förbudet gäller enbart på motorväg och motortrafikled."
+    ],
+    "correctIndex": 0,
+    "explanation": "Vid färd på väg med motordrivet fordon får föraren inte använda mobiltelefon eller annan kommunikationsutrustning på ett sådant sätt att man håller den i handen. Även samtal eller skärmtryck utan handhållning är otillåtet om det gör att uppmärksamheten brister.",
+    "lawRef": "Trafikförordningen (1998:1276) 4 kap. 10 e § (mobiltelefon och kommunikationsutrustning under färd)."
+  },
+  {
+    "id": "mp-112",
+    "category": "person",
+    "level": "medel",
+    "sceneId": "scene-driver-focus",
+    "question": "Vad innebär tunnelseende i trafiken, och i vilka situationer uppstår det lättast?",
+    "options": [
+      "Att ögonen bländas tillfälligt när du kör ut ur en mörk vägtunnel.",
+      "Att mörkerseendet förbättras när du koncentrerar blicken på en punkt.",
+      "Att det perifera sidoseendet krymper vid hög hastighet, stress eller trötthet så att du lätt missar faror från sidorna.",
+      "Att man bara ser skarpt på mindre än 5 meters avstånd."
+    ],
+    "correctIndex": 2,
+    "explanation": "När hastigheten eller stressen ökar fokuserar hjärnan på ett smalt fält rakt fram och sorterar bort intryck i ögonvrån. Låg fart och en rörlig blick som aktivt söker av sidorna motverkar tunnelseende i korsningar och tätort.",
+    "lawRef": "Transportstyrelsens kursplan för behörighet B (TSFS 2011:20) område Personliga förutsättningar."
+  },
+  {
+    "id": "mp-113",
+    "category": "person",
+    "level": "medel",
+    "sceneId": "scene-driver-focus",
+    "question": "Hur lång är prövotiden på ett nytaget svenskt B-körkort, och vad händer om körkortet återkallas under prövotiden?",
+    "options": [
+      "Prövotiden är 1 år och innebär dubbla bötesbelopp vid fortkörning.",
+      "Prövotiden är 2 år – om körkortet återkallas under den tiden måste du göra om både kunskapsprov och körprov för att få ett nytt körkort.",
+      "Prövotiden är 3 år och gäller bara för förare under 24 år.",
+      "Under prövotiden dras körkortet in automatiskt vid en vanlig parkeringsanmärkning."
+    ],
+    "correctIndex": 1,
+    "explanation": "För ett nytt körkort (förstagångskörkort) gäller 2 års prövotid oavsett förarens ålder. Reglerna för när ett körkort återkallas är desamma som för andra förare, men konsekvensen under prövotiden är att både teoriprov och uppkörning måste göras om från grunden. En vanlig felparkeringsavgift påverkar däremot inte körkortet.",
+    "lawRef": "Körkortslagen (1998:488) 3 kap. 18 § och 5 kap. 14-15 §§ (prövotid)."
+  },
+  {
+    "id": "mp-114",
+    "category": "person",
+    "level": "prov",
+    "sceneId": "scene-driver-focus",
+    "question": "Hur bedömer trafiklagstiftningen en förare som är så uttröttad efter ett helt dygn utan sömn att bilen inte kan framföras på ett betryggande sätt?",
+    "options": [
+      "Trötthet är aldrig brottsligt eftersom det inte går att mäta med utandningsprov.",
+      "Det är tillåtet så länge föraren håller sig under skyltad hastighetsgräns.",
+      "Ansvaret gäller enbart yrkesförare i tung lastbil och buss.",
+      "Det är förbjudet och jämställs i trafikförordningen med sjukdom – i allvarliga fall kan det leda till straff för vårdslöshet i trafik och körkortsåterkallelse."
+    ],
+    "correctIndex": 3,
+    "explanation": "Att köra efter ett helt dygn utan sömn ger en prestationsförsämring som ofta liknas vid cirka 0,8-1,0 promille alkohol. Enligt trafikförordningen får fordon inte föras av den som på grund av sjukdom, uttröttning eller påverkan inte kan framföra det på ett betryggande sätt.",
+    "lawRef": "Trafikförordningen (1998:1276) 3 kap. 1 § samt Lag (1951:649) om straff för vissa trafikbrott 1 §."
+  },
+  {
+    "id": "mp-115",
+    "category": "person",
+    "level": "grund",
+    "sceneId": "scene-driver-focus",
+    "question": "Hur brukar passagerare i bilen statistiskt påverka olycksrisken för en ung, nybliven bilförare?",
+    "options": [
+      "Jämnåriga kamrater i bilen kan genom grupptryck och distraktion öka risktagandet, medan äldre vuxna eller småbarn i bilen ofta leder till lugnare körning.",
+      "Passagerare i bilen sänker alltid olycksrisken oavsett vilka som åker med.",
+      "Ensamkörning på dagtid ger alltid högre risk än att ha bilen full av kompisar på helgnätter.",
+      "Passagerare påverkar aldrig förarens beslutsfattande så länge bilstereon är avstängd."
+    ],
+    "correctIndex": 0,
+    "explanation": "Social påverkan i bilen spelar stor roll: kamrattryck och livlig stämning kan locka en oerfaren förare att köra fortare eller chansa i omkörningar, medan närvaron av familj eller barn i regel stärker ansvarskänslan och säkerhetsmarginalerna.",
+    "lawRef": "Transportstyrelsens kursplan för behörighet B (TSFS 2011:20) område Personliga förutsättningar."
+  }
+]
