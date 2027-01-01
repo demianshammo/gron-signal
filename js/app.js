@@ -1,32 +1,37 @@
 /* =========================================================
-   GRON SIGNAL - HUVUDAPP, VYER, LJUD, LAGSTOD & ANIMERING (js/app.js)
-   - Direkt facit + Lagstod + Upplasning + Rorlig 3-stegsanimering
-   - Full genomgang (facit fraga for fraga) efter Ovningsprov
-   - 100 % kopieringssaker kod utan backticks
+   GRON SIGNAL - HUVUDAPP, NIVAVAL, PROVOVERSIKT & BLADDRING
+   (js/app.js)
    ========================================================= */
 
 (function () {
   "use strict";
 
-  var CATEGORY_META = {
-    trafikregler: { name: "1. Trafikregler", short: "Trafikregler", weight: 0.48 },
-    trafiksakerhet: { name: "2. Trafiksäkerhet", short: "Trafiksäkerhet", weight: 0.22 },
-    fordon: { name: "3. Fordon & manövrering", short: "Fordon", weight: 0.12 },
-    miljo: { name: "4. Miljö", short: "Miljö", weight: 0.09 },
-    person: { name: "5. Personliga förutsättningar", short: "Personligt", weight: 0.09 }
-  };
-
+  var ADAPTIVE_UNLOCK_COUNT = 50;
   var LETTERS = ["A", "B", "C", "D"];
 
-  // Alla 10 startfragor med klarsprak, exakt svenskt lagstod och 3-stegs rorlig forklaring
+  var CATEGORY_META = {
+    trafikregler: { name: "1. Trafikregler", short: "Trafikregler" },
+    trafiksakerhet: { name: "2. Trafiksäkerhet", short: "Trafiksäkerhet" },
+    fordon: { name: "3. Fordon & manövrering", short: "Fordon" },
+    miljo: { name: "4. Miljö", short: "Miljö" },
+    person: { name: "5. Personliga förutsättningar", short: "Personligt" }
+  };
+
+  var LEVEL_INFO = {
+    alla: "Blandat: alla svårighetsgrader i naturlig mix.",
+    grund: "Grund: en tydlig regel i taget – lugn start om du är ny.",
+    medel: "Medel: vardagssituationer där du tillämpar trafikreglerna.",
+    prov: "Provnivå: kluriga frågor där flera regler möts samtidigt.",
+    anpassad: "Anpassad nivå: ger klurigare frågor där du är stark och extra stöd där du haft felsvar."
+  };
+
   var STARTER_QUESTIONS = [
     {
       id: "tr-001",
       category: "trafikregler",
       level: "prov",
       sceneId: "signal-left-yield",
-      question:
-        "Du kör blå bil (A) och ska svänga vänster. Trafikljuset visar vanligt grönt ljus (ingen grön pil), men under ljuset sitter en väjningspliktsskylt. Mötande bil (B) har också grönt och kör rakt fram. Vad gäller?",
+      question: "Du kör blå bil (A) och ska svänga vänster. Trafikljuset visar vanligt grönt ljus (ingen grön pil), men under ljuset sitter en väjningspliktsskylt. Mötande bil (B) har också grönt och kör rakt fram. Vad gäller?",
       options: [
         "Skylten gäller samtidigt – du måste stanna och släppa fram all korsande trafik.",
         "Trafikljus och skylt tar ut varandra, så högerregeln gäller istället.",
@@ -34,14 +39,12 @@
         "Trafikljuset gäller före skylten, men vid vänstersväng måste du släppa förbi mötande bil (B)."
       ],
       correctIndex: 3,
-      explanation:
-        "Ett fungerande trafikljus gäller alltid före vägmärken om väjningsplikt (skylten är reserv om ljuset slocknar). Men vanligt grönt ljus ger inte fri vänstersväng – du får aldrig svänga till hinder för mötande trafik som kör rakt fram.",
-      lawRef:
-        "Trafikförordningen (1998:1276) 2 kap. 2 § (trafiksignal gäller före vägmärke) samt 3 kap. 24 § (förbjudet att svänga i korsning till hinder för mötande trafik).",
+      explanation: "Ett fungerande trafikljus gäller före vägmärken om väjningsplikt (skylten är reserv om ljuset slocknar). Men vanligt grönt ljus ger inte fri vänstersväng – du måste släppa förbi mötande bil (B) som kör rakt fram.",
+      lawRef: "Trafikförordningen (1998:1276) 2 kap. 2 § (trafiksignal gäller före vägmärke) samt 3 kap. 24 § (sväng i korsning får inte ske till hinder för mötande).",
       whiteboardSteps: [
-        "Steg 1: Trafikljuset lyser grönt och gäller före väjningspliktsskylten på stolpen. Du rullar lugnt fram i korsningen.",
-        "Steg 2: Eftersom du svänger vänster vid vanligt grönt ljus stannar du i mitten och släpper förbi mötande vit bil B.",
-        "Steg 3: När mötande bil B har passerat är körbanan fri och du avslutar vänstersvängen säkert."
+        "Steg 1: Trafikljuset lyser grönt och gäller före väjningspliktsskylten. Blå bil A rullar fram i korsningen.",
+        "Steg 2: Vid vänstersväng på vanligt grönt ljus väntar bil A i mitten och släpper förbi mötande bil B.",
+        "Steg 3: När mötande bil B passerat är vägen fri och bil A avslutar vänstersvängen."
       ]
     },
     {
@@ -49,8 +52,7 @@
       category: "trafikregler",
       level: "medel",
       sceneId: "parking-exit",
-      question:
-        "Du kör rakt fram på en vanlig gata (inte huvudled). Från en parkeringsplats på din högra sida rullar en röd bil ut mot gatan. Vem ska lämna företräde?",
+      question: "Du kör rakt fram på en vanlig gata (inte huvudled). Från en parkeringsplats på din högra sida rullar en röd bil ut mot gatan. Vem ska lämna företräde?",
       options: [
         "Du ska väja, eftersom den röda bilen kommer från höger.",
         "Den röda bilen ska väja för dig enligt utfartsregeln.",
@@ -58,14 +60,12 @@
         "Högerregeln gäller alltid när det saknas väjningspliktsskylt."
       ],
       correctIndex: 1,
-      explanation:
-        "När någon kör ut från en parkeringsplats, bensinmack, fastighet, gågata eller över en trottoar gäller utfartsregeln – inte högerregeln. Föraren som kör ut på vägen har väjningsplikt mot all trafik på gatan.",
-      lawRef:
-        "Trafikförordningen (1998:1276) 3 kap. 21 § andra stycket (utfartsregeln: väjningsplikt mot varje fordon när man kör ut från parkeringsplats, fastighet m.m.).",
+      explanation: "När någon kör ut från en parkeringsplats, bensinmack, fastighet eller gågata gäller utfartsregeln – inte högerregeln. Föraren som kör ut har väjningsplikt mot all trafik på gatan.",
+      lawRef: "Trafikförordningen (1998:1276) 3 kap. 21 § andra stycket (utfartsregeln från parkeringsplats, fastighet m.m.).",
       whiteboardSteps: [
-        "Steg 1: Röd bil ska köra ut från en parkeringsplats. Här gäller utfartsregeln oavsett om utfarten ligger på höger eller vänster sida.",
-        "Steg 2: Röd bil stannar vid utfarten och lämnar företräde medan du passerar rakt fram på gatan.",
-        "Steg 3: Först när gatan är fri rullar den röda bilen ut bakom dig."
+        "Steg 1: Röd bil ska lämna en parkeringsplats. Här gäller utfartsregeln även om utfarten ligger till höger.",
+        "Steg 2: Röd bil stannar vid utfarten och släpper förbi dig på gatan.",
+        "Steg 3: När gatan är fri svänger röd bil ut bakom dig."
       ]
     },
     {
@@ -73,8 +73,7 @@
       category: "trafikregler",
       level: "grund",
       sceneId: "bus-50",
-      question:
-        "Du kör på en väg där hastighetsgränsen är 50 km/h. Framför dig står en buss vid en hållplats och blinkar vänster för att köra ut. Vad måste du göra?",
+      question: "Du kör på en väg där hastighetsgränsen är 50 km/h. Framför dig står en buss vid en hållplats och blinkar vänster för att köra ut. Vad måste du göra?",
       options: [
         "Köra om snabbt så att bussen kan åka ut direkt bakom dig.",
         "Sakta ner och stanna om det behövs så att bussen kan lämna hållplatsen.",
@@ -82,14 +81,12 @@
         "Tuta kort för att varna busschauffören innan du passerar."
       ],
       correctIndex: 1,
-      explanation:
-        "På vägar där högsta tillåtna hastighet är 50 km/h eller lägre ska du sakta ner och vid behov stanna så att bussen kan lämna hållplatsen. (På 60-väg eller högre har däremot busschauffören väjningsplikt.)",
-      lawRef:
-        "Trafikförordningen (1998:1276) 3 kap. 45 § (skyldighet att minska farten och vid behov stanna för buss vid hållplats på väg med högst 50 km/h).",
+      explanation: "På vägar med högsta tillåtna hastighet 50 km/h eller lägre ska du sakta ner och vid behov stanna så att bussen kan lämna hållplatsen. (På 60-väg eller högre har bussen väjningsplikt.)",
+      lawRef: "Trafikförordningen (1998:1276) 3 kap. 45 § (företräde för buss vid hållplats på väg med högst 50 km/h).",
       whiteboardSteps: [
-        "Steg 1: Vägen har 50-gräns och bussen vid hållplatsen ger tecken med vänster blinkers för att köra ut.",
-        "Steg 2: Du bromsar mjukt in i god tid och lämnar fritt utrymme framför dig.",
-        "Steg 3: Bussen rullar tryggt ut i körfältet och du följer lugnt efter."
+        "Steg 1: Vägen har 50-gräns och bussen blinkar vänster från hållplatsen.",
+        "Steg 2: Du bromsar mjukt in och ger bussen fri plats att rulla ut.",
+        "Steg 3: Bussen kör ut i körfältet framför dig utan stress."
       ]
     },
     {
@@ -97,8 +94,7 @@
       category: "trafikregler",
       level: "medel",
       sceneId: "roundabout",
-      question:
-        "Du närmar dig en cirkulationsplats (rondell) och ska köra ut vid andra utfarten (rakt fram). Vilka två regler gäller för väjning och blinkers?",
+      question: "Du närmar dig en cirkulationsplats (rondell) och ska köra ut vid andra utfarten (rakt fram). Vilka två regler gäller för väjning och blinkers?",
       options: [
         "Du har företräde in i rondellen och behöver inte blinka när du kör rakt fram.",
         "Väj för trafiken inne i rondellen när du kör in, och blinka höger när du kör ut.",
@@ -106,14 +102,12 @@
         "Stanna alltid helt före linjen även om rondellen är helt tom."
       ],
       correctIndex: 1,
-      explanation:
-        "Vid infart i en cirkulationsplats har du väjningsplikt mot alla fordon som redan befinner sig i cirkulationen. När du lämnar cirkulationsplatsen ska du alltid ge tecken åt höger, även om du kör rakt fram.",
-      lawRef:
-        "Trafikförordningen (1998:1276) 3 kap. 22 § (väjningsplikt mot varje fordon i cirkulationsplats) samt 3 kap. 65 § (tecken med körriktningsvisare vid sväng/utfart).",
+      explanation: "Vid infart i en cirkulationsplats har du väjningsplikt mot alla fordon som redan är inne i cirkulationen. När du kör ut ur rondellen ska du ge tecken med höger blinkers.",
+      lawRef: "Trafikförordningen (1998:1276) 3 kap. 22 § (väjningsplikt vid cirkulationsplats) samt 3 kap. 65 § (tecken vid utfart).",
       whiteboardSteps: [
-        "Steg 1: Du saktar in före väjningslinjen och släpper förbi den vita bilen som redan kör inne i cirkulationsplatsen.",
-        "Steg 2: När det är ledigt från vänster rullar du in och följer cirkulationen.",
-        "Steg 3: Precis före din utfart blinkar du höger så andra ser att du lämnar rondellen."
+        "Steg 1: Du saktar in före hajtänderna och släpper förbi den vita bilen inne i rondellen.",
+        "Steg 2: När det är fritt från vänster kör du in i cirkulationen.",
+        "Steg 3: Inför din utfart blinkar du höger och kör ut."
       ]
     },
     {
@@ -121,8 +115,7 @@
       category: "trafiksakerhet",
       level: "medel",
       sceneId: "sign-speed-90",
-      question:
-        "Du ökar farten från 30 km/h till 90 km/h på samma torra asfaltväg. Hur mycket längre blir själva bromssträckan?",
+      question: "Du ökar farten från 30 km/h till 90 km/h på samma torra asfaltväg. Hur mycket längre blir själva bromssträckan?",
       options: [
         "Ungefär 3 gånger längre.",
         "Ungefär 6 gånger längre.",
@@ -130,14 +123,12 @@
         "Ungefär 12 gånger längre."
       ],
       correctIndex: 2,
-      explanation:
-        "Rörelseenergin ökar med kvadraten på hastigheten. När du tredubblar farten (från 30 till 90 km/h, alltså 3 gånger högre fart) blir bromssträckan 3 gånger 3 = 9 gånger längre. Reaktionssträckan blir däremot 3 gånger längre.",
-      lawRef:
-        "Trafikförordningen (1998:1276) 3 kap. 14 § (hastigheten ska anpassas så att fordonet kan stannas framför varje förutsebart hinder) samt Kursplan B (TSFS 2011:20).",
+      explanation: "När farten tredubblas (från 30 till 90 km/h, alltså 3 gånger högre fart) ökar bromssträckan med 3 × 3 = 9 gånger. Reaktionssträckan blir 3 gånger längre.",
+      lawRef: "Trafikförordningen (1998:1276) 3 kap. 14 § (anpassa farten så att du kan stanna framför varje förutsebart hinder).",
       whiteboardSteps: [
-        "Steg 1: Två bilar börjar bromsa vid exakt samma linje – den övre i 30 km/h och den nedre i 90 km/h (3 gånger högre fart).",
-        "Steg 2: Bilen i 30 km/h stannar redan efter cirka 4,5 meter, medan 90-bilen fortfarande har hög fart.",
-        "Steg 3: Bilen i 90 km/h stannar först efter cirka 40 meter – 3 gånger 3 ger 9 gånger längre bromssträcka!"
+        "Steg 1: Båda bilarna börjar bromsa vid samma linje – 30 km/h uppe och 90 km/h nere.",
+        "Steg 2: 30-bilen stannar redan efter cirka 4,5 meter medan 90-bilen har hög fart kvar.",
+        "Steg 3: 90-bilen stannar först efter cirka 40 meter – 3 gånger 3 ger 9 gånger längre bromssträcka."
       ]
     },
     {
@@ -145,8 +136,7 @@
       category: "trafiksakerhet",
       level: "grund",
       sceneId: "sign-wildlife",
-      question:
-        "När på dygnet är risken för viltolyckor med älg och rådjur som störst, och hur minskar du risken bäst?",
+      question: "När på dygnet är risken för viltolyckor med älg och rådjur som störst, och hur minskar du risken bäst?",
       options: [
         "Mitt på dagen – håll dig nära mittlinjen i full fart.",
         "I gryning och skymning – sänk farten och låt blicken svepa längs skogsbryn och diken.",
@@ -154,14 +144,12 @@
         "Risken är lika stor hela dygnet – tuta vid varje viltvarningsskylt."
       ],
       correctIndex: 1,
-      explanation:
-        "Älg och rådjur är som mest aktiva i gryning och skymning när de förflyttar sig för att söka föda. Genom att sänka farten och ha en rörlig, bred blick mot skogsbryn och diken hinner du stanna i tid – och kom ihåg att flockdjur ofta följs av fler djur.",
-      lawRef:
-        "Vägmärkesförordningen (2007:90) 2 kap. 5 § (märke A19 Varning för djur) samt Trafikförordningen (1998:1276) 3 kap. 14–15 §§ (anpassad låg fart vid skymd sikt och fara).",
+      explanation: "Älg och rådjur rör sig mest i gryning och skymning. Sänkt fart och en rörlig, bred blick mot skogsbryn och diken ger dig tid att stanna – och tänk på att fler djur ofta följer efter.",
+      lawRef: "Vägmärkesförordningen (2007:90) 2 kap. 5 § (A19 Varning för djur) samt Trafikförordningen 3 kap. 14–15 §§.",
       whiteboardSteps: [
-        "Steg 1: Det är skymning längs en skogsväg med viltvarning och en älg närmar sig vägkanten ur skogsbrynet.",
-        "Steg 2: Eftersom du sänkt farten och låter blicken svepa brett mot dikena upptäcker du rörelsen tidigt och bromsar mjukt.",
-        "Steg 3: Bilen hinner stanna med god marginal medan älgen passerar vägen."
+        "Steg 1: Det är skymning vid älgvarningsmärket och en älg närmar sig vägen ur höger skogsbryn.",
+        "Steg 2: Med bred blick och sänkt fart upptäcker du älgen tidigt och bromsar mjukt.",
+        "Steg 3: Bilen stannar tryggt medan älgen passerar över vägen."
       ]
     },
     {
@@ -169,8 +157,7 @@
       category: "fordon",
       level: "grund",
       sceneId: "sign-slippery",
-      question:
-        "Det är vinterväglag i januari och du kör en vanlig personbil. Vilket är det minsta tillåtna mönsterdjupet i vinterdäcken?",
+      question: "Det är vinterväglag i januari och du kör en vanlig personbil. Vilket är det minsta tillåtna mönsterdjupet i vinterdäcken?",
       options: [
         "Minst 1,6 millimeter.",
         "Minst 3 millimeter.",
@@ -178,14 +165,12 @@
         "Minst 5 millimeter."
       ],
       correctIndex: 1,
-      explanation:
-        "Under perioden 1 december–31 mars krävs vinterdäck på personbil (högst 3 500 kg) när det råder vinterväglag, och mönsterdjupet måste vara minst 3 millimeter. På sommarväglag är lagens minimigräns 1,6 millimeter.",
-      lawRef:
-        "Trafikförordningen (1998:1276) 4 kap. 18 a § (krav på vinterdäck 1 dec–31 mars vid vinterväglag) samt Transportstyrelsens föreskrifter (minst 3,0 mm mönsterdjup för personbil upp till 3 500 kg).",
+      explanation: "Vid vinterväglag (1 december–31 mars) måste personbil ha vinterdäck med minst 3,0 millimeters mönsterdjup. För sommardäck på barmark är gränsen 1,6 millimeter.",
+      lawRef: "Trafikförordningen (1998:1276) 4 kap. 18 a § samt Transportstyrelsens föreskrifter (minst 3,0 mm vid vinterväglag).",
       whiteboardSteps: [
-        "Steg 1: Mätstickan sätts ner i däckets huvudmönster. Vid vinterväglag 1 december till 31 mars krävs minst 3,0 millimeter på personbil.",
-        "Steg 2: Ett slitet däck på 1,6 millimeter är bara tillåtet på sommarväglag – i snö och modd tappar det greppet.",
-        "Steg 3: Med minst 3 millimeter (gärna mer) kan spåren pressa undan snömodd och ge säkert fäste."
+        "Steg 1: Mätaren går ner till 3,0 millimeter – lagens minimikrav vid vinterväglag 1 december till 31 mars.",
+        "Steg 2: 1,6 millimeter gäller bara på sommarväglag och tappar fästet i snö och modd.",
+        "Steg 3: Minst 3,0 millimeter pressar undan snömodd och ger grepp."
       ]
     },
     {
@@ -193,8 +178,7 @@
       category: "fordon",
       level: "prov",
       sceneId: "sign-trailer",
-      question:
-        "Med vanligt B-körkort får du alltid dra ett lätt släp (totalvikt högst 750 kg). När får du även dra ett släp med totalvikt över 750 kg på vanligt B-körkort?",
+      question: "Med vanligt B-körkort får du alltid dra ett lätt släp (totalvikt högst 750 kg). När får du även dra ett släp med totalvikt över 750 kg på vanligt B-körkort?",
       options: [
         "Aldrig – släp över 750 kg kräver alltid utökat B (B96) eller BE-körkort.",
         "När bilens och släpets sammanlagda totalvikt är högst 3 500 kg.",
@@ -202,14 +186,12 @@
         "När släpets tjänstevikt är lägre än halva bilens vikt."
       ],
       correctIndex: 1,
-      explanation:
-        "På vanligt B-körkort får du dra ett släp med totalvikt över 750 kg så länge bilens totalvikt + släpets totalvikt tillsammans är högst 3 500 kg (och bilen får dra vikten enligt registreringsbeviset). Mellan 3 501 och 4 250 kg krävs utökat B (B96) eller BE.",
-      lawRef:
-        "Körkortslagen (1998:488) 2 kap. 5 § (behörighet B ger rätt att dra släp över 750 kg om bilens och släpets sammanlagda totalvikt inte överstiger 3 500 kg).",
+      explanation: "Med vanligt B-körkort får du dra släp över 750 kg i totalvikt så länge bilens totalvikt + släpets totalvikt tillsammans är högst 3 500 kg.",
+      lawRef: "Körkortslagen (1998:488) 2 kap. 5 § (behörighet B upp till 3 500 kg sammanlagd totalvikt).",
       whiteboardSteps: [
-        "Steg 1: Ett släp med totalvikt högst 750 kg räknas alltid som lätt släp och får dras med vanligt B-körkort.",
-        "Steg 2: Om släpets totalvikt är över 750 kg lägger du ihop totalvikterna: till exempel bil 2 100 kg plus släp 1 400 kg = 3 500 kg.",
-        "Steg 3: Så länge den sammanlagda totalvikten stannar på högst 3 500 kg räcker vanligt B-körkort!"
+        "Steg 1: Ett släp på högst 750 kg i totalvikt får alltid dras på vanligt B-körkort.",
+        "Steg 2: Väger släpet över 750 kg lägger du ihop totalvikterna: t.ex. bil 2 100 kg + släp 1 400 kg = 3 500 kg.",
+        "Steg 3: Stannar summan på högst 3 500 kg räcker vanligt B-körkort."
       ]
     },
     {
@@ -217,8 +199,7 @@
       category: "miljo",
       level: "grund",
       sceneId: "sign-eco",
-      question:
-        "Du ser långt fram att trafikljuset slår om till rött. Hur saktar du in för att spara mest bränsle i en modern bil?",
+      question: "Du ser långt fram att trafikljuset slår om till rött. Hur saktar du in för att spara mest bränsle i en modern bil?",
       options: [
         "Tryck ner kopplingen direkt och rulla i friläge fram till ljuset.",
         "Släpp gasen tidigt och låt bilen rulla med växeln i (motorbromsa).",
@@ -226,14 +207,12 @@
         "Stäng av tändningen medan bilen rullar."
       ],
       correctIndex: 1,
-      explanation:
-        "När du släpper gasen med en växel ilagd (motorbromsar) stängs bränsleinsprutningen av helt ner till cirka 1 200–1 500 varv/min – förbrukningen blir 0,0 liter/mil. Frikopplar du däremot måste motorn dra bränsle för att hålla tomgången igång.",
-      lawRef:
-        "Transportstyrelsens kursplan för B-körkort (TSFS 2011:20) område Miljö & sparsam körning (planerad körning och motorbromsning för minskad förbrukning och utsläpp).",
+      explanation: "När du släpper gasen med växeln ilagd (motorbromsar) stängs bränsletillförseln av helt – 0,0 liter/mil. I friläge drar motorn däremot bränsle på tomgång.",
+      lawRef: "Kursplan för B-körkort (TSFS 2011:20) område Miljö (planerad körning och motorbromsning).",
       whiteboardSteps: [
-        "Steg 1: Du ser det röda ljuset långt fram och släpper upp gaspedalen tidigt med växeln kvar i.",
-        "Steg 2: Under motorbromsningen stängs bränsletillförseln av helt – mätaren går ner till 0,0 liter per mil.",
-        "Steg 3: Ljuset hinner slå om till grönt medan du rullar, så du slipper stanna och sparar både bränsle och bromsar."
+        "Steg 1: Du ser rött ljus långt fram och släpper gasen tidigt med växeln kvar i.",
+        "Steg 2: Förbrukningen sjunker direkt till 0,00 liter per mil under motorbromsningen.",
+        "Steg 3: Ljuset slår om till grönt innan du stannat, så du sparar både bränsle och bromsar."
       ]
     },
     {
@@ -241,8 +220,7 @@
       category: "person",
       level: "medel",
       sceneId: "sign-alcohol",
-      question:
-        "Var går den lagliga gränsen för rattfylleri i Sverige, och går det att skynda på kroppens förbränning av alkohol?",
+      question: "Var går den lagliga gränsen för rattfylleri i Sverige, och går det att skynda på kroppens förbränning av alkohol?",
       options: [
         "0,5 promille – starkt kaffe och en promenad snabbar på förbränningen.",
         "0,2 promille – och varken kaffe, bastu eller motion gör att alkoholen försvinner snabbare.",
@@ -250,706 +228,346 @@
         "0,2 promille – men en rejäl måltid efteråt sänker promillen direkt."
       ],
       correctIndex: 1,
-      explanation:
-        "Gränsen för rattfylleri i Sverige är 0,2 promille alkohol i blodet (motsvarar 0,10 mg/liter i utandningsluften). Levern förbränner alkohol i jämn takt – kaffe, kall dusch, bastu eller motion skyndar aldrig på förbränningen. Bara tid gör dig nykter.",
-      lawRef:
-        "Lag (1951:649) om straff för vissa trafikbrott 4 § (rattfylleri vid minst 0,2 promille i blodet eller 0,10 mg/l i utandningsluften) samt Trafikförordningen 3 kap. 1 §.",
+      explanation: "Gränsen för rattfylleri i Sverige är 0,2 promille i blodet (0,10 mg/l i utandningsluften). Levern bränner alkohol i jämn takt – bara tid gör dig nykter.",
+      lawRef: "Lag (1951:649) om straff för vissa trafikbrott 4 § (rattfylleri vid 0,2 promille).",
       whiteboardSteps: [
-        "Steg 1: I Sverige går straffgränsen för rattfylleri vid 0,2 promille i blodet (grovt rattfylleri vid 1,0 promille).",
-        "Steg 2: Kaffe, kall dusch eller motion testas – men promillestapeln rör sig inte alls eftersom levern inte kan stressas.",
-        "Steg 3: Bara timmarna på klockan sänker promillen i jämn takt tills kroppen är helt nykter."
+        "Steg 1: I Sverige går gränsen för rattfylleri vid 0,2 promille i blodet.",
+        "Steg 2: Kaffe, kall dusch eller motion påverkar inte leverns förbränning alls.",
+        "Steg 3: Bara timmarna på klockan sänker promillen tills kroppen är helt nykter."
       ]
     }
   ];
 
-  // Appens tillstand
   var questionBank = STARTER_QUESTIONS.slice();
-  var currentView = "home";
   var selectedLevel = "alla";
   var selectedQuestionFilter = "alla";
-
   var session = null;
   var timerInterval = null;
   var trainingTimerEnabled = false;
-  var soundEffectsOn = true;
   var audioCtx = null;
+  var resetArmedUntil = 0;
+  var exitExamArmedUntil = 0;
 
-  var wbState = {
-    question: null,
-    step: 0,
-    playing: false,
-    audioOn: true, // Ljud PA som standard nar man oppnar rorlig forklaring!
-    timer: null,
-    runId: 0
-  };
-
+  // Inline-spelare i bildrutan
+  var inlineWb = { active: false, question: null, step: 0, playing: false, audioOn: true, timer: null, runId: 0 };
   var inlineSpeakingId = null;
 
-  // =========================================================
-  // STILAR FOR LAGSTOD, LJUDKNAPPAR, FACIT-LISTA & MJUK ANIMERING
-  // =========================================================
-  function injectRuntimeStyles() {
-    if (document.getElementById("gs-runtime-styles")) return;
-    var style = document.createElement("style");
-    style.id = "gs-runtime-styles";
-    style.textContent =
-      ".option-card.is-selected { background: var(--blue-soft); border-color: var(--blue); }" +
-      ".option-card.is-selected .option-letter { background: var(--blue); border-color: var(--blue); color: #fff; }" +
-      ".option-result-tag { margin-left: auto; flex: 0 0 auto; font-size: 0.75rem; font-weight: 800; padding: 3px 8px; border-radius: 999px; white-space: nowrap; }" +
-      ".tag-correct { background: #0d7a5f; color: #ffffff; }" +
-      ".tag-wrong { background: #dc2626; color: #ffffff; }" +
-      ".law-box { margin-top: 12px; padding: 10px 12px; border-radius: 10px; background: #eef6ff; border-left: 4px solid #2563eb; font-size: 0.85rem; color: #1e3a8a; line-height: 1.45; }" +
-      ".law-box strong { display: block; font-size: 0.76rem; text-transform: uppercase; letter-spacing: 0.04em; color: #1d4ed8; margin-bottom: 2px; }" +
-      ".explain-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }" +
-      ".explain-actions .btn-whiteboard { margin-top: 0; flex: 1 1 220px; width: auto; }" +
-      ".btn-audio-read { flex: 0 0 auto; background: #ffffff; border: 1.5px solid var(--border-strong); color: var(--text-main); }" +
-      ".btn-audio-read.is-speaking { background: var(--warn-soft); border-color: #f59e0b; color: var(--warn); }" +
-      ".gs-toast { position: fixed; bottom: 78px; left: 50%; transform: translateX(-50%); z-index: 120; background: #0f172a; color: #f8fafc; padding: 10px 16px; border-radius: 999px; font-size: 0.86rem; font-weight: 600; box-shadow: 0 10px 25px rgba(15,23,42,0.3); max-width: calc(100vw - 24px); text-align: center; }" +
-      "body.in-study-mode .gs-toast { bottom: 20px; }" +
-      ".summary-panel { background: var(--bg-subtle); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 20px; text-align: center; margin-bottom: 18px; }" +
-      ".summary-score { font-size: 2rem; font-weight: 800; margin: 8px 0 4px; }" +
-      ".summary-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 16px; }" +
-      ".exam-review-heading { font-size: 1.05rem; font-weight: 800; margin: 18px 0 10px; color: var(--text-main); }" +
-      ".exam-review-card { background: #ffffff; border: 1.5px solid var(--border); border-radius: 14px; padding: 16px; margin-bottom: 12px; }" +
-      ".exam-review-card.is-card-wrong { border-color: #fecaca; background: #fffdfd; }" +
-      ".exam-review-card.is-card-right { border-color: #a7f3d0; }" +
-      ".answer-compare { margin: 10px 0; display: flex; flex-direction: column; gap: 6px; font-size: 0.88rem; }" +
-      ".ans-row { padding: 8px 10px; border-radius: 8px; font-weight: 600; }" +
-      ".ans-wrong { background: #fef2f2; color: #991b1b; border: 1px solid #fecaca; }" +
-      ".ans-right { background: #e7f6f1; color: #065f46; border: 1px solid #a7f3d0; }" +
-      ".wb-actor { transition: transform 1.25s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.45s ease; transform-box: fill-box; transform-origin: center; }" +
-      ".wb-no-anim .wb-actor { transition: none !important; }" +
-      "@keyframes gsBlink { 0%, 100% { opacity: 1; } 50% { opacity: 0.2; } }" +
-      ".wb-blink { animation: gsBlink 0.75s infinite; }";
-    document.head.appendChild(style);
+  function injectStyles() {
+    if (document.getElementById("gs-v2-styles")) return;
+    var st = document.createElement("style");
+    st.id = "gs-v2-styles";
+    st.textContent =
+      "@keyframes gsBlink{0%,100%{opacity:1}50%{opacity:0.18}}.gs-blink{animation:gsBlink 0.7s infinite}" +
+      ".option-card.is-selected{background:var(--blue-soft);border-color:var(--blue)}" +
+      ".option-card.is-selected .option-letter{background:var(--blue);border-color:var(--blue);color:#fff}" +
+      ".option-result-tag{margin-left:auto;flex:0 0 auto;font-size:0.74rem;font-weight:800;padding:3px 8px;border-radius:999px;white-space:nowrap}" +
+      ".tag-correct{background:#0d7a5f;color:#fff}.tag-wrong{background:#dc2626;color:#fff}" +
+      ".law-box{margin-top:10px;padding:10px 12px;border-radius:10px;background:#eef6ff;border-left:4px solid #2563eb;font-size:0.84rem;color:#1e3a8a;line-height:1.45}" +
+      ".law-box strong{display:block;font-size:0.74rem;text-transform:uppercase;letter-spacing:0.04em;color:#1d4ed8;margin-bottom:2px}" +
+      ".explain-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}" +
+      ".explain-actions .btn-whiteboard{margin-top:0;flex:1 1 210px;width:auto}" +
+      ".btn-audio-read{background:#fff;border:1.5px solid var(--border-strong);color:var(--text-main)}" +
+      ".btn-audio-read.is-speaking{background:var(--warn-soft);border-color:#f59e0b;color:var(--warn)}" +
+      ".study-visual-zone{flex-direction:column;gap:8px}" +
+      ".study-visual-zone.has-player{height:auto;min-height:270px;max-height:48dvh}" +
+      "@media(min-width:900px){.study-visual-zone.has-player{max-height:none}}" +
+      ".inline-wb-bar{width:100%;max-width:720px;background:#1e293b;border:1px solid #334155;border-radius:12px;padding:8px 12px;color:#f8fafc}" +
+      ".inline-wb-caption{margin:0 0 6px;font-size:0.84rem;line-height:1.35;color:#fde68a;font-weight:600}" +
+      ".inline-wb-controls{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap}" +
+      ".inline-wb-btn{border:1px solid #475569;background:#0f172a;color:#e2e8f0;padding:4px 9px;border-radius:8px;font-size:0.76rem;font-weight:700}" +
+      ".inline-wb-btn.is-active{background:var(--brand);border-color:var(--brand-bright);color:#fff}" +
+      ".level-help-line{width:100%;font-size:0.82rem;color:var(--text-muted);margin:6px 0 12px}" +
+      ".chip-btn.is-locked{opacity:0.72;border-style:dashed}" +
+      ".overview-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(44px,1fr));gap:8px;margin:14px 0}" +
+      ".ov-tile{position:relative;height:42px;border-radius:10px;border:1.5px solid var(--border-strong);background:#fff;font-weight:800;font-size:0.86rem;display:flex;align-items:center;justify-content:center}" +
+      ".ov-tile.is-answered{background:var(--blue-soft);border-color:var(--blue);color:var(--blue)}" +
+      ".ov-tile.is-skipped{border-style:dashed;background:var(--bg-subtle);color:var(--text-muted)}" +
+      ".ov-tile.is-right{background:var(--brand-soft);border-color:var(--brand-bright);color:var(--brand)}" +
+      ".ov-tile.is-wrong{background:var(--danger-soft);border-color:var(--danger);color:var(--danger)}" +
+      ".ov-tile.is-current{outline:2.5px solid #0f172a;outline-offset:1px}" +
+      ".ov-flag{position:absolute;top:2px;right:4px;font-size:0.65rem;color:#d97706}" +
+      ".review-banner{background:var(--bg-subtle);border:1px solid var(--border);border-radius:14px;padding:14px;margin-bottom:14px}" +
+      ".gs-toast{position:fixed;bottom:78px;left:50%;transform:translateX(-50%);z-index:120;background:#0f172a;color:#f8fafc;padding:10px 16px;border-radius:999px;font-size:0.85rem;font-weight:600;box-shadow:0 10px 25px rgba(15,23,42,0.3);max-width:calc(100vw - 24px);text-align:center}" +
+      "body.in-study-mode .gs-toast{bottom:20px}";
+    document.head.appendChild(st);
   }
 
   // =========================================================
-  // LJUDMOTOR: SVENSK ROST (sv-SE) + MJUKT LJUDKVITTO VID SVAR
+  // LJUD & SVENSK ROST
   // =========================================================
-  function playFeedbackTone(isCorrect) {
-    if (!soundEffectsOn) return;
+  function playTone(ok) {
     try {
-      var AudioContextClass = window.AudioContext || window.webkitAudioContext;
-      if (!AudioContextClass) return;
-      if (!audioCtx) audioCtx = new AudioContextClass();
+      var Ctx = window.AudioContext || window.webkitAudioContext;
+      if (!Ctx) return;
+      if (!audioCtx) audioCtx = new Ctx();
       if (audioCtx.state === "suspended") audioCtx.resume();
-
       var now = audioCtx.currentTime;
       var osc = audioCtx.createOscillator();
-      var gain = audioCtx.createGain();
-      osc.connect(gain);
-      gain.connect(audioCtx.destination);
-
-      if (isCorrect) {
-        osc.type = "sine";
-        osc.frequency.setValueAtTime(523.25, now); // C5
-        osc.frequency.setValueAtTime(659.25, now + 0.11); // E5
-        gain.gain.setValueAtTime(0.08, now);
-        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.32);
-        osc.start(now);
-        osc.stop(now + 0.33);
-      } else {
-        osc.type = "triangle";
-        osc.frequency.setValueAtTime(310, now);
-        osc.frequency.setValueAtTime(245, now + 0.14);
-        gain.gain.setValueAtTime(0.08, now);
-        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.34);
-        osc.start(now);
-        osc.stop(now + 0.35);
-      }
+      var g = audioCtx.createGain();
+      osc.connect(g);
+      g.connect(audioCtx.destination);
+      osc.type = ok ? "sine" : "triangle";
+      osc.frequency.setValueAtTime(ok ? 523 : 300, now);
+      osc.frequency.setValueAtTime(ok ? 659 : 240, now + 0.11);
+      g.gain.setValueAtTime(0.07, now);
+      g.gain.exponentialRampToValueAtTime(0.001, now + 0.3);
+      osc.start(now);
+      osc.stop(now + 0.32);
     } catch (e) {}
   }
 
-  function pickSwedishVoice() {
-    if (!("speechSynthesis" in window)) return null;
-    var voices = window.speechSynthesis.getVoices() || [];
-    for (var i = 0; i < voices.length; i += 1) {
-      if (voices[i].lang && voices[i].lang.toLowerCase().indexOf("sv") === 0) {
-        return voices[i];
-      }
-    }
-    return null;
-  }
-
-  if ("speechSynthesis" in window) {
-    window.speechSynthesis.getVoices();
-    if (typeof window.speechSynthesis.onvoiceschanged !== "undefined") {
-      window.speechSynthesis.onvoiceschanged = function () {
-        window.speechSynthesis.getVoices();
-      };
-    }
-  }
-
-  function stopAllSpeech() {
+  function stopSpeech() {
     inlineSpeakingId = null;
     if ("speechSynthesis" in window) {
-      try {
-        window.speechSynthesis.cancel();
-      } catch (e) {}
+      try { window.speechSynthesis.cancel(); } catch (e) {}
     }
     document.querySelectorAll(".btn-audio-read").forEach(function (b) {
       b.classList.remove("is-speaking");
-      b.textContent = "🔊 Läs upp förklaring";
+      b.textContent = "🔊 Läs upp";
     });
   }
 
   function speakSwedish(text, onDone) {
     if (!("speechSynthesis" in window)) {
-      showToast("Din webbläsare saknar inbyggd talsyntes.");
       if (onDone) setTimeout(onDone, 2800);
       return;
     }
-
     try {
       window.speechSynthesis.cancel();
       window.speechSynthesis.resume();
     } catch (e) {}
 
-    // Kort paus efter cancel() undviker Chromes talsyntes-bugg
     setTimeout(function () {
       try {
-        var utter = new SpeechSynthesisUtterance(text);
-        var svVoice = pickSwedishVoice();
-        if (svVoice) utter.voice = svVoice;
-        utter.lang = "sv-SE";
-        utter.rate = 0.98;
-        utter.pitch = 1.0;
-
-        var finished = false;
-        function finishOnce() {
-          if (finished) return;
-          finished = true;
+        var u = new SpeechSynthesisUtterance(text);
+        var voices = window.speechSynthesis.getVoices() || [];
+        for (var i = 0; i < voices.length; i += 1) {
+          if (voices[i].lang && voices[i].lang.toLowerCase().indexOf("sv") === 0) {
+            u.voice = voices[i];
+            break;
+          }
+        }
+        u.lang = "sv-SE";
+        u.rate = 0.98;
+        var done = false;
+        function fin() {
+          if (done) return;
+          done = true;
           if (onDone) onDone();
         }
-
-        utter.onend = finishOnce;
-        utter.onerror = finishOnce;
-
-        // Reservtimer om ChromeOS inte skickar onend
-        var approxMs = Math.max(3500, Math.min(14000, text.length * 75));
-        setTimeout(finishOnce, approxMs);
-
-        window.speechSynthesis.speak(utter);
-      } catch (err) {
-        if (onDone) setTimeout(onDone, 3000);
+        u.onend = fin;
+        u.onerror = fin;
+        setTimeout(fin, Math.max(3400, Math.min(13000, text.length * 75)));
+        window.speechSynthesis.speak(u);
+      } catch (e) {
+        if (onDone) setTimeout(onDone, 2800);
       }
     }, 45);
   }
 
-  function toggleSpeakQuestionExplanation(q, btnEl) {
-    if (inlineSpeakingId === q.id) {
-      stopAllSpeech();
-      return;
-    }
-    stopAllSpeech();
-    inlineSpeakingId = q.id;
-    if (btnEl) {
-      btnEl.classList.add("is-speaking");
-      btnEl.textContent = "⏹ Stoppa uppläsning";
-    }
-
-    var fullSpeech =
-      "Rätt svar är: " +
-      q.options[q.correctIndex] +
-      ". Förklaring: " +
-      q.explanation +
-      (q.lawRef ? " Lagstöd: " + q.lawRef : "");
-
-    speakSwedish(fullSpeech, function () {
-      if (inlineSpeakingId === q.id) {
-        inlineSpeakingId = null;
-        if (btnEl) {
-          btnEl.classList.remove("is-speaking");
-          btnEl.textContent = "🔊 Läs upp förklaring";
-        }
-      }
-    });
+  function showToast(msg) {
+    var old = document.querySelector(".gs-toast");
+    if (old) old.remove();
+    var d = document.createElement("div");
+    d.className = "gs-toast";
+    d.textContent = msg;
+    document.body.appendChild(d);
+    setTimeout(function () { if (d.parentNode) d.remove(); }, 3300);
   }
 
-  // =========================================================
-  // RORLIGA VEKTORSCENER FOR ALLA 10 FRAGOR (MED CSS PX-ENHETER!)
-  // =========================================================
-  function buildSceneMarkup(sceneId) {
-    // 1. Trafikljus + Vajningsplikt vid vanstersvang
-    if (sceneId === "signal-left-yield") {
-      return (
-        '<svg data-scene="' + sceneId + '" viewBox="0 0 480 260" role="img" aria-label="Korsning med grönt trafikljus och väjningsplikt">' +
-          '<rect width="480" height="260" rx="14" fill="#182234"/>' +
-          '<rect x="18" y="18" width="174" height="70" rx="8" fill="#234236"/>' +
-          '<rect x="288" y="18" width="174" height="70" rx="8" fill="#234236"/>' +
-          '<rect x="18" y="172" width="174" height="70" rx="8" fill="#234236"/>' +
-          '<rect x="288" y="172" width="174" height="70" rx="8" fill="#234236"/>' +
-          '<rect x="192" y="18" width="96" height="224" fill="#334155"/>' +
-          '<rect x="18" y="88" width="444" height="84" fill="#334155"/>' +
-          '<line x1="240" y1="22" x2="240" y2="84" stroke="#e2e8f0" stroke-width="2.5" stroke-dasharray="7 7"/>' +
-          '<line x1="240" y1="176" x2="240" y2="238" stroke="#e2e8f0" stroke-width="2.5" stroke-dasharray="7 7"/>' +
-          '<line x1="24" y1="130" x2="188" y2="130" stroke="#e2e8f0" stroke-width="2.5" stroke-dasharray="7 7"/>' +
-          '<line x1="292" y1="130" x2="456" y2="130" stroke="#e2e8f0" stroke-width="2.5" stroke-dasharray="7 7"/>' +
-          '<path d="M264 182 L264 124 Q264 108 244 108 L136 108" fill="none" stroke="#38bdf8" stroke-width="2.5" stroke-dasharray="5 5" opacity="0.85"/>' +
-          // Motande vit bil B
-          '<g class="wb-actor" data-pos-start="translate(203px, 24px)" data-pos-0="translate(203px, 60px)" data-pos-1="translate(203px, 132px)" data-pos-2="translate(203px, 206px)">' +
-            '<rect x="0" y="0" width="26" height="44" rx="7" fill="#f8fafc" stroke="#475569" stroke-width="1.5"/>' +
-            '<rect x="4" y="25" width="18" height="10" rx="2" fill="#94a3b8"/>' +
-            '<text x="13" y="18" text-anchor="middle" font-size="11" font-weight="800" fill="#0f172a">B</text>' +
-          '</g>' +
-          // Din bla bil A
-          '<g class="wb-actor" data-pos-start="translate(251px, 186px) rotate(0deg)" data-pos-0="translate(251px, 148px) rotate(0deg)" data-pos-1="translate(251px, 118px) rotate(-18deg)" data-pos-2="translate(118px, 87px) rotate(-90deg)">' +
-            '<rect x="0" y="0" width="26" height="44" rx="7" fill="#2563eb" stroke="#93c5fd" stroke-width="1.5"/>' +
-            '<rect x="4" y="9" width="18" height="10" rx="2" fill="#bfdbfe"/>' +
-            '<circle class="wb-blink" cx="2" cy="4" r="3.5" fill="#f59e0b"/>' +
-            '<text x="13" y="33" text-anchor="middle" font-size="11" font-weight="800" fill="#ffffff">A</text>' +
-          '</g>' +
-          // Trafikljus + skylt
-          '<g transform="translate(304, 162)">' +
-            '<rect x="0" y="0" width="112" height="72" rx="10" fill="#0f172a" fill-opacity="0.92" stroke="#475569"/>' +
-            '<rect x="12" y="10" width="26" height="52" rx="6" fill="#1e293b" stroke="#94a3b8"/>' +
-            '<circle cx="25" cy="20" r="5" fill="#334155"/>' +
-            '<circle cx="25" cy="36" r="5" fill="#334155"/>' +
-            '<circle cx="25" cy="52" r="6" fill="#22c55e"/>' +
-            '<circle class="wb-actor" data-pos-start="translate(0px,0px)" data-pos-0="translate(0px,0px)" data-pos-1="translate(0px,0px)" data-pos-2="translate(0px,0px)" data-op-start="0" data-op-0="1" data-op-1="0.25" data-op-2="0.25" cx="25" cy="52" r="11" fill="none" stroke="#4ade80" stroke-width="2.5"/>' +
-            '<polygon points="56,16 98,16 77,56" fill="#facc15" stroke="#dc2626" stroke-width="5" stroke-linejoin="round"/>' +
-          '</g>' +
-        '</svg>'
-      );
-    }
-
-    // 2. Utfartsregeln fran parkeringsplats
-    if (sceneId === "parking-exit") {
-      return (
-        '<svg data-scene="' + sceneId + '" viewBox="0 0 480 260" role="img" aria-label="Utfartsregeln från parkeringsplats">' +
-          '<rect width="480" height="260" rx="14" fill="#182234"/>' +
-          '<rect x="190" y="16" width="100" height="228" fill="#334155"/>' +
-          '<line x1="240" y1="20" x2="240" y2="240" stroke="#e2e8f0" stroke-width="2.5" stroke-dasharray="7 7"/>' +
-          '<rect x="314" y="68" width="144" height="124" rx="8" fill="#475569" stroke="#94a3b8"/>' +
-          '<rect x="290" y="110" width="26" height="54" fill="#475569"/>' +
-          '<line x1="292" y1="112" x2="292" y2="162" stroke="#f87171" stroke-width="3" stroke-dasharray="5 4"/>' +
-          '<rect x="414" y="80" width="32" height="32" rx="5" fill="#1d4ed8" stroke="#ffffff" stroke-width="2"/>' +
-          '<text x="430" y="102" text-anchor="middle" font-size="19" font-weight="800" fill="#ffffff">P</text>' +
-          // Din bla bil
-          '<g class="wb-actor" data-pos-start="translate(252px, 198px)" data-pos-0="translate(252px, 158px)" data-pos-1="translate(252px, 90px)" data-pos-2="translate(252px, 22px)">' +
-            '<rect x="0" y="0" width="26" height="44" rx="7" fill="#2563eb" stroke="#93c5fd" stroke-width="1.5"/>' +
-            '<text x="13" y="27" text-anchor="middle" font-size="10" font-weight="800" fill="#ffffff">DU</text>' +
-          '</g>' +
-          // Rod bil fran P-plats
-          '<g class="wb-actor" data-pos-start="translate(348px, 124px) rotate(0deg)" data-pos-0="translate(298px, 124px) rotate(0deg)" data-pos-1="translate(298px, 124px) rotate(0deg)" data-pos-2="translate(243px, 114px) rotate(90deg)">' +
-            '<rect x="0" y="0" width="44" height="26" rx="7" fill="#dc2626" stroke="#fecaca" stroke-width="1.5"/>' +
-            '<text x="22" y="17" text-anchor="middle" font-size="9" font-weight="800" fill="#ffffff">P-BIL</text>' +
-          '</g>' +
-        '</svg>'
-      );
-    }
-
-    // 3. Buss vid hallplats pa 50-vag
-    if (sceneId === "bus-50") {
-      return (
-        '<svg data-scene="' + sceneId + '" viewBox="0 0 480 260" role="img" aria-label="Buss blinkar ut från hållplats på 50-väg">' +
-          '<rect width="480" height="260" rx="14" fill="#182234"/>' +
-          '<rect x="186" y="16" width="100" height="228" fill="#334155"/>' +
-          '<rect x="286" y="74" width="30" height="82" rx="6" fill="#475569"/>' +
-          '<line x1="236" y1="20" x2="236" y2="240" stroke="#e2e8f0" stroke-width="2.5" stroke-dasharray="7 7"/>' +
-          '<g transform="translate(356, 48)">' +
-            '<circle cx="30" cy="30" r="26" fill="#facc15" stroke="#dc2626" stroke-width="7"/>' +
-            '<text x="30" y="37" text-anchor="middle" font-size="20" font-weight="800" fill="#0f172a">50</text>' +
-          '</g>' +
-          // Buss
-          '<g class="wb-actor" data-pos-start="translate(285px, 88px) rotate(0deg)" data-pos-0="translate(283px, 86px) rotate(0deg)" data-pos-1="translate(268px, 74px) rotate(-10deg)" data-pos-2="translate(247px, 24px) rotate(0deg)">' +
-            '<rect x="0" y="0" width="28" height="58" rx="6" fill="#f59e0b" stroke="#fef3c7" stroke-width="1.5"/>' +
-            '<circle class="wb-blink" cx="-2" cy="8" r="4.5" fill="#fde047"/>' +
-            '<text x="14" y="34" text-anchor="middle" font-size="8.5" font-weight="800" fill="#0f172a">BUSS</text>' +
-          '</g>' +
-          // Din bil
-          '<g class="wb-actor" data-pos-start="translate(248px, 204px)" data-pos-0="translate(248px, 180px)" data-pos-1="translate(248px, 160px)" data-pos-2="translate(248px, 122px)">' +
-            '<rect x="0" y="0" width="26" height="44" rx="7" fill="#2563eb" stroke="#93c5fd" stroke-width="1.5"/>' +
-            '<rect x="3" y="41" width="6" height="3" fill="#ef4444"/>' +
-            '<rect x="17" y="41" width="6" height="3" fill="#ef4444"/>' +
-            '<text x="13" y="27" text-anchor="middle" font-size="10" font-weight="800" fill="#ffffff">DU</text>' +
-          '</g>' +
-        '</svg>'
-      );
-    }
-
-    // 4. Cirkulationsplats
-    if (sceneId === "roundabout") {
-      return (
-        '<svg data-scene="' + sceneId + '" viewBox="0 0 480 260" role="img" aria-label="Cirkulationsplats med väjning och högerblinkers">' +
-          '<rect width="480" height="260" rx="14" fill="#182234"/>' +
-          '<rect x="206" y="14" width="68" height="232" fill="#334155"/>' +
-          '<rect x="80" y="96" width="320" height="68" fill="#334155"/>' +
-          '<circle cx="240" cy="130" r="70" fill="#334155"/>' +
-          '<circle cx="240" cy="130" r="28" fill="#234236" stroke="#94a3b8" stroke-width="3"/>' +
-          // Vit bil i rondellen
-          '<g class="wb-actor" data-pos-start="translate(176px, 112px) rotate(180deg)" data-pos-0="translate(228px, 162px) rotate(90deg)" data-pos-1="translate(280px, 110px) rotate(0deg)" data-pos-2="translate(228px, 60px) rotate(-90deg)">' +
-            '<rect x="0" y="0" width="24" height="38" rx="6" fill="#f8fafc" stroke="#475569" stroke-width="1.5"/>' +
-          '</g>' +
-          // Din bla bil
-          '<g class="wb-actor" data-pos-start="translate(248px, 206px) rotate(0deg)" data-pos-0="translate(248px, 188px) rotate(0deg)" data-pos-1="translate(278px, 114px) rotate(-14deg)" data-pos-2="translate(248px, 22px) rotate(0deg)">' +
-            '<rect x="0" y="0" width="24" height="38" rx="6" fill="#2563eb" stroke="#93c5fd" stroke-width="1.5"/>' +
-            '<circle class="wb-actor wb-blink" data-pos-start="translate(0px,0px)" data-pos-0="translate(0px,0px)" data-pos-1="translate(0px,0px)" data-pos-2="translate(0px,0px)" data-op-start="0" data-op-0="0" data-op-1="0" data-op-2="1" cx="24" cy="6" r="4.5" fill="#f59e0b"/>' +
-            '<text x="12" y="24" text-anchor="middle" font-size="9" font-weight="800" fill="#ffffff">DU</text>' +
-          '</g>' +
-          '<g transform="translate(344, 176)">' +
-            '<circle cx="24" cy="24" r="21" fill="#1d4ed8" stroke="#ffffff" stroke-width="2.5"/>' +
-            '<circle cx="24" cy="24" r="11" fill="none" stroke="#ffffff" stroke-width="3" stroke-dasharray="13 5"/>' +
-          '</g>' +
-        '</svg>'
-      );
-    }
-
-    // 5. Bromsstracka 30 vs 90 km/h (9 ganger langre!)
-    if (sceneId === "sign-speed-90") {
-      return (
-        '<svg data-scene="' + sceneId + '" viewBox="0 0 480 260" role="img" aria-label="Jämförelse av bromssträcka vid 30 och 90 km/h">' +
-          '<rect width="480" height="260" rx="14" fill="#182234"/>' +
-          '<text x="24" y="34" font-size="13" font-weight="800" fill="#94a3b8">BROMSPUNKT</text>' +
-          '<line x1="112" y1="44" x2="112" y2="226" stroke="#facc15" stroke-width="2.5" stroke-dasharray="6 5"/>' +
-          // Ovre bana 30 km/h
-          '<rect x="24" y="66" width="432" height="44" rx="8" fill="#334155"/>' +
-          '<circle cx="48" cy="88" r="16" fill="#facc15" stroke="#dc2626" stroke-width="4"/>' +
-          '<text x="48" y="93" text-anchor="middle" font-size="12" font-weight="800" fill="#0f172a">30</text>' +
-          '<g class="wb-actor" data-pos-start="translate(76px, 78px)" data-pos-0="translate(112px, 78px)" data-pos-1="translate(146px, 78px)" data-pos-2="translate(146px, 78px)">' +
-            '<rect x="0" y="0" width="36" height="20" rx="6" fill="#10b981" stroke="#a7f3d0" stroke-width="1.5"/>' +
-          '</g>' +
-          '<text x="196" y="93" font-size="12" font-weight="700" fill="#6ee7b7">1x bromssträcka (ca 4,5 m)</text>' +
-          // Nedre bana 90 km/h
-          '<rect x="24" y="152" width="432" height="44" rx="8" fill="#334155"/>' +
-          '<circle cx="48" cy="174" r="16" fill="#facc15" stroke="#dc2626" stroke-width="4"/>' +
-          '<text x="48" y="179" text-anchor="middle" font-size="12" font-weight="800" fill="#0f172a">90</text>' +
-          '<g class="wb-actor" data-pos-start="translate(76px, 164px)" data-pos-0="translate(112px, 164px)" data-pos-1="translate(268px, 164px)" data-pos-2="translate(412px, 164px)">' +
-            '<rect x="0" y="0" width="36" height="20" rx="6" fill="#ef4444" stroke="#fecaca" stroke-width="1.5"/>' +
-          '</g>' +
-          '<g class="wb-actor" data-pos-start="translate(0px,0px)" data-pos-0="translate(0px,0px)" data-pos-1="translate(0px,0px)" data-pos-2="translate(0px,0px)" data-op-start="0.35" data-op-0="0.45" data-op-1="0.8" data-op-2="1">' +
-            '<line x1="112" y1="214" x2="430" y2="214" stroke="#f87171" stroke-width="3"/>' +
-            '<text x="270" y="236" text-anchor="middle" font-size="13" font-weight="800" fill="#fca5a5">3 x 3 = 9 gånger längre bromssträcka (ca 40 m)</text>' +
-          '</g>' +
-        '</svg>'
-      );
-    }
-
-    // 6. Viltvarning i gryning & skymning
-    if (sceneId === "sign-wildlife") {
-      return (
-        '<svg data-scene="' + sceneId + '" viewBox="0 0 480 260" role="img" aria-label="Viltvarning i gryning och skymning">' +
-          '<rect width="480" height="260" rx="14" fill="#131c2e"/>' +
-          // Skogsbryn vanster & hoger
-          '<rect x="16" y="16" width="156" height="228" rx="10" fill="#1b362c"/>' +
-          '<rect x="308" y="16" width="156" height="228" rx="10" fill="#1b362c"/>' +
-          '<rect x="190" y="16" width="100" height="228" fill="#334155"/>' +
-          '<line x1="240" y1="20" x2="240" y2="240" stroke="#e2e8f0" stroke-width="2.5" stroke-dasharray="7 7"/>' +
-          // Viltvarningsskylt
-          '<g transform="translate(332, 168)">' +
-            '<polygon points="34,6 66,62 2,62" fill="#facc15" stroke="#dc2626" stroke-width="5" stroke-linejoin="round"/>' +
-            '<path d="M25 52 L28 40 L40 40 L44 52 M38 40 L43 30 L48 29" stroke="#0f172a" stroke-width="3" stroke-linecap="round" fill="none"/>' +
-          '</g>' +
-          // Alg som kliver fram ur skogsbrynet
-          '<g class="wb-actor" data-pos-start="translate(372px, 72px)" data-pos-0="translate(318px, 72px)" data-pos-1="translate(286px, 72px)" data-pos-2="translate(132px, 72px)">' +
-            '<rect x="0" y="12" width="28" height="14" rx="5" fill="#d97706"/>' +
-            '<line x1="5" y1="26" x2="4" y2="38" stroke="#d97706" stroke-width="3"/>' +
-            '<line x1="23" y1="26" x2="24" y2="38" stroke="#d97706" stroke-width="3"/>' +
-            '<circle cx="4" cy="10" r="6" fill="#d97706"/>' +
-            '<path d="M2 4 L-4 -3 M6 4 L11 -3" stroke="#fcd34d" stroke-width="2.5" stroke-linecap="round"/>' +
-          '</g>' +
-          // Din bil med bred blick / ljuskagla
-          '<g class="wb-actor" data-pos-start="translate(248px, 202px)" data-pos-0="translate(248px, 176px)" data-pos-1="translate(248px, 148px)" data-pos-2="translate(248px, 144px)">' +
-            '<polygon points="-36,-68 62,-68 24,2 2,2" fill="#fde047" opacity="0.16"/>' +
-            '<rect x="0" y="0" width="26" height="44" rx="7" fill="#2563eb" stroke="#93c5fd" stroke-width="1.5"/>' +
-            '<text x="13" y="27" text-anchor="middle" font-size="10" font-weight="800" fill="#ffffff">DU</text>' +
-          '</g>' +
-          '<text x="94" y="42" text-anchor="middle" font-size="12" font-weight="700" fill="#fde68a">Gryning &amp; skymning</text>' +
-        '</svg>'
-      );
-    }
-
-    // 7. Vinterdack monsterdjup minst 3 mm
-    if (sceneId === "sign-slippery") {
-      return (
-        '<svg data-scene="' + sceneId + '" viewBox="0 0 480 260" role="img" aria-label="Mönsterdjup vinterdäck minst 3 millimeter">' +
-          '<rect width="480" height="260" rx="14" fill="#182234"/>' +
-          // Dackklackar & spar
-          '<rect x="90" y="146" width="110" height="74" rx="6" fill="#334155" stroke="#64748b"/>' +
-          '<rect x="280" y="146" width="110" height="74" rx="6" fill="#334155" stroke="#64748b"/>' +
-          '<rect x="90" y="202" width="300" height="26" rx="4" fill="#1e293b"/>' +
-          // Granslinjer i sparet (botten y=202)
-          '<line x1="200" y1="166" x2="280" y2="166" stroke="#10b981" stroke-width="2.5" stroke-dasharray="5 3"/>' +
-          '<text x="394" y="170" font-size="12" font-weight="800" fill="#6ee7b7">3,0 mm (Vinterkrav)</text>' +
-          '<line x1="200" y1="184" x2="280" y2="184" stroke="#ef4444" stroke-width="2" stroke-dasharray="4 3"/>' +
-          '<text x="394" y="189" font-size="11.5" font-weight="700" fill="#fca5a5">1,6 mm (Sommar)</text>' +
-          // Matsticka
-          '<g class="wb-actor" data-pos-start="translate(224px, 34px)" data-pos-0="translate(224px, 92px)" data-pos-1="translate(224px, 110px)" data-pos-2="translate(224px, 92px)">' +
-            '<rect x="0" y="0" width="32" height="74" rx="5" fill="#f8fafc" stroke="#38bdf8" stroke-width="2"/>' +
-            '<rect x="12" y="74" width="8" height="36" fill="#38bdf8"/>' +
-            '<text x="16" y="42" text-anchor="middle" font-size="11" font-weight="800" fill="#0f172a">mm</text>' +
-          '</g>' +
-          '<text x="240" y="30" text-anchor="middle" font-size="13" font-weight="800" fill="#e2e8f0">Vinterväglag 1 dec – 31 mars: Minst 3,0 mm</text>' +
-        '</svg>'
-      );
-    }
-
-    // 8. Bil + slap pa B-korkort (max 3 500 kg sammanlagd totalvikt)
-    if (sceneId === "sign-trailer") {
-      return (
-        '<svg data-scene="' + sceneId + '" viewBox="0 0 480 260" role="img" aria-label="Bil och släp totalvikt högst 3 500 kg på B-körkort">' +
-          '<rect width="480" height="260" rx="14" fill="#182234"/>' +
-          // Dragbil
-          '<g transform="translate(106, 74)">' +
-            '<rect x="0" y="14" width="104" height="38" rx="9" fill="#2563eb" stroke="#93c5fd" stroke-width="2"/>' +
-            '<circle cx="24" cy="54" r="10" fill="#0f172a" stroke="#cbd5e1" stroke-width="3"/>' +
-            '<circle cx="80" cy="54" r="10" fill="#0f172a" stroke="#cbd5e1" stroke-width="3"/>' +
-            '<line x1="104" y1="40" x2="124" y2="40" stroke="#cbd5e1" stroke-width="4"/>' +
-            '<text x="52" y="37" text-anchor="middle" font-size="11" font-weight="800" fill="#ffffff">BIL</text>' +
-          '</g>' +
-          // Slapvagn som kopplas pa
-          '<g class="wb-actor" data-pos-start="translate(262px, 78px)" data-pos-0="translate(228px, 78px)" data-pos-1="translate(228px, 78px)" data-pos-2="translate(228px, 78px)">' +
-            '<rect x="0" y="4" width="96" height="44" rx="6" fill="#475569" stroke="#e2e8f0" stroke-width="2"/>' +
-            '<circle cx="48" cy="50" r="10" fill="#0f172a" stroke="#cbd5e1" stroke-width="3"/>' +
-            '<text x="48" y="30" text-anchor="middle" font-size="11" font-weight="800" fill="#ffffff">SLÄP</text>' +
-          '</g>' +
-          // Viktskala
-          '<rect x="56" y="182" width="368" height="14" rx="7" fill="#334155"/>' +
-          '<rect x="56" y="182" width="274" height="14" rx="7" fill="#10b981"/>' +
-          '<line x1="330" y1="168" x2="330" y2="210" stroke="#facc15" stroke-width="3"/>' +
-          '<text x="330" y="226" text-anchor="middle" font-size="12" font-weight="800" fill="#fde047">Max 3 500 kg (Vanligt B)</text>' +
-          // Rorlig viktmarkor
-          '<g class="wb-actor" data-pos-start="translate(176px, 160px)" data-pos-0="translate(232px, 160px)" data-pos-1="translate(318px, 160px)" data-pos-2="translate(318px, 160px)">' +
-            '<polygon points="12,20 0,4 24,4" fill="#ffffff"/>' +
-          '</g>' +
-          '<text x="240" y="36" text-anchor="middle" font-size="13" font-weight="800" fill="#e2e8f0">Bilens totalvikt + Släpets totalvikt ≤ 3 500 kg</text>' +
-        '</svg>'
-      );
-    }
-
-    // 9. Motorbromsning mot rott ljus (0,0 L/mil)
-    if (sceneId === "sign-eco") {
-      return (
-        '<svg data-scene="' + sceneId + '" viewBox="0 0 480 260" role="img" aria-label="Sparsam körning och motorbromsning">' +
-          '<rect width="480" height="260" rx="14" fill="#182234"/>' +
-          '<rect x="24" y="176" width="432" height="44" rx="6" fill="#334155"/>' +
-          // Branslematare uppe
-          '<rect x="130" y="28" width="220" height="54" rx="12" fill="#0f172a" stroke="#334155"/>' +
-          '<text x="152" y="50" font-size="11" font-weight="700" fill="#94a3b8">FÖRBRUKNING (VÄXEL I):</text>' +
-          '<rect x="152" y="60" width="176" height="10" rx="5" fill="#1e293b"/>' +
-          '<g class="wb-actor" data-pos-start="translate(298px, 56px)" data-pos-0="translate(222px, 56px)" data-pos-1="translate(152px, 56px)" data-pos-2="translate(156px, 56px)">' +
-            '<circle cx="6" cy="9" r="8" fill="#10b981" stroke="#ffffff" stroke-width="2"/>' +
-          '</g>' +
-          '<text x="152" y="102" font-size="13" font-weight="800" fill="#6ee7b7">0,0 L/mil vid motorbroms!</text>' +
-          // Trafikljus till hoger
-          '<g transform="translate(408, 108)">' +
-            '<rect x="0" y="0" width="26" height="62" rx="6" fill="#0f172a" stroke="#94a3b8"/>' +
-            '<circle class="wb-actor" data-pos-start="translate(0px,0px)" data-pos-0="translate(0px,0px)" data-pos-1="translate(0px,0px)" data-pos-2="translate(0px,0px)" data-op-start="1" data-op-0="1" data-op-1="1" data-op-2="0.2" cx="13" cy="15" r="6" fill="#ef4444"/>' +
-            '<circle class="wb-actor" data-pos-start="translate(0px,0px)" data-pos-0="translate(0px,0px)" data-pos-1="translate(0px,0px)" data-pos-2="translate(0px,0px)" data-op-start="0.2" data-op-0="0.2" data-op-1="0.2" data-op-2="1" cx="13" cy="47" r="6" fill="#22c55e"/>' +
-          '</g>' +
-          // Bil som motorbromsar
-          '<g class="wb-actor" data-pos-start="translate(44px, 152px)" data-pos-0="translate(148px, 152px)" data-pos-1="translate(256px, 152px)" data-pos-2="translate(342px, 152px)">' +
-            '<rect x="0" y="0" width="52" height="24" rx="7" fill="#10b981" stroke="#ecfdf5" stroke-width="1.5"/>' +
-            '<circle cx="12" cy="25" r="6" fill="#0f172a" stroke="#cbd5e1" stroke-width="2"/>' +
-            '<circle cx="40" cy="25" r="6" fill="#0f172a" stroke="#cbd5e1" stroke-width="2"/>' +
-            '<text x="26" y="16" text-anchor="middle" font-size="9.5" font-weight="800" fill="#052e16">ECO</text>' +
-          '</g>' +
-        '</svg>'
-      );
-    }
-
-    // 10. Alkohol 0,2 promille & tid
-    return (
-      '<svg data-scene="' + sceneId + '" viewBox="0 0 480 260" role="img" aria-label="Rattfyllerigräns 0,2 promille och förbränning">' +
-        '<rect width="480" height="260" rx="14" fill="#182234"/>' +
-        // Promilleskala till vanster
-        '<rect x="96" y="48" width="32" height="164" rx="8" fill="#334155"/>' +
-        '<line x1="82" y1="168" x2="236" y2="168" stroke="#ef4444" stroke-width="3" stroke-dasharray="6 4"/>' +
-        '<text x="242" y="172" font-size="13" font-weight="800" fill="#fca5a5">0,2 ‰ Rattfyllerigräns</text>' +
-        '<text x="242" y="212" font-size="12" font-weight="700" fill="#6ee7b7">0,0 ‰ Nykter</text>' +
-        // Promillemarkor
-        '<g class="wb-actor" data-pos-start="translate(88px, 76px)" data-pos-0="translate(88px, 92px)" data-pos-1="translate(88px, 92px)" data-pos-2="translate(88px, 198px)">' +
-          '<rect x="0" y="0" width="48" height="16" rx="6" fill="#f59e0b" stroke="#ffffff" stroke-width="2"/>' +
-        '</g>' +
-        // Klocka till hoger (endast tid sanker promillen)
-        '<circle cx="364" cy="108" r="44" fill="#0f172a" stroke="#94a3b8" stroke-width="3"/>' +
-        '<g class="wb-actor" data-pos-start="translate(364px, 108px) rotate(0deg)" data-pos-0="translate(364px, 108px) rotate(35deg)" data-pos-1="translate(364px, 108px) rotate(45deg)" data-pos-2="translate(364px, 108px) rotate(310deg)">' +
-          '<line x1="0" y1="4" x2="0" y2="-30" stroke="#38bdf8" stroke-width="3.5" stroke-linecap="round"/>' +
-        '</g>' +
-        '<text x="364" y="174" text-anchor="middle" font-size="12" font-weight="700" fill="#cbd5e1">Bara TID sänker ‰</text>' +
-        '<text x="364" y="192" text-anchor="middle" font-size="11" fill="#94a3b8">(Kaffe/motion = 0 effekt)</text>' +
-      '</svg>'
-    );
-  }
-
-  function applySceneToContainer(container, sceneId, mode, stepIdx) {
-    if (!container) return;
-
-    // Om mode === "static": helt stilla bild vid startposition medan man svarar
-    if (mode === "static") {
-      container.classList.add("wb-no-anim");
-      container.innerHTML = buildSceneMarkup(sceneId);
-      container.querySelectorAll(".wb-actor").forEach(function (el) {
-        var pos = el.getAttribute("data-pos-start");
-        var op = el.getAttribute("data-op-start");
-        if (pos) el.style.transform = pos;
-        if (op !== null && op !== "") el.style.opacity = op;
-      });
-      return;
-    }
-
-    // Rorligt lage: behall samma SVG i DOM sa CSS-animeringen glider mjukt!
-    var existingSvg = container.querySelector('svg[data-scene="' + sceneId + '"]');
-    if (!existingSvg || mode === "fresh-open") {
-      container.classList.add("wb-no-anim");
-      container.innerHTML = buildSceneMarkup(sceneId);
-      container.querySelectorAll(".wb-actor").forEach(function (el) {
-        var startPos = el.getAttribute("data-pos-start");
-        var startOp = el.getAttribute("data-op-start");
-        if (startPos) el.style.transform = startPos;
-        if (startOp !== null && startOp !== "") el.style.opacity = startOp;
-      });
-      // Tvinga layout-reflow innan vi slar pa mjuk overgang till steg 0
-      void container.offsetHeight;
-      container.classList.remove("wb-no-anim");
-    } else {
-      container.classList.remove("wb-no-anim");
-    }
-
-    setTimeout(function () {
-      container.querySelectorAll(".wb-actor").forEach(function (el) {
-        var targetPos = el.getAttribute("data-pos-" + stepIdx);
-        var targetOp = el.getAttribute("data-op-" + stepIdx);
-        if (targetPos) el.style.transform = targetPos;
-        if (targetOp !== null && targetOp !== "") el.style.opacity = targetOp;
-      });
-    }, 25);
-  }
-
-  // =========================================================
-  // FRAGEINLASNING & HJALPFUNKTIONER
-  // =========================================================
-  function loadExternalQuestionFiles() {
-    var files = [
-      "data/vagmarken.json",
-      "data/trafikregler.json",
-      "data/sakerhet_risk.json",
-      "data/fordon_slap.json",
-      "data/miljo_person.json"
-    ];
-
-    Promise.all(
-      files.map(function (path) {
-        return fetch(path, { cache: "no-cache" })
-          .then(function (res) {
-            return res.ok ? res.json() : [];
-          })
-          .catch(function () {
-            return [];
-          });
-      })
-    ).then(function (results) {
-      var loaded = [];
-      results.forEach(function (arr) {
-        if (Array.isArray(arr)) loaded = loaded.concat(arr);
-      });
-      if (loaded.length > 0) {
-        var seen = {};
-        loaded.forEach(function (q) {
-          seen[q.id] = true;
-        });
-        var merged = loaded.concat(
-          STARTER_QUESTIONS.filter(function (q) {
-            return !seen[q.id];
-          })
-        );
-        questionBank = merged;
-        renderAllViews();
-      }
-    });
-  }
-
-  function shuffleArray(arr) {
-    var copy = arr.slice();
-    for (var i = copy.length - 1; i > 0; i -= 1) {
+  function shuffle(arr) {
+    var c = arr.slice();
+    for (var i = c.length - 1; i > 0; i -= 1) {
       var j = Math.floor(Math.random() * (i + 1));
-      var tmp = copy[i];
-      copy[i] = copy[j];
-      copy[j] = tmp;
+      var t = c[i]; c[i] = c[j]; c[j] = t;
     }
-    return copy;
+    return c;
   }
 
-  function showToast(message) {
-    var existing = document.querySelector(".gs-toast");
-    if (existing) existing.remove();
-    var el = document.createElement("div");
-    el.className = "gs-toast";
-    el.textContent = message;
-    document.body.appendChild(el);
-    setTimeout(function () {
-      if (el.parentNode) el.remove();
-    }, 3200);
-  }
-
-  function statusLabelAndClass(status, readyForGreen) {
-    if (status === "mastered") return { text: "Grön Signal (2/2)", dot: "dot-green", pill: "" };
-    if (status === "learning") {
-      return {
-        text: readyForGreen ? "Gul (1/2 • redo!)" : "På väg (1/2)",
-        dot: "dot-yellow",
-        pill: "meta-neutral"
-      };
-    }
-    if (status === "wrong") return { text: "Felsvar", dot: "dot-red", pill: "meta-neutral" };
-    return { text: "Ny", dot: "dot-neutral", pill: "meta-neutral" };
+  function getTotalAnsweredCount() {
+    var st = window.GronStorage.getStats(questionBank);
+    return (st.totalCorrect || 0) + (st.totalWrong || 0);
   }
 
   // =========================================================
-  // VY-NAVIGERING
+  // RORLIG FORKLARING DIREKT I BILDRUTAN (INGEN POPUP BEHOVS)
   // =========================================================
-  function switchView(viewName) {
-    stopAllSpeech();
-    currentView = viewName;
-    var isStudy = viewName === "study";
-    document.body.classList.toggle("in-study-mode", isStudy);
+  function stopInlineWb(hideBar) {
+    inlineWb.runId += 1;
+    inlineWb.playing = false;
+    if (inlineWb.timer) { clearTimeout(inlineWb.timer); inlineWb.timer = null; }
+    if (window.Whiteboard) window.Whiteboard.cancelActiveAnim();
+    stopSpeech();
+    if (hideBar) {
+      inlineWb.active = false;
+      var bar = document.getElementById("inline-wb-bar");
+      if (bar) bar.remove();
+      var vz = document.querySelector(".study-visual-zone");
+      if (vz) vz.classList.remove("has-player");
+    } else {
+      var pBtn = document.getElementById("iwb-play");
+      if (pBtn) pBtn.textContent = "▶ Spela igen";
+    }
+  }
 
-    document.querySelectorAll(".view").forEach(function (v) {
-      v.classList.remove("is-active");
+  function ensureInlineWbBar(q) {
+    var vz = document.querySelector(".study-visual-zone");
+    vz.classList.add("has-player");
+    var old = document.getElementById("inline-wb-bar");
+    if (old) old.remove();
+
+    var steps = q.whiteboardSteps || [q.explanation];
+    var bar = document.createElement("div");
+    bar.id = "inline-wb-bar";
+    bar.className = "inline-wb-bar";
+    bar.innerHTML =
+      '<p id="iwb-caption" class="inline-wb-caption"></p>' +
+      '<div class="inline-wb-controls">' +
+        '<button type="button" id="iwb-play" class="inline-wb-btn is-active">⏸ Pausa</button>' +
+        '<div style="display:flex;gap:4px;">' +
+          steps.map(function (_, idx) {
+            return '<button type="button" class="inline-wb-btn iwb-step" data-s="' + idx + '">Steg ' + (idx + 1) + "</button>";
+          }).join("") +
+        "</div>" +
+        '<button type="button" id="iwb-audio" class="inline-wb-btn">' + (inlineWb.audioOn ? "🔊 Röst: På" : "🔇 Röst: Av") + "</button>" +
+      "</div>";
+    vz.appendChild(bar);
+
+    document.getElementById("iwb-play").addEventListener("click", function () {
+      if (inlineWb.playing) {
+        stopInlineWb(false);
+      } else {
+        var restart = inlineWb.step >= steps.length - 1;
+        inlineWb.playing = true;
+        document.getElementById("iwb-play").textContent = "⏸ Pausa";
+        playInlineWbStep(restart ? 0 : inlineWb.step, restart);
+      }
     });
-    var target = document.getElementById("view-" + viewName);
-    if (target) target.classList.add("is-active");
 
-    document.querySelectorAll("[data-nav]").forEach(function (btn) {
-      if (btn.classList.contains("brand-btn")) return;
-      btn.classList.toggle("is-active", btn.getAttribute("data-nav") === viewName);
+    bar.querySelectorAll(".iwb-step").forEach(function (b) {
+      b.addEventListener("click", function () {
+        stopInlineWb(false);
+        playInlineWbStep(Number(b.getAttribute("data-s")), false);
+      });
     });
 
-    if (!isStudy) {
-      stopTimer();
-      renderAllViews();
-      window.scrollTo(0, 0);
-    }
+    document.getElementById("iwb-audio").addEventListener("click", function () {
+      inlineWb.audioOn = !inlineWb.audioOn;
+      document.getElementById("iwb-audio").textContent = inlineWb.audioOn ? "🔊 Röst: På" : "🔇 Röst: Av";
+      if (!inlineWb.audioOn) stopSpeech();
+      else if (inlineWb.question) speakSwedish((inlineWb.question.whiteboardSteps || [])[inlineWb.step] || "");
+    });
   }
 
-  // =========================================================
-  // RENDERING: STARTSIDA, MINA FRAGOR & MIN STATISTIK
-  // =========================================================
-  function clarifyHomeActionCards() {
-    var smartBtn = document.getElementById("btn-start-smart");
-    if (smartBtn) {
-      var d1 = smartBtn.querySelector(".action-desc");
-      if (d1) {
-        d1.textContent =
-          "Ger rätt/fel, lagstöd, röstuppläsning och rörlig förklaring direkt efter varje svar.";
+  function playInlineWbStep(stepIdx, resetFirst) {
+    var q = inlineWb.question;
+    if (!q) return;
+    var steps = q.whiteboardSteps || [q.explanation];
+    var idx = Math.max(0, Math.min(stepIdx, steps.length - 1));
+    inlineWb.step = idx;
+    var myRun = (inlineWb.runId += 1);
+
+    window.Whiteboard.animateToStep(
+      document.getElementById("question-visual-stage"),
+      q.sceneId,
+      idx,
+      resetFirst
+    );
+
+    var cap = document.getElementById("iwb-caption");
+    if (cap) cap.textContent = steps[idx];
+    document.querySelectorAll(".iwb-step").forEach(function (b, i) {
+      b.classList.toggle("is-active", i === idx);
+    });
+
+    function nextIfPlaying() {
+      if (!inlineWb.playing || inlineWb.runId !== myRun) return;
+      if (inlineWb.step < steps.length - 1) {
+        inlineWb.timer = setTimeout(function () {
+          if (inlineWb.playing && inlineWb.runId === myRun) playInlineWbStep(inlineWb.step + 1, false);
+        }, 500);
+      } else {
+        inlineWb.playing = false;
+        var pBtn = document.getElementById("iwb-play");
+        if (pBtn) pBtn.textContent = "▶ Spela igen";
       }
     }
-    var examBtn = document.getElementById("btn-start-exam");
-    if (examBtn) {
-      var d2 = examBtn.querySelector(".action-desc");
-      if (d2) {
-        d2.textContent =
-          "Som hos Trafikverket: svara först under tid – full genomgång med facit & lagstöd direkt efteråt.";
-      }
+
+    if (inlineWb.audioOn) {
+      var animOk = false;
+      var voiceOk = false;
+      setTimeout(function () { animOk = true; if (voiceOk) nextIfPlaying(); }, 1350);
+      speakSwedish(steps[idx], function () { voiceOk = true; if (animOk) nextIfPlaying(); });
+    } else if (inlineWb.playing) {
+      inlineWb.timer = setTimeout(nextIfPlaying, 3200);
     }
   }
 
-  function renderProfileButtons() {
-    var active = window.GronStorage.getActiveProfileName();
-    document.getElementById("active-profile-name").textContent = active;
-    document.querySelectorAll(".profile-btn").forEach(function (btn) {
-      btn.classList.toggle("is-active", btn.getAttribute("data-profile") === active);
+  function startInlineWhiteboard(q) {
+    stopInlineWb(true);
+    inlineWb.active = true;
+    inlineWb.question = q;
+    inlineWb.step = 0;
+    inlineWb.playing = true;
+    ensureInlineWbBar(q);
+    playInlineWbStep(0, true);
+  }
+
+  // =========================================================
+  // STARTSIDA, NIVAVAL (50 SVAR FOR ANPASSAD), MINA FRAGOR & STATISTIK
+  // =========================================================
+  function renderLevelControls() {
+    var filterBox = document.querySelector(".level-filter");
+    if (!filterBox) return;
+    var answeredTotal = getTotalAnsweredCount();
+    var unlocked = answeredTotal >= ADAPTIVE_UNLOCK_COUNT;
+    if (selectedLevel === "anpassad" && !unlocked) selectedLevel = "alla";
+
+    filterBox.innerHTML =
+      '<button type="button" class="chip-btn ' + (selectedLevel === "alla" ? "is-active" : "") + '" data-level="alla">Blandat</button>' +
+      '<button type="button" class="chip-btn ' + (selectedLevel === "grund" ? "is-active" : "") + '" data-level="grund">Grund</button>' +
+      '<button type="button" class="chip-btn ' + (selectedLevel === "medel" ? "is-active" : "") + '" data-level="medel">Medel</button>' +
+      '<button type="button" class="chip-btn ' + (selectedLevel === "prov" ? "is-active" : "") + '" data-level="prov">Provnivå</button>' +
+      '<button type="button" class="chip-btn ' +
+        (selectedLevel === "anpassad" ? "is-active" : "") +
+        (unlocked ? "" : " is-locked") +
+        '" data-level="anpassad">' +
+        (unlocked ? "★ Anpassad nivå" : "🔒 Anpassad (" + answeredTotal + "/" + ADAPTIVE_UNLOCK_COUNT + ")") +
+      "</button>";
+
+    var helpEl = document.getElementById("level-help-line");
+    if (!helpEl) {
+      helpEl = document.createElement("div");
+      helpEl.id = "level-help-line";
+      helpEl.className = "level-help-line";
+      var catGrid = document.getElementById("category-grid");
+      catGrid.parentNode.insertBefore(helpEl, catGrid);
+    }
+    helpEl.textContent =
+      LEVEL_INFO[selectedLevel] +
+      (unlocked
+        ? ""
+        : " • ★ Anpassad nivå låses upp efter " + ADAPTIVE_UNLOCK_COUNT + " besvarade frågor.");
+
+    filterBox.querySelectorAll(".chip-btn").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var lvl = btn.getAttribute("data-level");
+        if (lvl === "anpassad" && !unlocked) {
+          showToast(
+            "Anpassad nivå låses upp vid " +
+              ADAPTIVE_UNLOCK_COUNT +
+              " besvarade frågor (du har " +
+              answeredTotal +
+              "/" +
+              ADAPTIVE_UNLOCK_COUNT +
+              " hittills)."
+          );
+          return;
+        }
+        selectedLevel = lvl;
+        renderLevelControls();
+        showToast("Vald nivå: " + btn.textContent.replace("★ ", ""));
+      });
     });
   }
 
@@ -957,43 +575,42 @@
     var summary = window.GronStorage.getSummary(questionBank);
     var plan = window.GronStorage.getExamPlan(summary.totalBank, summary.masteredCount);
 
+    document.getElementById("active-profile-name").textContent = window.GronStorage.getActiveProfileName();
+    document.querySelectorAll(".profile-btn").forEach(function (b) {
+      b.classList.toggle("is-active", b.getAttribute("data-profile") === window.GronStorage.getActiveProfileName());
+    });
+
     document.getElementById("stat-explored-text").textContent =
       summary.exploredPct + " % (" + summary.exploredCount + "/" + summary.totalBank + ")";
     document.getElementById("stat-explored-bar").style.width = summary.exploredPct + "%";
-
     document.getElementById("stat-mastered-text").textContent =
       summary.masteredPct + " % (" + summary.masteredCount + "/" + summary.totalBank + ")";
     document.getElementById("stat-mastered-bar").style.width = summary.masteredPct + "%";
 
-    var wrongBadge = document.getElementById("nav-wrong-badge");
-    wrongBadge.textContent = String(summary.wrongCount);
-    wrongBadge.classList.toggle("hidden", summary.wrongCount === 0);
+    var wb = document.getElementById("nav-wrong-badge");
+    wb.textContent = String(summary.wrongCount);
+    wb.classList.toggle("hidden", summary.wrongCount === 0);
 
-    var mistakesDesc = document.getElementById("home-mistakes-desc");
-    mistakesDesc.textContent =
+    document.getElementById("home-mistakes-desc").textContent =
       summary.wrongCount > 0
-        ? "Du har " + summary.wrongCount + " felsvar – träna bort dem med facit & lagstöd direkt."
+        ? "Du har " + summary.wrongCount + " felsvar att träna bort med facit & lagstöd."
         : "Inga sparade felsvar just nu – snyggt jobbat!";
 
     var banner = document.getElementById("daily-review-banner");
-    var reviewTitle = document.getElementById("daily-review-title");
-    var reviewSub = document.getElementById("daily-review-sub");
-    var reviewBtn = document.getElementById("btn-start-review");
-
+    var rBtn = document.getElementById("btn-start-review");
     if (summary.readyGreenCount > 0) {
       banner.classList.remove("hidden");
-      reviewTitle.textContent =
+      document.getElementById("daily-review-title").textContent =
         summary.readyGreenCount + " gula frågor är redo att bli Grön Signal idag!";
-      reviewSub.textContent = "Vilotiden är klar – svara rätt nu så blir de helt gröna (2/2).";
-      reviewBtn.classList.remove("hidden");
+      document.getElementById("daily-review-sub").textContent = "Vilotiden är klar – svara rätt nu så blir de gröna (2/2).";
+      rBtn.classList.remove("hidden");
     } else if (summary.restingYellowCount > 0) {
       banner.classList.remove("hidden");
-      reviewTitle.textContent = summary.restingYellowCount + " gula frågor (1/2) vilar just nu";
-      reviewSub.textContent =
-        plan.mode === "sharp"
-          ? "I skarpt läge kan de bli gröna efter 4 timmar och 15 andra frågor."
-          : "Din hjärna sparar reglerna i sömnen. Kom tillbaka imorgon för att göra dem gröna.";
-      reviewBtn.classList.add("hidden");
+      document.getElementById("daily-review-title").textContent =
+        summary.restingYellowCount + " gula frågor (1/2) vilar just nu";
+      document.getElementById("daily-review-sub").textContent =
+        "Hjärnan sparar reglerna i sömnen. Kom tillbaka imorgon för att göra dem gröna.";
+      rBtn.classList.add("hidden");
     } else {
       banner.classList.add("hidden");
     }
@@ -1001,104 +618,66 @@
     var savedDate = window.GronStorage.getExamDate();
     document.getElementById("exam-date-input").value = savedDate;
     document.getElementById("btn-clear-exam-date").classList.toggle("hidden", !savedDate);
-    var modePill = document.getElementById("exam-mode-pill");
-    modePill.className = "mode-pill " + plan.pillClass;
-    modePill.textContent = plan.label;
+    var mp = document.getElementById("exam-mode-pill");
+    mp.className = "mode-pill " + plan.pillClass;
+    mp.textContent = plan.label;
     document.getElementById("exam-date-hint").textContent = plan.hint;
 
+    renderLevelControls();
+
     document.querySelectorAll("#category-grid .category-tile").forEach(function (tile) {
-      var catKey = tile.getAttribute("data-category");
-      var metaEl = tile.querySelector(".category-meta");
-      var catData = summary.byCategory[catKey] || {
-        total: 0,
-        explored: 0,
-        mastered: 0,
-        wrong: 0
-      };
-
-      var dotClass = "dot-neutral";
-      var statusText = "Ej testad (" + catData.total + " frågor)";
-
-      if (catData.total > 0 && catData.mastered === catData.total) {
-        dotClass = "dot-green";
-        statusText = "Grön Signal (" + catData.mastered + "/" + catData.total + ")";
-      } else if (catData.wrong > 0) {
-        dotClass = "dot-red";
-        statusText =
-          catData.wrong + " felsvar • " + catData.mastered + "/" + catData.total + " gröna";
-      } else if (catData.explored > 0) {
-        dotClass = "dot-yellow";
-        statusText = "På väg (" + catData.mastered + "/" + catData.total + " gröna)";
-      }
-
-      metaEl.innerHTML = '<span class="status-dot ' + dotClass + '"></span> ' + statusText;
+      var k = tile.getAttribute("data-category");
+      var d = summary.byCategory[k] || { total: 0, explored: 0, mastered: 0, wrong: 0 };
+      var dot = "dot-neutral";
+      var txt = "Ej testad (" + d.total + " frågor)";
+      if (d.total > 0 && d.mastered === d.total) { dot = "dot-green"; txt = "Grön Signal (" + d.mastered + "/" + d.total + ")"; }
+      else if (d.wrong > 0) { dot = "dot-red"; txt = d.wrong + " felsvar • " + d.mastered + "/" + d.total + " gröna"; }
+      else if (d.explored > 0) { dot = "dot-yellow"; txt = "På väg (" + d.mastered + "/" + d.total + " gröna)"; }
+      tile.querySelector(".category-meta").innerHTML = '<span class="status-dot ' + dot + '"></span> ' + txt;
     });
   }
 
   function renderQuestionsView() {
     var summary = window.GronStorage.getSummary(questionBank);
     document.getElementById("wrong-count-inline").textContent = String(summary.wrongCount);
-
     var listEl = document.getElementById("questions-review-list");
     var filtered = questionBank.filter(function (q) {
-      var rec = window.GronStorage.getQuestionRecord(q.id);
-      if (selectedQuestionFilter === "wrong") return rec.status === "wrong";
-      if (selectedQuestionFilter === "learning") return rec.status === "learning";
-      if (selectedQuestionFilter === "mastered") return rec.status === "mastered";
-      if (selectedQuestionFilter === "flagged") return rec.flagged;
-      return rec.attempts > 0 || rec.flagged;
+      var r = window.GronStorage.getQuestionRecord(q.id);
+      if (selectedQuestionFilter === "wrong") return r.status === "wrong";
+      if (selectedQuestionFilter === "learning") return r.status === "learning";
+      if (selectedQuestionFilter === "mastered") return r.status === "mastered";
+      if (selectedQuestionFilter === "flagged") return r.flagged;
+      return r.attempts > 0 || r.flagged;
     });
 
     if (filtered.length === 0) {
-      var emptyMessages = {
-        alla: "Du har inte besvarat eller flaggat några frågor än. Starta ett pass på startsidan!",
-        wrong: "Inga felsvar! Du har rensat alla röda frågor.",
-        learning: "Inga gula (1/2) frågor just nu.",
-        mastered: "Inga gröna (2/2) frågor än – svara rätt två gånger med vila emellan.",
-        flagged: "Du har inte flaggat några frågor ännu."
-      };
-      listEl.innerHTML =
-        '<div class="empty-state"><p>' + emptyMessages[selectedQuestionFilter] + "</p></div>";
+      listEl.innerHTML = '<div class="empty-state"><p>Inga frågor i detta filter ännu.</p></div>';
       return;
     }
 
-    listEl.innerHTML = filtered
-      .map(function (q) {
-        var rec = window.GronStorage.getQuestionRecord(q.id);
-        var ready = window.GronStorage.isReadyForGreen(
-          q.id,
-          summary.totalBank,
-          summary.masteredCount
-        );
-        var st = statusLabelAndClass(rec.status, ready);
-        var catName = (CATEGORY_META[q.category] || { short: q.category }).short;
-        var shortQ = q.question.length > 95 ? q.question.slice(0, 95) + "…" : q.question;
-
-        return (
-          '<button type="button" class="review-item" data-open-qid="' + q.id + '">' +
-            '<div style="min-width:0;">' +
-              '<div style="display:flex;align-items:center;gap:8px;margin-bottom:4px;flex-wrap:wrap;">' +
-                '<span class="status-dot ' + st.dot + '"></span>' +
-                '<strong style="font-size:0.84rem;">' + catName + "</strong>" +
-                (rec.flagged ? '<span class="meta-pill meta-neutral">⚑ Flaggad</span>' : "") +
-              "</div>" +
-              '<div style="font-size:0.9rem;color:var(--text-secondary);line-height:1.35;">' + shortQ + "</div>" +
+    listEl.innerHTML = filtered.map(function (q) {
+      var r = window.GronStorage.getQuestionRecord(q.id);
+      var dot = r.status === "mastered" ? "dot-green" : r.status === "learning" ? "dot-yellow" : r.status === "wrong" ? "dot-red" : "dot-neutral";
+      var label = r.status === "mastered" ? "Grön (2/2)" : r.status === "learning" ? "På väg (1/2)" : r.status === "wrong" ? "Felsvar" : "Flaggad";
+      return (
+        '<button type="button" class="review-item" data-qid="' + q.id + '">' +
+          '<div style="min-width:0;">' +
+            '<div style="display:flex;align-items:center;gap:8px;margin-bottom:4px;">' +
+              '<span class="status-dot ' + dot + '"></span>' +
+              '<strong style="font-size:0.84rem;">' + (CATEGORY_META[q.category] || { short: q.category }).short + "</strong>" +
+              (r.flagged ? '<span class="meta-pill meta-neutral">⚑ Flaggad</span>' : "") +
             "</div>" +
-            '<span class="meta-pill ' + st.pill + '">' + st.text + " →</span>" +
-          "</button>"
-        );
-      })
-      .join("");
+            '<div style="font-size:0.9rem;color:var(--text-secondary);">' + q.question + "</div>" +
+          "</div>" +
+          '<span class="meta-pill meta-neutral">' + label + " →</span>" +
+        "</button>"
+      );
+    }).join("");
 
-    listEl.querySelectorAll("[data-open-qid]").forEach(function (btn) {
-      btn.addEventListener("click", function () {
-        var qId = btn.getAttribute("data-open-qid");
-        var found = questionBank.find(function (item) {
-          return item.id === qId;
-        });
-        if (found) {
-          startSession({ mode: "training", title: "Vald fråga", questions: [found] });
-        }
+    listEl.querySelectorAll("[data-qid]").forEach(function (b) {
+      b.addEventListener("click", function () {
+        var found = questionBank.find(function (x) { return x.id === b.getAttribute("data-qid"); });
+        if (found) startSession({ mode: "training", title: "Vald fråga", questions: [found] });
       });
     });
   }
@@ -1106,201 +685,139 @@
   function renderStatsView() {
     var stats = window.GronStorage.getStats(questionBank);
     var fmt = window.GronStorage.formatDuration;
-
     document.getElementById("kpi-time-total").textContent = fmt(stats.totalSeconds);
-    document.getElementById("kpi-time-week").textContent =
-      "Denna vecka: " + fmt(stats.weekSeconds);
-    document.getElementById("kpi-accuracy").textContent =
-      stats.accuracyPct !== null ? stats.accuracyPct + " %" : "– %";
-    document.getElementById("kpi-right-wrong").textContent =
-      stats.totalCorrect + " rätt • " + stats.totalWrong + " fel";
-    document.getElementById("kpi-exams-passed").textContent =
-      stats.examsPassed + " / " + stats.examsTotal;
-    document.getElementById("kpi-first-try").textContent =
-      "Klarade på 1:a försöket: " + stats.firstTryPassed;
+    document.getElementById("kpi-time-week").textContent = "Denna vecka: " + fmt(stats.weekSeconds);
+    document.getElementById("kpi-accuracy").textContent = stats.accuracyPct !== null ? stats.accuracyPct + " %" : "– %";
+    document.getElementById("kpi-right-wrong").textContent = stats.totalCorrect + " rätt • " + stats.totalWrong + " fel";
+    document.getElementById("kpi-exams-passed").textContent = stats.examsPassed + " / " + stats.examsTotal;
+    document.getElementById("kpi-first-try").textContent = "Klarade på 1:a försöket: " + stats.firstTryPassed;
     document.getElementById("kpi-streak").textContent = stats.streakDays + " dagar";
 
-    var areasEl = document.getElementById("stats-areas-list");
-    areasEl.innerHTML = Object.keys(CATEGORY_META)
-      .map(function (key) {
-        var meta = CATEGORY_META[key];
-        var data = stats.byCategory[key] || { total: 0, mastered: 0 };
-        var pct = data.total > 0 ? Math.round((data.mastered / data.total) * 100) : 0;
-        return (
-          '<div class="progress-box">' +
-            '<div class="progress-header">' +
-              '<span class="progress-label">' + meta.name + "</span>" +
-              '<span class="progress-value text-brand">' + pct + " % Grön (" + data.mastered + "/" + data.total + ")</span>" +
-            "</div>" +
-            '<div class="progress-track">' +
-              '<div class="progress-fill fill-green" style="width:' + pct + '%;"></div>' +
-            "</div>" +
-          "</div>"
-        );
-      })
-      .join("");
+    document.getElementById("stats-areas-list").innerHTML = Object.keys(CATEGORY_META).map(function (k) {
+      var d = stats.byCategory[k] || { total: 0, mastered: 0 };
+      var pct = d.total > 0 ? Math.round((d.mastered / d.total) * 100) : 0;
+      return (
+        '<div class="progress-box">' +
+          '<div class="progress-header"><span class="progress-label">' + CATEGORY_META[k].name + '</span><span class="progress-value text-brand">' + pct + " % Grön (" + d.mastered + "/" + d.total + ")</span></div>" +
+          '<div class="progress-track"><div class="progress-fill fill-green" style="width:' + pct + '%;"></div></div>' +
+        "</div>"
+      );
+    }).join("");
 
-    var historyEl = document.getElementById("stats-exam-history");
-    if (stats.examHistory.length === 0) {
-      historyEl.innerHTML = '<div class="empty-state-compact">Inga genomförda övningsprov ännu.</div>';
-    } else {
-      historyEl.innerHTML = stats.examHistory
-        .map(function (ex) {
-          var badgeClass = ex.passed ? "verdict-correct" : "verdict-wrong";
-          var badgeText = ex.passed
-            ? ex.firstTryPass
-              ? "Godkänd (1:a försöket!)"
-              : "Godkänd"
-            : "Ej godkänd";
+    var hEl = document.getElementById("stats-exam-history");
+    hEl.innerHTML = stats.examHistory.length === 0
+      ? '<div class="empty-state-compact">Inga genomförda övningsprov ännu.</div>'
+      : stats.examHistory.map(function (ex) {
           return (
             '<div class="review-item" style="cursor:default;">' +
-              "<div>" +
-                "<strong>" + ex.score + " av " + ex.maxScore + " rätt (" + ex.percent + " %)</strong>" +
-                '<div class="muted-text">' + ex.dateStr + " • Tid: " + fmt(ex.durationSec) + "</div>" +
-              "</div>" +
-              '<span class="verdict-badge ' + badgeClass + '">' + badgeText + "</span>" +
+              "<div><strong>" + ex.score + " av " + ex.maxScore + " rätt (" + ex.percent + ' %)</strong><div class="muted-text">' + ex.dateStr + " • Tid: " + fmt(ex.durationSec) + "</div></div>" +
+              '<span class="verdict-badge ' + (ex.passed ? "verdict-correct" : "verdict-wrong") + '">' + (ex.passed ? "Godkänd" : "Ej godkänd") + "</span>" +
             "</div>"
           );
-        })
-        .join("");
-    }
+        }).join("");
   }
 
   function renderAllViews() {
-    renderProfileButtons();
     renderHomeView();
     renderQuestionsView();
     renderStatsView();
   }
 
+  function switchView(name) {
+    stopInlineWb(true);
+    var isStudy = name === "study";
+    document.body.classList.toggle("in-study-mode", isStudy);
+    document.querySelectorAll(".view").forEach(function (v) { v.classList.remove("is-active"); });
+    var t = document.getElementById("view-" + name);
+    if (t) t.classList.add("is-active");
+    document.querySelectorAll("[data-nav]").forEach(function (b) {
+      if (!b.classList.contains("brand-btn")) b.classList.toggle("is-active", b.getAttribute("data-nav") === name);
+    });
+    if (!isStudy) {
+      if (timerInterval) { clearInterval(timerInterval); timerInterval = null; }
+      renderAllViews();
+      window.scrollTo(0, 0);
+    }
+  }
+
   // =========================================================
-  // SMART FRAGEURVAL
+  // FRAGEURVAL (INKL. ANPASSAD NIVA)
   // =========================================================
-  function buildSmartQueue(filterFn, maxCount) {
-    var limit = maxCount || 15;
+  function buildQueue(categoryKey, limit) {
     var summary = window.GronStorage.getSummary(questionBank);
-    var plan = window.GronStorage.getExamPlan(summary.totalBank, summary.masteredCount);
+    var pool = categoryKey
+      ? questionBank.filter(function (q) { return q.category === categoryKey; })
+      : questionBank.slice();
 
-    var pool = filterFn ? questionBank.filter(filterFn) : questionBank.slice();
-    if (selectedLevel !== "alla" && !filterFn) {
-      var levelPool = pool.filter(function (q) {
-        return q.level === selectedLevel;
-      });
-      if (levelPool.length > 0) pool = levelPool;
+    if (selectedLevel === "grund" || selectedLevel === "medel" || selectedLevel === "prov") {
+      var lvlMatches = pool.filter(function (q) { return q.level === selectedLevel; });
+      if (lvlMatches.length > 0) pool = lvlMatches;
     }
 
-    var scored = shuffleArray(pool).map(function (q) {
-      var rec = window.GronStorage.getQuestionRecord(q.id);
-      var readyGreen = window.GronStorage.isReadyForGreen(
-        q.id,
-        summary.totalBank,
-        summary.masteredCount
-      );
-      var refresh = window.GronStorage.needsRefresh(q.id);
+    var scored = shuffle(pool).map(function (q) {
+      var r = window.GronStorage.getQuestionRecord(q.id);
+      var ready = window.GronStorage.isReadyForGreen(q.id, summary.totalBank, summary.masteredCount);
+      var p = r.status === "wrong" ? 100 : ready ? 90 : r.status === "unseen" ? 75 : r.status === "learning" ? 25 : 10;
 
-      var priority = 10;
-      if (rec.status === "wrong") priority = 100;
-      else if (readyGreen) priority = 90;
-      else if (rec.status === "unseen") priority = 75;
-      else if (refresh) priority = 65;
-      else if (rec.status === "learning") priority = 25;
-
-      if (plan.mode === "sharp") {
-        if (q.category === "trafikregler" || q.category === "trafiksakerhet") priority += 8;
-        if (q.level === "prov") priority += 6;
+      if (selectedLevel === "anpassad") {
+        var catStat = summary.byCategory[q.category] || { total: 1, mastered: 0, wrong: 0 };
+        var strongArea = catStat.wrong === 0 && catStat.mastered / Math.max(1, catStat.total) >= 0.4;
+        if (strongArea && q.level === "prov") p += 18;
+        if (!strongArea && q.level === "grund") p += 15;
       }
-      return { q: q, priority: priority };
+      return { q: q, p: p };
     });
 
-    scored.sort(function (a, b) {
-      return b.priority - a.priority;
-    });
-    return scored.slice(0, limit).map(function (item) {
-      return item.q;
-    });
+    scored.sort(function (a, b) { return b.p - a.p; });
+    return scored.slice(0, limit || 15).map(function (x) { return x.q; });
   }
 
   // =========================================================
-  // PLUGGVY: TRANINGSLAGE (DIREKT FACIT) & OVNINGSPROV
+  // PLUGGVY, PROVOVERSIKT (HOPPA OVER) & EFTERGRANSKNING (BLADDRA)
   // =========================================================
-  function prepareQuestionItem(q, isRetry) {
-    return {
-      question: q,
-      optionOrder: shuffleArray([0, 1, 2, 3]),
-      chosenCanonical: null,
-      answered: false,
-      isSameSessionRetry: Boolean(isRetry)
-    };
+  function ensureOverviewTopButton() {
+    var right = document.querySelector(".study-topbar-right");
+    if (!right || document.getElementById("btn-exam-overview")) return;
+    var btn = document.createElement("button");
+    btn.type = "button";
+    btn.id = "btn-exam-overview";
+    btn.className = "topbar-pill-btn hidden";
+    btn.textContent = "☷ Provöversikt";
+    btn.addEventListener("click", function () {
+      if (!session) return;
+      if (session.mode === "exam" && !session.finished) {
+        session.showingOverview = !session.showingOverview;
+        renderStudyScreen();
+      }
+    });
+    right.insertBefore(btn, right.firstChild);
   }
 
-  function ensureExplanationExtras() {
-    var expBox = document.getElementById("explanation-box");
-    if (!expBox) return;
-
-    if (!document.getElementById("explanation-law-box")) {
-      var lawDiv = document.createElement("div");
-      lawDiv.id = "explanation-law-box";
-      lawDiv.className = "law-box";
-      var wbBtn = document.getElementById("btn-open-whiteboard");
-      expBox.insertBefore(lawDiv, wbBtn);
-    }
-
-    if (!document.getElementById("explain-actions-wrap")) {
-      var wbButton = document.getElementById("btn-open-whiteboard");
-      var wrap = document.createElement("div");
-      wrap.id = "explain-actions-wrap";
-      wrap.className = "explain-actions";
-
-      var speakBtn = document.createElement("button");
-      speakBtn.type = "button";
-      speakBtn.id = "btn-speak-explanation";
-      speakBtn.className = "btn btn-sm btn-audio-read";
-      speakBtn.textContent = "🔊 Läs upp förklaring";
-      speakBtn.addEventListener("click", function () {
-        if (session && session.items[session.index]) {
-          toggleSpeakQuestionExplanation(session.items[session.index].question, speakBtn);
-        }
-      });
-
-      expBox.insertBefore(wrap, wbButton);
-      wbButton.textContent = "▶ Se & hör rörlig förklaring";
-      wrap.appendChild(wbButton);
-      wrap.appendChild(speakBtn);
-    }
-  }
-
-  function startSession(config) {
-    if (!config.questions || config.questions.length === 0) {
+  function startSession(cfg) {
+    if (!cfg.questions || cfg.questions.length === 0) {
       showToast("Inga frågor matchar ditt val just nu.");
       return;
     }
-
-    stopAllSpeech();
-    var isExam = config.mode === "exam";
+    var isExam = cfg.mode === "exam";
     session = {
-      mode: config.mode,
-      title: config.title || "Träning",
-      examSetId: config.examSetId || "set_" + Date.now(),
-      items: config.questions.map(function (q) {
-        return prepareQuestionItem(q, false);
+      mode: cfg.mode,
+      examSetId: cfg.examSetId || "set_" + Date.now(),
+      items: cfg.questions.map(function (q) {
+        return { question: q, optionOrder: shuffle([0, 1, 2, 3]), chosenCanonical: null, answered: false, retry: false };
       }),
       index: 0,
       startedAt: Date.now(),
       remainingSec: isExam ? 50 * 60 : 0,
       elapsedSec: 0,
-      finished: false
+      showingOverview: false,
+      finished: false,
+      reviewOnlyWrong: false,
+      summaryMeta: null
     };
 
     switchView("study");
-    startOrSyncTimer();
-    renderCurrentStudyQuestion();
-  }
-
-  function stopTimer() {
-    if (timerInterval) {
-      clearInterval(timerInterval);
-      timerInterval = null;
-    }
+    startTimer();
+    renderStudyScreen();
   }
 
   function formatClock(sec) {
@@ -1310,137 +827,601 @@
     return (m < 10 ? "0" + m : m) + ":" + (r < 10 ? "0" + r : r);
   }
 
-  function updateTimerDisplay() {
+  function syncTimerUI() {
     var btn = document.getElementById("btn-timer-toggle");
     var txt = document.getElementById("study-timer-text");
     if (!session || !btn || !txt) return;
-
-    if (session.mode === "exam") {
+    if (session.mode === "exam" && !session.finished) {
       btn.setAttribute("aria-pressed", "true");
       txt.textContent = "Tid: " + formatClock(session.remainingSec);
-    } else if (trainingTimerEnabled) {
+    } else if (trainingTimerEnabled && !session.finished) {
       btn.setAttribute("aria-pressed", "true");
       txt.textContent = "Tid: " + formatClock(session.elapsedSec);
     } else {
       btn.setAttribute("aria-pressed", "false");
-      txt.textContent = "Tid: Av";
+      txt.textContent = session.finished ? "Klar" : "Tid: Av";
     }
   }
 
-  function startOrSyncTimer() {
-    stopTimer();
-    updateTimerDisplay();
-
+  function startTimer() {
+    if (timerInterval) clearInterval(timerInterval);
+    syncTimerUI();
     timerInterval = setInterval(function () {
       if (!session || session.finished || document.visibilityState !== "visible") return;
       if (session.mode === "exam") {
         session.remainingSec -= 1;
-        updateTimerDisplay();
-        if (session.remainingSec <= 0) finishExamSession(true);
+        syncTimerUI();
+        if (session.remainingSec <= 0) finalizeSession(true);
       } else if (trainingTimerEnabled) {
         session.elapsedSec += 1;
-        updateTimerDisplay();
+        syncTimerUI();
       }
     }, 1000);
   }
 
-  function restoreStudyInnerMarkup(inner) {
+  function renderExamOverviewPanel(inner) {
+    var answeredCount = session.items.filter(function (it) { return it.chosenCanonical !== null; }).length;
+    var skippedCount = session.items.length - answeredCount;
+    var flaggedCount = session.items.filter(function (it) {
+      return window.GronStorage.getQuestionRecord(it.question.id).flagged;
+    }).length;
+
     inner.innerHTML =
-      '<p id="question-text" class="question-text"></p>' +
-      '<div id="options-list" class="options-list" role="radiogroup" aria-label="Svarsalternativ"></div>' +
-      '<div id="explanation-box" class="explanation-box hidden" aria-live="polite">' +
-        '<div class="explanation-header">' +
-          '<span id="explanation-verdict" class="verdict-badge verdict-correct">Rätt svar!</span>' +
-          '<span id="explanation-memory-note" class="memory-note"></span>' +
+      '<div class="review-banner">' +
+        '<h2 style="margin:0 0 6px;font-size:1.15rem;">Provöversikt innan inlämning</h2>' +
+        '<p class="muted-text" style="margin:0;">' +
+          "Besvarade: <strong>" + answeredCount + "/" + session.items.length + "</strong> • " +
+          "Obesvarade/överhoppade: <strong>" + skippedCount + "</strong> • " +
+          "Flaggade: <strong>" + flaggedCount + "</strong>" +
+        "</p>" +
+        '<div class="overview-grid">' +
+          session.items.map(function (it, idx) {
+            var fl = window.GronStorage.getQuestionRecord(it.question.id).flagged;
+            var cls = it.chosenCanonical !== null ? "is-answered" : "is-skipped";
+            if (idx === session.index) cls += " is-current";
+            return (
+              '<button type="button" class="ov-tile ' + cls + '" data-jump="' + idx + '">' +
+                (idx + 1) +
+                (fl ? '<span class="ov-flag">⚑</span>' : "") +
+              "</button>"
+            );
+          }).join("") +
         "</div>" +
-        '<p id="explanation-text" class="explanation-text"></p>' +
-        '<button type="button" id="btn-open-whiteboard" class="btn btn-whiteboard">▶ Se &amp; hör rörlig förklaring</button>' +
-      "</div>" +
-      '<div class="study-footer-bar">' +
-        '<button type="button" id="btn-report-error" class="text-link-btn muted-link">Rapportera fel i fråga</button>' +
-        '<button type="button" id="btn-next-question" class="btn btn-brand hidden">Nästa fråga →</button>' +
+        '<div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:12px;">' +
+          '<button type="button" id="btn-back-to-q" class="btn btn-ghost">← Tillbaka till fråga ' + (session.index + 1) + "</button>" +
+          '<button type="button" id="btn-submit-exam-now" class="btn btn-brand">Lämna in &amp; rätta provet ✓</button>' +
+        "</div>" +
       "</div>";
 
-    document.getElementById("btn-open-whiteboard").addEventListener("click", function () {
-      if (session && session.items[session.index]) {
-        openWhiteboardForQuestion(session.items[session.index].question);
-      }
+    inner.querySelectorAll("[data-jump]").forEach(function (b) {
+      b.addEventListener("click", function () {
+        session.index = Number(b.getAttribute("data-jump"));
+        session.showingOverview = false;
+        renderStudyScreen();
+      });
     });
-    document.getElementById("btn-report-error").addEventListener("click", openFeedbackModal);
-    document.getElementById("btn-next-question").addEventListener("click", handleNextQuestion);
-    ensureExplanationExtras();
+    document.getElementById("btn-back-to-q").addEventListener("click", function () {
+      session.showingOverview = false;
+      renderStudyScreen();
+    });
+    document.getElementById("btn-submit-exam-now").addEventListener("click", function () {
+      finalizeSession(false);
+    });
   }
 
-  function populateExplanationBox(q, isCorrect, memoryNote) {
-    ensureExplanationExtras();
-    var verdictEl = document.getElementById("explanation-verdict");
-    verdictEl.textContent = isCorrect
-      ? "✓ Rätt svar!"
-      : "✕ Fel svar – rätt alternativ är grönmarkerat ovan";
-    verdictEl.className = "verdict-badge " + (isCorrect ? "verdict-correct" : "verdict-wrong");
-
-    document.getElementById("explanation-memory-note").textContent = memoryNote || "";
-    document.getElementById("explanation-text").textContent = q.explanation;
-
-    var lawBox = document.getElementById("explanation-law-box");
-    if (lawBox) {
-      if (q.lawRef) {
-        lawBox.classList.remove("hidden");
-        lawBox.innerHTML = "<strong>⚖️ Lagstöd &amp; regelkälla</strong>" + q.lawRef;
-      } else {
-        lawBox.classList.add("hidden");
-      }
-    }
-
-    var hasWb = Array.isArray(q.whiteboardSteps) && q.whiteboardSteps.length > 0;
-    document.getElementById("btn-open-whiteboard").classList.toggle("hidden", !hasWb);
-    document.getElementById("explanation-box").classList.remove("hidden");
-  }
-
-  function renderCurrentStudyQuestion() {
+  function renderStudyScreen() {
     if (!session) return;
-    stopAllSpeech();
+    stopInlineWb(true);
+    ensureOverviewTopButton();
 
-    var item = session.items[session.index];
-    var q = item.question;
-    var summary = window.GronStorage.getSummary(questionBank);
-    var rec = window.GronStorage.getQuestionRecord(q.id);
-    var ready = window.GronStorage.isReadyForGreen(
-      q.id,
-      summary.totalBank,
-      summary.masteredCount
-    );
-    var st = statusLabelAndClass(rec.status, ready);
+    var ovBtn = document.getElementById("btn-exam-overview");
+    if (session.mode === "exam" && !session.finished) {
+      var ansCnt = session.items.filter(function (x) { return x.chosenCanonical !== null; }).length;
+      ovBtn.classList.remove("hidden");
+      ovBtn.textContent = "☷ Översikt (" + ansCnt + "/" + session.items.length + ")";
+    } else {
+      ovBtn.classList.add("hidden");
+    }
 
     var contentZone = document.getElementById("study-content-zone");
     contentZone.scrollTop = 0;
+    var inner = contentZone.querySelector(".study-content-inner");
+
+    var item = session.items[session.index];
+    var q = item.question;
+    var rec = window.GronStorage.getQuestionRecord(q.id);
 
     document.getElementById("study-progress-text").textContent =
-      "Fråga " + (session.index + 1) + " av " + session.items.length;
+      (session.finished ? "Granska svar " : "Fråga ") + (session.index + 1) + " av " + session.items.length;
     document.getElementById("study-category-pill").textContent =
       (CATEGORY_META[q.category] || { short: q.category }).short;
+    document.getElementById("study-status-pill").textContent =
+      session.finished ? "Facit & Genomgång" : session.mode === "exam" ? "Övningsprov" : "Träning";
+    document.getElementById("btn-flag-question").setAttribute("aria-pressed", rec.flagged ? "true" : "false");
 
-    var statusPill = document.getElementById("study-status-pill");
-    statusPill.textContent = session.mode === "exam" ? "Övningsprov (facit efteråt)" : st.text;
-    statusPill.className =
-      "meta-pill " + (rec.status === "mastered" && session.mode !== "exam" ? "" : "meta-neutral");
+    // Rita den detaljerade stillbilden i vanstra/ovre rutan
+    window.Whiteboard.renderStatic(document.getElementById("question-visual-stage"), q.sceneId);
 
-    document.getElementById("btn-flag-question").setAttribute(
-      "aria-pressed",
-      rec.flagged ? "true" : "false"
-    );
-
-    // Stilla bild i bildzonen medan man svarar
-    applySceneToContainer(
-      document.getElementById("question-visual-stage"),
-      q.sceneId,
-      "static",
-      0
-    );
-
-    var inner = contentZone.querySelector(".study-content-inner");
-    if (!document.getElementById("question-text")) {
-      restoreStudyInnerMarkup(inner);
-    } else {
-      ensureExplanationExtras();
+    if (session.mode === "exam" && !session.finished && session.showingOverview) {
+      renderExamOverviewPanel(inner);
+      return;
     }
+
+    var showFacit = session.finished || (session.mode === "training" && item.answered);
+    var isCorrect = item.chosenCanonical === q.correctIndex;
+
+    // Om passet/provet ar klart: visa klickbar bladdringspanel hogst upp!
+    var reviewHeaderHtml = "";
+    if (session.finished && session.summaryMeta) {
+      var sm = session.summaryMeta;
+      reviewHeaderHtml =
+        '<div class="review-banner">' +
+          '<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">' +
+            "<div>" +
+              '<strong style="font-size:1.05rem;">Resultat: ' + sm.score + " av " + sm.max + " rätt (" + sm.pct + " %)</strong> " +
+              (sm.isExam
+                ? '<span class="verdict-badge ' + (sm.passed ? "verdict-correct" : "verdict-wrong") + '">' + (sm.passed ? "Godkänt!" : "Ej godkänt (80 % krävs)") + "</span>"
+                : "") +
+            "</div>" +
+            '<div style="display:flex;gap:6px;flex-wrap:wrap;">' +
+              (sm.wrongQuestions.length > 0
+                ? '<button type="button" id="btn-train-these-wrong" class="btn btn-sm btn-danger-soft">Träna på mina ' + sm.wrongQuestions.length + " fel</button>"
+                : "") +
+              '<button type="button" id="btn-done-home" class="btn btn-sm btn-brand">Till översikten</button>' +
+            "</div>" +
+          "</div>" +
+          '<p class="muted-text" style="margin:6px 0 4px;">Klicka på ett frågenummer nedan för att bläddra mellan dina svar, lagstöd och rörlig förklaring:</p>' +
+          '<div class="overview-grid">' +
+            session.items.map(function (it, idx) {
+              var ok = it.chosenCanonical === it.question.correctIndex;
+              var cls = ok ? "is-right" : "is-wrong";
+              if (idx === session.index) cls += " is-current";
+              return '<button type="button" class="ov-tile ' + cls + '" data-rev-idx="' + idx + '">' + (idx + 1) + "</button>";
+            }).join("") +
+          "</div>" +
+        "</div>";
+    }
+
+    var optionsHtml = item.optionOrder.map(function (canIdx, dispIdx) {
+      var cls = "";
+      var tag = "";
+      var dis = showFacit ? "disabled" : "";
+      if (!showFacit && session.mode === "exam" && item.chosenCanonical === canIdx) {
+        cls = "is-selected";
+      } else if (showFacit) {
+        if (canIdx === q.correctIndex) {
+          cls = "is-correct";
+          tag = '<span class="option-result-tag tag-correct">✓ Rätt svar</span>';
+        } else if (canIdx === item.chosenCanonical) {
+          cls = "is-wrong";
+          tag = '<span class="option-result-tag tag-wrong">✕ Ditt val</span>';
+        }
+      }
+      return (
+        '<button type="button" class="option-card ' + cls + '" data-can="' + canIdx + '" ' + dis + ">" +
+          '<span class="option-letter">' + LETTERS[dispIdx] + "</span>" +
+          '<span class="option-label">' + q.options[canIdx] + "</span>" +
+          tag +
+        "</button>"
+      );
+    }).join("");
+
+    var facitHtml = "";
+    if (showFacit) {
+      var skippedNote = item.chosenCanonical === null ? " (Du hoppade över frågan)" : "";
+      facitHtml =
+        '<div id="explanation-box" class="explanation-box">' +
+          '<div class="explanation-header">' +
+            '<span class="verdict-badge ' + (isCorrect ? "verdict-correct" : "verdict-wrong") + '">' +
+              (isCorrect ? "✓ Rätt svar!" : "✕ Fel svar" + skippedNote) +
+            "</span>" +
+            '<span class="memory-note">' + (item.memoryNote || "") + "</span>" +
+          "</div>" +
+          '<p class="explanation-text">' + q.explanation + "</p>" +
+          (q.lawRef ? '<div class="law-box"><strong>⚖️ Lagstöd &amp; regelkälla</strong>' + q.lawRef + "</div>" : "") +
+          '<div class="explain-actions">' +
+            '<button type="button" id="btn-play-inline-wb" class="btn btn-sm btn-whiteboard">▶ Se &amp; hör rörlig förklaring</button>' +
+            '<button type="button" id="btn-speak-exp" class="btn btn-sm btn-audio-read">🔊 Läs upp</button>' +
+          "</div>" +
+        "</div>";
+    }
+
+    // Navigeringsknappar längst ner
+    var leftFooterHtml = '<button type="button" id="btn-report-error" class="text-link-btn muted-link">Rapportera fel</button>';
+    var rightFooterHtml = "";
+
+    if (session.finished) {
+      leftFooterHtml =
+        '<button type="button" id="btn-prev-q" class="btn btn-ghost btn-sm" ' + (session.index === 0 ? "disabled" : "") + ">← Föregående svar</button>";
+      rightFooterHtml =
+        '<button type="button" id="btn-next-q" class="btn btn-brand btn-sm" ' +
+        (session.index === session.items.length - 1 ? "disabled" : "") +
+        ">Nästa svar →</button>";
+    } else if (session.mode === "exam") {
+      leftFooterHtml =
+        '<button type="button" id="btn-prev-q" class="btn btn-ghost btn-sm" ' + (session.index === 0 ? "disabled" : "") + ">← Föregående</button>";
+      var isLast = session.index === session.items.length - 1;
+      var nextLabel = isLast
+        ? "Granska & lämna in →"
+        : item.chosenCanonical === null
+          ? "Hoppa över →"
+          : "Nästa fråga →";
+      rightFooterHtml = '<button type="button" id="btn-next-q" class="btn btn-brand btn-sm">' + nextLabel + "</button>";
+    } else if (item.answered) {
+      var lastTr = session.index === session.items.length - 1;
+      rightFooterHtml =
+        '<button type="button" id="btn-next-q" class="btn btn-brand">' +
+        (lastTr ? "Avsluta & bläddra genom svar →" : "Nästa fråga →") +
+        "</button>";
+    }
+
+    inner.innerHTML =
+      reviewHeaderHtml +
+      '<p id="question-text" class="question-text">' + q.question + "</p>" +
+      '<div id="options-list" class="options-list">' + optionsHtml + "</div>" +
+      facitHtml +
+      '<div class="study-footer-bar">' + leftFooterHtml + rightFooterHtml + "</div>";
+
+    // Koppla klick på svarsalternativ
+    inner.querySelectorAll(".option-card").forEach(function (b) {
+      b.addEventListener("click", function () {
+        onOptionSelect(Number(b.getAttribute("data-can")));
+      });
+    });
+
+    var wbPlayBtn = document.getElementById("btn-play-inline-wb");
+    if (wbPlayBtn) wbPlayBtn.addEventListener("click", function () { startInlineWhiteboard(q); });
+
+    var spkBtn = document.getElementById("btn-speak-exp");
+    if (spkBtn) {
+      spkBtn.addEventListener("click", function () {
+        if (inlineSpeakingId === q.id) { stopSpeech(); return; }
+        stopSpeech();
+        inlineSpeakingId = q.id;
+        spkBtn.classList.add("is-speaking");
+        spkBtn.textContent = "⏹ Stoppa";
+        speakSwedish("Rätt svar: " + q.options[q.correctIndex] + ". " + q.explanation + " Lagstöd: " + (q.lawRef || ""), function () {
+          stopSpeech();
+        });
+      });
+    }
+
+    var repBtn = document.getElementById("btn-report-error");
+    if (repBtn) {
+      repBtn.addEventListener("click", function () {
+        document.getElementById("fb-question-id").textContent = q.id;
+        document.getElementById("fb-comment").value = "";
+        document.getElementById("feedback-modal").classList.remove("hidden");
+      });
+    }
+
+    var prevBtn = document.getElementById("btn-prev-q");
+    if (prevBtn) {
+      prevBtn.addEventListener("click", function () {
+        if (session.index > 0) { session.index -= 1; renderStudyScreen(); }
+      });
+    }
+
+    var nextBtn = document.getElementById("btn-next-q");
+    if (nextBtn) {
+      nextBtn.addEventListener("click", function () {
+        if (session.finished) {
+          if (session.index < session.items.length - 1) { session.index += 1; renderStudyScreen(); }
+          return;
+        }
+        if (session.index < session.items.length - 1) {
+          session.index += 1;
+          renderStudyScreen();
+        } else if (session.mode === "exam") {
+          session.showingOverview = true;
+          renderStudyScreen();
+        } else {
+          finalizeSession(false);
+        }
+      });
+    }
+
+    inner.querySelectorAll("[data-rev-idx]").forEach(function (b) {
+      b.addEventListener("click", function () {
+        session.index = Number(b.getAttribute("data-rev-idx"));
+        renderStudyScreen();
+      });
+    });
+
+    var trWrong = document.getElementById("btn-train-these-wrong");
+    if (trWrong && session.summaryMeta) {
+      trWrong.addEventListener("click", function () {
+        startSession({ mode: "training", title: "Rensa felsvar", questions: session.summaryMeta.wrongQuestions });
+      });
+    }
+    var dHome = document.getElementById("btn-done-home");
+    if (dHome) dHome.addEventListener("click", function () { switchView("home"); });
+  }
+
+  function onOptionSelect(chosenCan) {
+    if (!session || session.finished) return;
+    var item = session.items[session.index];
+    var q = item.question;
+
+    if (session.mode === "exam") {
+      item.chosenCanonical = chosenCan;
+      renderStudyScreen();
+      return;
+    }
+
+    if (item.answered) return;
+    item.answered = true;
+    item.chosenCanonical = chosenCan;
+    var ok = chosenCan === q.correctIndex;
+    playTone(ok);
+
+    var sumBefore = window.GronStorage.getSummary(questionBank);
+    var res = window.GronStorage.recordAnswer(q.id, ok, {
+      totalBankCount: sumBefore.totalBank,
+      masteredCount: sumBefore.masteredCount,
+      isSameSessionRetry: item.retry
+    });
+    item.memoryNote = res.memoryNote;
+
+    if (!ok && !item.retry && session.items.length - session.index >= 6) {
+      var pos = Math.min(session.items.length, session.index + 11);
+      session.items.splice(pos, 0, {
+        question: q,
+        optionOrder: shuffle([0, 1, 2, 3]),
+        chosenCanonical: null,
+        answered: false,
+        retry: true
+      });
+    }
+
+    renderStudyScreen();
+    setTimeout(function () {
+      var eb = document.getElementById("explanation-box");
+      if (eb) eb.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    }, 60);
+  }
+
+  function finalizeSession(timeExpired) {
+    if (!session) return;
+    session.finished = true;
+    session.showingOverview = false;
+    if (timerInterval) { clearInterval(timerInterval); timerInterval = null; }
+    syncTimerUI();
+
+    var isExam = session.mode === "exam";
+    var sumBefore = window.GronStorage.getSummary(questionBank);
+    var wrongQs = [];
+    var seenWrong = {};
+    var score = 0;
+
+    session.items.forEach(function (it) {
+      var ok = it.chosenCanonical === it.question.correctIndex;
+      if (isExam) {
+        var r = window.GronStorage.recordAnswer(it.question.id, ok, {
+          totalBankCount: sumBefore.totalBank,
+          masteredCount: sumBefore.masteredCount
+        });
+        it.memoryNote = r.memoryNote;
+      }
+      if (ok) score += 1;
+      else if (!seenWrong[it.question.id]) {
+        seenWrong[it.question.id] = true;
+        wrongQs.push(it.question);
+      }
+    });
+
+    var max = session.items.length;
+    var pct = max > 0 ? Math.round((score / max) * 100) : 0;
+    var passed = score >= Math.ceil(max * 0.8);
+
+    if (isExam) {
+      playTone(passed);
+      window.GronStorage.recordExamResult({
+        examSetId: session.examSetId,
+        score: score,
+        maxScore: max,
+        totalQuestions: max,
+        percent: pct,
+        passed: passed,
+        durationSec: Math.round((Date.now() - session.startedAt) / 1000)
+      });
+      if (timeExpired) showToast("Provtiden gick ut – här är din genomgång!");
+    }
+
+    session.summaryMeta = {
+      isExam: isExam,
+      score: score,
+      max: max,
+      pct: pct,
+      passed: passed,
+      wrongQuestions: wrongQs
+    };
+    session.index = 0;
+    renderStudyScreen();
+  }
+
+  // =========================================================
+  // KNAPPKOPPLINGAR (UTAN WINDOW.CONFIRM SOM FRYSER FLIKEN)
+  // =========================================================
+  function bindEvents() {
+    document.querySelectorAll("[data-nav]").forEach(function (b) {
+      b.addEventListener("click", function () { switchView(b.getAttribute("data-nav")); });
+    });
+
+    document.querySelectorAll(".profile-btn").forEach(function (b) {
+      b.addEventListener("click", function () {
+        var name = b.getAttribute("data-profile");
+        window.GronStorage.setActiveProfile(name);
+        renderAllViews();
+        showToast("Bytte profil till " + name);
+      });
+    });
+
+    // Saker 2-klicks-nollstallning utan popup som kan lasa Chrome
+    var resetBtn = document.getElementById("btn-reset-profile");
+    resetBtn.addEventListener("click", function () {
+      var now = Date.now();
+      if (now < resetArmedUntil) {
+        resetArmedUntil = 0;
+        resetBtn.textContent = "Nollställ profil";
+        resetBtn.style.color = "";
+        window.GronStorage.resetActiveProfile();
+        renderAllViews();
+        showToast("Profilen är nollställd!");
+      } else {
+        resetArmedUntil = now + 4000;
+        resetBtn.textContent = "Klicka igen för att nollställa";
+        resetBtn.style.color = "#dc2626";
+        setTimeout(function () {
+          if (Date.now() >= resetArmedUntil) {
+            resetBtn.textContent = "Nollställ profil";
+            resetBtn.style.color = "";
+          }
+        }, 4100);
+      }
+    });
+
+    document.getElementById("exam-date-input").addEventListener("change", function (e) {
+      window.GronStorage.setExamDate(e.target.value);
+      renderHomeView();
+      showToast(e.target.value ? "Provdatum sparat!" : "Provdatum borttaget.");
+    });
+
+    document.getElementById("btn-clear-exam-date").addEventListener("click", function () {
+      window.GronStorage.setExamDate("");
+      renderHomeView();
+    });
+
+    document.getElementById("btn-start-smart").addEventListener("click", function () {
+      startSession({ mode: "training", title: "Smart träning", questions: buildQueue(null, 15) });
+    });
+
+    document.getElementById("btn-start-exam").addEventListener("click", function () {
+      var cnt = Math.min(70, questionBank.length);
+      startSession({ mode: "exam", title: "Övningsprov", questions: shuffle(questionBank).slice(0, cnt) });
+    });
+
+    function startMistakes() {
+      var w = shuffle(questionBank.filter(function (q) {
+        return window.GronStorage.getQuestionRecord(q.id).status === "wrong";
+      }));
+      if (w.length === 0) { showToast("Du har inga felsvar att träna på just nu!"); return; }
+      startSession({ mode: "training", title: "Mina felsvar", questions: w });
+    }
+
+    document.getElementById("btn-start-mistakes").addEventListener("click", startMistakes);
+    document.getElementById("btn-practice-wrong-list").addEventListener("click", startMistakes);
+
+    document.getElementById("btn-start-review").addEventListener("click", function () {
+      var s = window.GronStorage.getSummary(questionBank);
+      var r = shuffle(questionBank.filter(function (q) {
+        return window.GronStorage.isReadyForGreen(q.id, s.totalBank, s.masteredCount);
+      }));
+      startSession({ mode: "training", title: "Repetition", questions: r });
+    });
+
+    document.querySelectorAll("#category-grid .category-tile").forEach(function (t) {
+      t.addEventListener("click", function () {
+        var cat = t.getAttribute("data-category");
+        startSession({ mode: "training", title: cat, questions: buildQueue(cat, 15) });
+      });
+    });
+
+    // Saker Tillbaka-knapp utan popup som kan lasa fliken
+    document.getElementById("btn-exit-study").addEventListener("click", function () {
+      if (session && session.mode === "exam" && !session.finished) {
+        var now = Date.now();
+        if (now < exitExamArmedUntil) {
+          exitExamArmedUntil = 0;
+          document.getElementById("btn-exit-study").textContent = "← Tillbaka";
+          switchView("home");
+          return;
+        }
+        exitExamArmedUntil = now + 3500;
+        document.getElementById("btn-exit-study").textContent = "Avbryt prov? Klicka igen";
+        setTimeout(function () {
+          if (Date.now() >= exitExamArmedUntil) {
+            document.getElementById("btn-exit-study").textContent = "← Tillbaka";
+          }
+        }, 3600);
+        return;
+      }
+      document.getElementById("btn-exit-study").textContent = "← Tillbaka";
+      switchView("home");
+    });
+
+    document.getElementById("btn-timer-toggle").addEventListener("click", function () {
+      if (!session || session.finished) return;
+      if (session.mode === "exam") {
+        showToast("Tiden är alltid igång under ett övningsprov.");
+        return;
+      }
+      trainingTimerEnabled = !trainingTimerEnabled;
+      syncTimerUI();
+    });
+
+    document.getElementById("btn-flag-question").addEventListener("click", function () {
+      if (!session) return;
+      var q = session.items[session.index].question;
+      var fl = window.GronStorage.toggleFlag(q.id);
+      document.getElementById("btn-flag-question").setAttribute("aria-pressed", fl ? "true" : "false");
+      showToast(fl ? "Frågan är flaggad." : "Flaggning borttagen.");
+    });
+
+    document.querySelectorAll("[data-qfilter]").forEach(function (b) {
+      b.addEventListener("click", function () {
+        selectedQuestionFilter = b.getAttribute("data-qfilter");
+        document.querySelectorAll("[data-qfilter]").forEach(function (x) { x.classList.remove("is-active"); });
+        b.classList.add("is-active");
+        renderQuestionsView();
+      });
+    });
+
+    document.getElementById("btn-close-feedback").addEventListener("click", function () {
+      document.getElementById("feedback-modal").classList.add("hidden");
+    });
+    document.getElementById("btn-cancel-feedback").addEventListener("click", function () {
+      document.getElementById("feedback-modal").classList.add("hidden");
+    });
+    document.getElementById("feedback-form").addEventListener("submit", function (e) {
+      e.preventDefault();
+      window.GronStorage.saveFeedbackReport({
+        questionId: document.getElementById("fb-question-id").textContent,
+        type: document.getElementById("fb-type").value,
+        comment: document.getElementById("fb-comment").value
+      });
+      document.getElementById("feedback-modal").classList.add("hidden");
+      showToast("Tack! Rapporten är sparad.");
+    });
+  }
+
+  function loadJsonFiles() {
+    var paths = [
+      "data/vagmarken.json",
+      "data/trafikregler.json",
+      "data/sakerhet_risk.json",
+      "data/fordon_slap.json",
+      "data/miljo_person.json"
+    ];
+    Promise.all(paths.map(function (p) {
+      return fetch(p, { cache: "no-cache" }).then(function (r) { return r.ok ? r.json() : []; }).catch(function () { return []; });
+    })).then(function (res) {
+      var all = [];
+      res.forEach(function (a) { if (Array.isArray(a)) all = all.concat(a); });
+      if (all.length > 0) {
+        var seen = {};
+        all.forEach(function (q) { seen[q.id] = true; });
+        questionBank = all.concat(STARTER_QUESTIONS.filter(function (q) { return !seen[q.id]; }));
+        renderAllViews();
+      }
+    });
+  }
+
+  document.addEventListener("DOMContentLoaded", function () {
+    injectStyles();
+    bindEvents();
+    renderAllViews();
+    loadJsonFiles();
+  });
+})();
+/* === SLUT PA FILEN === */
