@@ -1,1 +1,242 @@
-
+[
+  {
+    "id": "fo-101",
+    "category": "fordon",
+    "level": "grund",
+    "sceneId": "scene-winter-studs",
+    "question": "Under vilken tidsperiod är det generellt tillåtet att köra personbil med dubbdäck i Sverige?",
+    "options": [
+      "1 december – 31 mars.",
+      "1 oktober – 15 april (samt annan tid om det är eller befaras bli vinterväglag).",
+      "1 november – 30 april oavsett väglag.",
+      "Endast de dagar då det ligger snö eller is på vägen."
+    ],
+    "correctIndex": 1,
+    "explanation": "Dubbdäck får användas under perioden 1 oktober–15 april, samt även under annan tid om det råder eller befaras bli vinterväglag. Kravet på att ha vinterdäck vid vinterväglag gäller däremot 1 december–31 mars.",
+    "lawRef": "Trafikförordningen (1998:1276) 4 kap. 18 a § (tidsperioder för vinterdäck och dubbdäck)."
+  },
+  {
+    "id": "fo-102",
+    "category": "fordon",
+    "level": "prov",
+    "sceneId": "scene-winter-studs",
+    "question": "Det råder vinterväglag och du ska dra en släpvagn med personbil. Vilken däckkombination är förbjuden?",
+    "options": [
+      "Dubbdäck på bilen och dubbdäck på släpvagnen.",
+      "Odubbade friktionsvinterdäck på bilen och dubbdäck på släpvagnen.",
+      "Dubbdäck på bilen och odubbade vinterdäck på släpvagnen.",
+      "Odubbade friktionsvinterdäck på både bilen och släpvagnen."
+    ],
+    "correctIndex": 2,
+    "explanation": "Om personbilen har dubbdäck måste även en tillkopplad släpvagn ha dubbdäck när det råder vinterväglag, annars kan släpet tappa fästet och vika sig (fällknivsverkan) vid inbromsning på is. Har bilen odubbade vinterdäck får släpet däremot ha antingen dubbade eller odubbade vinterdäck.",
+    "lawRef": "Trafikförordningen (1998:1276) 4 kap. 18 a § samt Transportstyrelsens föreskrifter (TSFS 2009:19)."
+  },
+  {
+    "id": "fo-103",
+    "category": "fordon",
+    "level": "medel",
+    "sceneId": "scene-winter-studs",
+    "question": "Två av dina fyra däck har klart djupare mönster än de andra två. Var ska däcken med bäst väggrepp monteras på en framhjulsdriven personbil?",
+    "options": [
+      "På bakhjulen – bästa greppet bak minskar risken för sladd vid inbromsning och i kurvor.",
+      "På framhjulen eftersom bilen både styr och driver med framhjulen.",
+      "Ett fram och ett bak på vänster sida mot mötande trafik.",
+      "Placeringen spelar ingen roll så länge alla däck har minst 1,6 mm."
+    ],
+    "correctIndex": 0,
+    "explanation": "Däcken med störst mönsterdjup (eller bäst dubbutstick) ska sitta bak på personbilen – oavsett om bilen är fram-, bak- eller fyrhjulsdriven. Om bakhjulen tappar greppet först snurrar bilen runt i en svårhävd sladd.",
+    "lawRef": "Transportstyrelsens rekommendationer samt Kursplan för behörighet B (TSFS 2011:20)."
+  },
+  {
+    "id": "fo-104",
+    "category": "fordon",
+    "level": "grund",
+    "sceneId": "scene-car-lights-fog",
+    "question": "Vilken ljuskombination framtill på personbilen är förbjuden vid körning på allmän väg?",
+    "options": [
+      "Halvljus i både dagsljus och mörker.",
+      "Varselljus (DRL) i dagsljus vid god sikt.",
+      "Främre dimljus istället för halvljus i dagsljus.",
+      "Halvljus tänt samtidigt med främre dimljus eller varselljus."
+    ],
+    "correctIndex": 3,
+    "explanation": "Halvljus får inte användas samtidigt med främre dimljus eller varselljus eftersom den sammanlagda ljusstyrkan kan blända mötande förare, särskilt på våt väg.",
+    "lawRef": "Trafikförordningen (1998:1276) 3 kap. 71–72 §§ (användning av dimljus och varselljus)."
+  },
+  {
+    "id": "fo-105",
+    "category": "fordon",
+    "level": "medel",
+    "sceneId": "scene-car-lights-fog",
+    "question": "Du kör i tät dimma med dimbakljuset tänt och märker att en bakomvarande bil har hunnit ikapp och nu ligger nära bakom dig. Vad ska du göra med dimbakljuset?",
+    "options": [
+      "Låta det vara tänt så länge det finns någon dimma kvar.",
+      "Stänga av dimbakljuset så att den bakomvarande föraren inte bländas och missar dina bromsljus.",
+      "Slå på varningsblinkers samtidigt med dimbakljuset.",
+      "Tända helljuset för att kompensera sikten."
+    ],
+    "correctIndex": 1,
+    "explanation": "Dimbakljuset lyser mycket starkt rött och får endast användas vid tät dimma, kraftigt regn eller snörök så att bakomvarande upptäcker dig på håll. När bilen bakom väl har sett dig och ligger bakom ska dimbakljuset släckas för att inte blända.",
+    "lawRef": "Trafikförordningen (1998:1276) 3 kap. 73 § (dimbakljus får inte användas så att andra bländas)."
+  },
+  {
+    "id": "fo-106",
+    "category": "fordon",
+    "level": "grund",
+    "sceneId": "scene-dashboard-lights",
+    "question": "Under färd tänds en röd varningslampa på instrumentpanelen (till exempel för bromssystemet eller motorns oljetryck). Vad innebär den röda färgen?",
+    "options": [
+      "Allvarligt fel eller fara – stanna omedelbart på en trafiksäker plats, stäng av motorn vid oljetrycksvarning och kontrollera orsaken.",
+      "En påminnelse om att boka ordinarie årsservice inom en månad.",
+      "Att ett hjälpsystem arbetar normalt och att du kan köra vidare till resmålet.",
+      "Samma sak som en grön kontrollampa för halvljus."
+    ],
+    "correctIndex": 0,
+    "explanation": "Kontrollampor följer trafikljusets färger: röd lampa kräver omedelbart stopp på säker plats (risk för olycka eller motorskada), gul/orange varnar för ett fel som ska kontrolleras snarast, och grön/blå visar att en funktion eller belysning är aktiv.",
+    "lawRef": "Fordonsförordningen (2009:211) samt Kursplan för behörighet B (TSFS 2011:20)."
+  },
+  {
+    "id": "fo-107",
+    "category": "fordon",
+    "level": "medel",
+    "sceneId": "scene-dashboard-lights",
+    "question": "Du tvingas panikbromsa för ett hinder på hal väg och känner att bromspedalen pulserar och låter knattrande. Hur ska du agera?",
+    "options": [
+      "Släppa upp bromspedalen direkt eftersom ett fel uppstått i bromsarna.",
+      "Pumpbromsa med korta tryck så att vibrationerna upphör.",
+      "Fortsätta trycka bromspedalen hårt i botten och styra förbi hindret – pulseringen visar att ABS-systemet arbetar.",
+      "Lägga i backväxeln för att hjälpa bromsarna."
+    ],
+    "correctIndex": 2,
+    "explanation": "När ABS-bromsarna (låsningsfria bromsar) förhindrar att hjulen låser sig känns tydliga pulseringar i pedalen. Du ska hålla fortsatt hårt tryck på bromspedalen (och frikoppla på manuellt växlad bil) medan du styr runt hindret.",
+    "lawRef": "Transportstyrelsens kursplan för behörighet B (TSFS 2011:20) område Fordonskännedom och manövrering."
+  },
+  {
+    "id": "fo-108",
+    "category": "fordon",
+    "level": "grund",
+    "sceneId": "scene-reg-weights",
+    "question": "Hur beräknas ett fordons totalvikt enligt uppgifterna i registreringsbeviset?",
+    "options": [
+      "Tjänstevikt minus förarens vikt.",
+      "Tjänstevikt plus maximilast (maxlast).",
+      "Vad bilen och dess aktuella last råkar väga på en våg just för tillfället.",
+      "Bilens tjänstevikt plus släpvagnens tjänstevikt."
+    ],
+    "correctIndex": 1,
+    "explanation": "Totalvikten är en fast uppgift i registreringsbeviset och utgör summan av tjänstevikten (körklart fordon inklusive förare på 75 kg) och maximilasten. Vad fordonet faktiskt väger vid ett visst tillfälle kallas bruttovikt.",
+    "lawRef": "Lag (2001:559) om vägtrafikdefinitioner 2 § (tjänstevikt, maximilast, totalvikt och bruttovikt)."
+  },
+  {
+    "id": "fo-109",
+    "category": "fordon",
+    "level": "prov",
+    "sceneId": "scene-reg-weights",
+    "question": "Din personbil har totalvikt 2 000 kg och får tekniskt dra högst 1 300 kg. Du vill med vanligt B-körkort dra ett släp som har totalvikt 1 400 kg, men släpet är olastat och väger just nu (bruttovikt) bara 500 kg. Får du köra ekipaget?",
+    "options": [
+      "Nej, eftersom släpets totalvikt (1 400 kg) är högre än bilens högsta släpvagnsvikt (1 300 kg).",
+      "Nej, släp med totalvikt över 750 kg kräver alltid BE-körkort.",
+      "Endast om du sätter en LGF-skylt bak på släpet och kör i högst 40 km/h.",
+      "Ja – sammanlagda totalvikten är 3 400 kg (högst 3 500 kg för B-körkort) och släpets faktiska bruttovikt (500 kg) understiger de 1 300 kg bilen får dra."
+    ],
+    "correctIndex": 3,
+    "explanation": "Två separata regler kontrolleras samtidigt: 1) Körkortsbehörighet B avgörs av totalvikterna (2 000 + 1 400 = 3 400 kg, alltså under 3 500 kg). 2) Vad bilen tekniskt får dra vid färd jämförs med släpets faktiska bruttovikt just då (500 kg, vilket är under 1 300 kg).",
+    "lawRef": "Körkortslagen (1998:488) 2 kap. 5 § samt Trafikförordningen (1998:1276) 4 kap. 3 §."
+  },
+  {
+    "id": "fo-110",
+    "category": "fordon",
+    "level": "prov",
+    "sceneId": "sign-trailer",
+    "question": "Vad händer med köregenskaperna om du placerar tung last långt bak på en släpvagn så att kultrycket blir för lågt eller negativt?",
+    "options": [
+      "Bilens framhjul lyfts så att halvljuset bländar mötande trafik.",
+      "Bränsleförbrukningen minskar och ekipaget går stadigare på motorväg.",
+      "Bilens bakdel lyfts, bakhjulen tappar grepp och släpet riskerar att råka i farlig självsvängning (vobbling).",
+      "Släpets påskjutsbroms låser sig omedelbart vid start."
+    ],
+    "correctIndex": 2,
+    "explanation": "Ett baktungt släp lyfter dragbilens bakaxel och gör hela ekipaget mycket instabilt med hög risk för självsvängning i landsvägsfart. Placera tung last lågt och rakt över släpets axel så att kultrycket blir måttligt positivt (ofta ca 50–80 kg enligt bilens/släpets anvisning).",
+    "lawRef": "Trafikförordningen (1998:1276) 3 kap. 80 § (lastning av fordon) samt Kursplan B (TSFS 2011:20)."
+  },
+  {
+    "id": "fo-111",
+    "category": "fordon",
+    "level": "medel",
+    "sceneId": "scene-load-overhang",
+    "question": "Hur långt bakom personbilen får last (till exempel plankor på takräcket) skjuta ut innan du måste märka ut den, och hur märks den ut i mörker?",
+    "options": [
+      "Skjuter lasten ut mer än 1,0 meter bakom bilen ska den märkas ut – i mörker med röd lykta och röd reflex baktill.",
+      "All last som sticker ut mer än 30 centimeter måste märkas ut med gul blinkfyr.",
+      "Utmärkning krävs först när lasten sticker ut mer än 2,0 meter bakåt.",
+      "Det är aldrig tillåtet att låta last sticka ut bakom personbilens stötfångare."
+    ],
+    "correctIndex": 0,
+    "explanation": "Last som skjuter ut mer än 1 meter bakom fordonet måste tydligt märkas ut: i dagsljus med röd/gul flagga eller liknande, och i mörker eller gryning/skymning med röd lykta samt röd reflex (framtill används vit lykta och vit reflex om utmärkning krävs).",
+    "lawRef": "Trafikförordningen (1998:1276) 3 kap. 82 § samt Transportstyrelsens föreskrifter om utmärkning av utskjutande last."
+  },
+  {
+    "id": "fo-112",
+    "category": "fordon",
+    "level": "medel",
+    "sceneId": "sign-trailer",
+    "question": "Vilken är högsta tillåtna hastighet när du med personbil drar en bromsad släpvagn på en motorväg med skyltad gräns 110 km/h?",
+    "options": [
+      "70 km/h.",
+      "80 km/h.",
+      "90 km/h.",
+      "100 km/h."
+    ],
+    "correctIndex": 1,
+    "explanation": "För bil med bromsad släpvagn är högsta tillåtna hastighet 80 km/h, även på vägar där skyltad hastighet för personbil utan släp är 90, 100, 110 eller 120 km/h.",
+    "lawRef": "Trafikförordningen (1998:1276) 4 kap. 20 § (hastighetsbestämmelser för fordon med släp)."
+  },
+  {
+    "id": "fo-113",
+    "category": "fordon",
+    "level": "prov",
+    "sceneId": "scene-reg-weights",
+    "question": "Vilka tidsintervall gäller för periodisk kontrollbesiktning av en helt ny privatägd personbil i Sverige?",
+    "options": [
+      "Varje år redan från första året bilen tas i bruk.",
+      "Första gången efter 5 år och därefter vartannat år.",
+      "Endast i samband med att bilen byter ägare.",
+      "Första gången senast efter 36 månader, andra gången senast 24 månader därefter, och sedan senast var 14:e månad."
+    ],
+    "correctIndex": 3,
+    "explanation": "En ny personbil (klass I) följer regeln 36–24–14 månader: första kontrollbesiktningen senast 36 månader (3 år) efter den månad bilen togs i trafik, andra senast 24 månader efter den första, och därefter senast 14 månader efter föregående besiktning.",
+    "lawRef": "Fordonsförordningen (2009:211) 6 kap. 3 § (intervall för kontrollbesiktning)."
+  },
+  {
+    "id": "fo-114",
+    "category": "fordon",
+    "level": "grund",
+    "sceneId": "scene-reg-weights",
+    "question": "Varför ska registreringsbevisets gula del (Del 2) förvaras på en säker plats hemma och inte ligga i bilens handskfack?",
+    "options": [
+      "Den gula delen tål inte temperaturväxlingar i en parkerad bil.",
+      "Polisen bötfäller förare som har med sig Del 2 vid rutinkontroll.",
+      "Del 2 är en värdehandling som används vid ägarbyte – ligger den i bilen kan en tjuv skriva över bilen på någon annan.",
+      "Del 2 gäller bara för tunga lastbilar och bussar."
+    ],
+    "correctIndex": 2,
+    "explanation": "Registreringsbeviset har två delar: blå Del 1 (tekniska data, bra vid t.ex. utlandsresa) och gul Del 2 (ägaruppgifter och ägarbyteshandling). Förvara alltid Del 2 hemma på säker plats eftersom den som har Del 2 kan anmäla ägarbyte.",
+    "lawRef": "Förordning (2019:383) om fordonsregistrering och användning."
+  },
+  {
+    "id": "fo-115",
+    "category": "fordon",
+    "level": "medel",
+    "sceneId": "sign-trailer",
+    "question": "Vilken uppgift har säkerhetsvajern (katastrofwiren) på en bromsad släpvagn?",
+    "options": [
+      "Att dra åt släpvagnens broms så att släpet stannar om kopplingen skulle lossna från bilens dragkrok under färd.",
+      "Att leda elektricitet till släpets bromsljus och blinkers.",
+      "Att låsa fast släpet mot stöld när det står parkerat.",
+      "Att hindra släpet från att rulla bakåt när du parkerar i uppförsbacke."
+    ],
+    "correctIndex": 0,
+    "explanation": "Om släpvagnen av någon anledning lossnar från dragkroken sträcks katastrofwiren och drar åt släpets broms innan vajern brister, så att släpet bromsas in istället för att rulla okontrollerat i trafiken. Fäst den i en fast ögla på bilens draganordning.",
+    "lawRef": "Transportstyrelsens föreskrifter om bilar och släpvagnar (VVFS 2003:22) samt Kursplan B (TSFS 2011:20)."
+  }
+]
