@@ -1,10 +1,9 @@
 /* =========================================================
-   GRON SIGNAL - HUVUDAPP, INFO-BUBBLOR, FRAGEUPPLASNING & ANIMERING
-   (js/app.js?v=4)
-   - ⓘ-bubblor som fungerar bade med muspekare (dator) & tryck (mobil)
-   - 🔊 Lyssna pa fraga + svarsalternativ A-D med visuell markering
-   - Smartare val av svensk rost + lugnare tempo
-   - Automatisk visuell uppspelning av rorlig trafikscen direkt efter svar
+   GRON SIGNAL - HUVUDAPP, MODULLADDARE & DUBBLETTVAKT
+   (js/app.js)
+   - Laser in alla fragepaket via data/index.json
+   - Kontrollerar dubblett-ID och snarlika fragetexter i Console
+   - Forberedd for js/generators.js
    ========================================================= */
 
 (function () {
@@ -12,6 +11,13 @@
 
   var ADAPTIVE_UNLOCK_COUNT = 50;
   var LETTERS = ["A", "B", "C", "D"];
+  var DEFAULT_DATA_FILES = [
+    "vagmarken.json",
+    "trafikregler.json",
+    "sakerhet_risk.json",
+    "fordon_slap.json",
+    "miljo_person.json"
+  ];
 
   var CATEGORY_META = {
     trafikregler: { name: "1. Trafikregler", short: "Trafikregler" },
@@ -239,7 +245,7 @@
 
   var inlineWb = { active: false, question: null, playing: false, audioOn: true, finished: false };
   var speechToken = 0;
-  var activeSpeechMode = ""; // "" | "question" | "explanation" | "wb"
+  var activeSpeechMode = "";
 
   function injectStyles() {
     if (document.getElementById("gs-v4-styles")) return;
@@ -298,7 +304,7 @@
   }
 
   // =========================================================
-  // ⓘ INFO-BUBBLOR (MUSPEKARE PA DATOR + TRYCK PA MOBIL)
+  // INFO-BUBBLOR (MUSPEKARE PA DATOR + TRYCK PA MOBIL)
   // =========================================================
   function initInfoTooltips() {
     var pop = document.createElement("div");
@@ -385,7 +391,7 @@
   }
 
   // =========================================================
-  // FORBATTRAD SVENSK ROSTMOTOR + FRAGE- & SVARSUPPLASNING
+  // SVENSK ROSTMOTOR + FRAGE- & SVARSUPPLASNING
   // =========================================================
   function playTone(ok) {
     try {
@@ -477,8 +483,8 @@
       .replace(/mg\/l/g, "milligram per liter")
       .replace(/1:a/g, "första")
       .replace(/2:a/g, "andra")
-      .replace(/×/g, " gånger ")
-      .replace(/‰/g, " promille ");
+      .replace(/\u00d7/g, " gånger ")
+      .replace(/\u2030/g, " promille ");
   }
 
   function speakSingleSegment(text, myToken, onDone) {
@@ -543,7 +549,6 @@
       stopSpeech();
       return;
     }
-    // Om rorlig forklaring talar, tysta den
     if (inlineWb.playing && inlineWb.audioOn) {
       stopSpeech();
     }
@@ -1160,7 +1165,9 @@
       session.finished ? "Facit & Genomgång" : session.mode === "exam" ? "Övningsprov" : "Träning";
     document.getElementById("btn-flag-question").setAttribute("aria-pressed", rec.flagged ? "true" : "false");
 
-    window.Whiteboard.renderStatic(document.getElementById("question-visual-stage"), q.sceneId);
+    if (window.Whiteboard && typeof window.Whiteboard.renderStatic === "function") {
+      window.Whiteboard.renderStatic(document.getElementById("question-visual-stage"), q.sceneId);
+    }
     updateStageAnimBadge(hasAnim && !showFacit && session.mode === "training");
 
     if (session.mode === "exam" && !session.finished && session.showingOverview) {
@@ -1394,7 +1401,6 @@
     var dHome = document.getElementById("btn-done-home");
     if (dHome) dHome.addEventListener("click", function () { switchView("home"); });
 
-    // Starta den rorliga trafikscenen visuellt direkt nar eleven precis svarat i traningslage!
     if (autoPlayVisualNow && hasAnim) {
       startInlineWhiteboard(q, false);
     }
@@ -1664,26 +1670,174 @@
     });
   }
 
-  function loadJsonFiles() {
-    var paths = [
-      "data/vagmarken.json",
-      "data/trafikregler.json",
-      "data/sakerhet_risk.json",
-      "data/fordon_slap.json",
-      "data/miljo_person.json"
-    ];
-    Promise.all(paths.map(function (p) {
-      return fetch(p, { cache: "no-cache" }).then(function (r) { return r.ok ? r.json() : []; }).catch(function () { return []; });
-    })).then(function (res) {
-      var all = [];
-      res.forEach(function (a) { if (Array.isArray(a)) all = all.concat(a); });
-      if (all.length > 0) {
-        var seen = {};
-        all.forEach(function (q) { seen[q.id] = true; });
-        questionBank = all.concat(STARTER_QUESTIONS.filter(function (q) { return !seen[q.id]; }));
-        renderAllViews();
+  // =========================================================
+  // MODULLADDARE (data/index.json) + INBYGGD DUBBLETTVAKT
+  // =========================================================
+  var STOP_WORDS = {
+    och: 1, att: 1, det: 1, som: 1, for: 1, med: 1, till: 1, har: 1, inte: 1,
+    vad: 1, nar: 1, hur: 1, kan: 1, ska: 1, far: 1, vid: 1, eller: 1, fran: 1,
+    men: 1, ett: 1, den: 1, sig: 1, dig: 1, din: 1, ditt: 1, dina: 1, vilket: 1,
+    vilken: 1, vilka: 1, galler: 1, maste: 1, gora: 1, kor: 1, kora: 1, bilen: 1,
+    personbil: 1, vagen: 1, fordon: 1
+  };
+
+  function normalizeQuestionText(str) {
+    return String(str || "")
+      .toLowerCase()
+      .replace(/[\u00e5\u00e4]/g, "a")
+      .replace(/\u00f6/g, "o")
+      .replace(/\u00e9/g, "e")
+      .replace(/[^a-z0-9]+/g, " ")
+      .trim();
+  }
+
+  function extractKeyTokens(normStr) {
+    var parts = normStr.split(" ");
+    var seen = {};
+    var out = [];
+    for (var i = 0; i < parts.length; i += 1) {
+      var w = parts[i];
+      if (!w || seen[w] || STOP_WORDS[w]) continue;
+      if (w.length >= 4 || /^\d+$/.test(w)) {
+        seen[w] = true;
+        out.push(w);
       }
-    });
+    }
+    return out;
+  }
+
+  function auditAndMergeQuestions(rawQuestions) {
+    var seenIds = {};
+    var exactTextToId = {};
+    var invertedIndex = {};
+    var tokenCounts = {};
+    var accepted = [];
+    var nearWarnings = 0;
+
+    for (var i = 0; i < rawQuestions.length; i += 1) {
+      var q = rawQuestions[i];
+      if (!q || !q.id || !q.question || !Array.isArray(q.options)) continue;
+
+      if (seenIds[q.id]) {
+        console.warn("[Grön Signal Dubblettvakt] Dubblett-ID bortfiltrerat:", q.id);
+        continue;
+      }
+
+      var norm = normalizeQuestionText(q.question);
+      if (exactTextToId[norm]) {
+        console.warn("[Grön Signal Dubblettvakt] Identisk fråga bortfiltrerad:", q.id, "==", exactTextToId[norm]);
+        continue;
+      }
+
+      var tokens = extractKeyTokens(norm);
+      if (tokens.length >= 4) {
+        var sharedCounts = {};
+        for (var t = 0; t < tokens.length; t += 1) {
+          var tok = tokens[t];
+          var prevIds = invertedIndex[tok];
+          if (prevIds) {
+            for (var p = 0; p < prevIds.length; p += 1) {
+              var pid = prevIds[p];
+              sharedCounts[pid] = (sharedCounts[pid] || 0) + 1;
+            }
+          }
+        }
+        var candIds = Object.keys(sharedCounts);
+        for (var c = 0; c < candIds.length; c += 1) {
+          var cid = candIds[c];
+          var shared = sharedCounts[cid];
+          if (shared >= 4) {
+            var dice = (2 * shared) / (tokens.length + tokenCounts[cid]);
+            if (dice >= 0.72) {
+              nearWarnings += 1;
+              console.warn(
+                "[Grön Signal Dubblettvakt] Snarlik fråga (" + Math.round(dice * 100) + "% likhet): " +
+                q.id + " liknar " + cid + " -> " + q.question
+              );
+            }
+          }
+        }
+        tokenCounts[q.id] = tokens.length;
+        for (var k = 0; k < tokens.length; k += 1) {
+          var key = tokens[k];
+          if (!invertedIndex[key]) invertedIndex[key] = [];
+          invertedIndex[key].push(q.id);
+        }
+      }
+
+      seenIds[q.id] = true;
+      exactTextToId[norm] = q.id;
+      accepted.push(q);
+    }
+
+    console.info(
+      "[Grön Signal] Frågebank inläst: " + accepted.length + " unika frågor" +
+      (nearWarnings > 0 ? " (" + nearWarnings + " likhetsnoteringar i Console)." : " (0 dubblettvarningar).")
+    );
+    return accepted;
+  }
+
+  function toDataPath(entry) {
+    var clean = String(entry || "").trim();
+    if (!clean) return "";
+    return clean.indexOf("data/") === 0 ? clean : "data/" + clean;
+  }
+
+  function loadJsonFiles() {
+    fetch("data/index.json", { cache: "no-cache" })
+      .then(function (r) {
+        return r.ok ? r.json() : null;
+      })
+      .catch(function () {
+        return null;
+      })
+      .then(function (manifest) {
+        var fileList =
+          manifest && Array.isArray(manifest.files) && manifest.files.length > 0
+            ? manifest.files
+            : DEFAULT_DATA_FILES;
+
+        var paths = fileList.map(toDataPath).filter(Boolean);
+
+        return Promise.all(
+          paths.map(function (p) {
+            return fetch(p, { cache: "no-cache" })
+              .then(function (r) {
+                if (!r.ok) {
+                  console.warn("[Grön Signal] Kunde inte hämta frågefil:", p, r.status);
+                  return [];
+                }
+                return r.json();
+              })
+              .catch(function (err) {
+                console.warn("[Grön Signal] JSON-fel i frågefil:", p, err);
+                return [];
+              });
+          })
+        );
+      })
+      .then(function (resArrays) {
+        var combined = [];
+        resArrays.forEach(function (arr) {
+          if (Array.isArray(arr)) combined = combined.concat(arr);
+        });
+        combined = combined.concat(STARTER_QUESTIONS);
+
+        if (window.GronGenerators && typeof window.GronGenerators.generateQuestions === "function") {
+          try {
+            var generated = window.GronGenerators.generateQuestions();
+            if (Array.isArray(generated)) combined = combined.concat(generated);
+          } catch (e) {
+            console.warn("[Grön Signal] Fel i siffergenerator:", e);
+          }
+        }
+
+        var verified = auditAndMergeQuestions(combined);
+        if (verified.length > 0) {
+          questionBank = verified;
+          renderAllViews();
+        }
+      });
   }
 
   document.addEventListener("DOMContentLoaded", function () {
