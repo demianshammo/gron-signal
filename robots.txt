@@ -1,0 +1,7 @@
+User-agent: *
+Disallow: /katalog.html
+Disallow: /KURSPLAN.md
+Disallow: /data/
+Disallow: /gron-signal/katalog.html
+Disallow: /gron-signal/KURSPLAN.md
+Disallow: /gron-signal/data/
