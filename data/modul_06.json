@@ -1,0 +1,290 @@
+[
+  {
+    "id": "m06-01",
+    "category": "trafikregler",
+    "level": "grund",
+    "sceneId": "scene-driver-focus",
+    "question": "Hur ser ett svenskt varningsmärke vanligtvis ut, och vad är dess huvudsyfte?",
+    "options": [
+      "Runt märke med röd kant som förbjuder en viss manöver.",
+      "Blått fyrkantigt märke som ger upplysning om vägval och service.",
+      "Triangel med spetsen uppåt, röd bård och gul botten som varnar för en fara där du behöver vara extra uppmärksam.",
+      "Triangel med spetsen nedåt som alltid innebär laglig väjningsplikt."
+    ],
+    "correctIndex": 2,
+    "explanation": "Varningsmärken (A-serien) är trekantiga med spetsen uppåt, röd bård och gul botten. De talar om att det finns en fara längre fram så att du i god tid kan sänka farten och höja uppmärksamheten.",
+    "lawRef": "Vägmärkesförordningen (2007:90) 2 kap. 4–5 §§ (varningsmärkens utformning och innebörd)."
+  },
+  {
+    "id": "m06-02",
+    "category": "trafikregler",
+    "level": "grund",
+    "sceneId": "scene-default-speed",
+    "question": "På vilket avstånd före faran är varningsmärken normalt uppsatta utanför tättbebyggt område när ingen tilläggstavla anger något annat?",
+    "options": [
+      "Cirka 150–250 meter före faran.",
+      "Cirka 10–25 meter före faran.",
+      "Exakt 50 meter före faran på alla landsvägar.",
+      "Minst 500 meter före faran."
+    ],
+    "correctIndex": 0,
+    "explanation": "Utanför tättbebyggt område placeras varningsmärken normalt 150–250 meter före platsen där faran börjar, så att du hinner anpassa farten. Inom tättbebyggt område är hastigheten lägre och avståndet därför kortare.",
+    "lawRef": "Transportstyrelsens föreskrifter och allmänna råd om vägmärken (TSFS 2019:74) samt Vägmärkesförordningen (2007:90) 2 kap. 4 §."
+  },
+  {
+    "id": "m06-03",
+    "category": "trafikregler",
+    "level": "grund",
+    "sceneId": "scene-driver-focus",
+    "question": "Du passerar vägmärket Varning för farlig kurva (A1) där pilen svänger skarpt åt höger. När ska du främst sänka farten?",
+    "options": [
+      "Mitt inne i kurvan när du känner att bilen lutar.",
+      "Först om du ser en mötande bil inne i kurvan.",
+      "Du ska behålla exakt samma fart för att inte störa trafiken bakom.",
+      "I god tid före kurvan så att du går in i svängen med anpassad hastighet."
+    ],
+    "correctIndex": 3,
+    "explanation": "Bromsar du kraftigt först när du redan svänger inne i kurvan minskar däckens sidogrepp och risken för sladd ökar. Sänk farten innan du styr in i kurvan så kan du köra stadigt genom svängen.",
+    "lawRef": "Vägmärkesförordningen (2007:90) 2 kap. 5 § (märke A1) samt Trafikförordningen (1998:1276) 3 kap. 14–15 §§."
+  },
+  {
+    "id": "m06-04",
+    "category": "trafikregler",
+    "level": "grund",
+    "sceneId": "scene-driver-focus",
+    "question": "Vad anger symbolen på vägmärket Varning för flera farliga kurvor (A2)?",
+    "options": [
+      "Att vägen har exakt två kurvor innan den blir helt rak igen.",
+      "Att flera farliga kurvor följer och åt vilket håll den första farliga kurvan svänger.",
+      "Att vägen är slirig på grund av oljespill i kurvorna.",
+      "Att omkörning är lagligt förbjuden under nästa kilometer."
+    ],
+    "correctIndex": 1,
+    "explanation": "Märke A2 varnar för en sträcka med flera farliga kurvor och visar alltid riktningen på den allra första farliga kurvan. Hur många kurvor som följer framgår inte av själva symbolen.",
+    "lawRef": "Vägmärkesförordningen (2007:90) 2 kap. 5 § (märke A2 Varning för flera farliga kurvor)."
+  },
+  {
+    "id": "m06-05",
+    "category": "trafikregler",
+    "level": "grund",
+    "sceneId": "scene-3sec-distance",
+    "question": "Du möts av märket Varning för nedförslutning (A3) med siffran 10 %. Vad betyder procentsiffran?",
+    "options": [
+      "Att bromssträckan ökar med exakt 10 procent i backen.",
+      "Att du måste sänka farten med minst 10 km/h.",
+      "Att vägen lutar nedåt med 10 höjdmeter på 100 meters körsträcka.",
+      "Att backen är totalt 100 meter lång."
+    ],
+    "correctIndex": 2,
+    "explanation": "En lutning på 10 % innebär att vägen sjunker 10 meter i höjdled per 100 meter du kör framåt, vilket är en mycket brant backe. Lägg i en lägre växel och låt motorn hjälpa till att bromsa.",
+    "lawRef": "Vägmärkesförordningen (2007:90) 2 kap. 5 § (märke A3 Varning för nedförslutning)."
+  },
+  {
+    "id": "m06-06",
+    "category": "trafikregler",
+    "level": "grund",
+    "sceneId": "scene-3sec-distance",
+    "question": "Vad varnar vägmärket Varning för kaj (A7) för?",
+    "options": [
+      "En plats där vägen slutar mot vatten, till exempel en kajkant, strand eller färjeläge.",
+      "Att en bro längre fram är för smal för mötande trafik.",
+      "Risk för kraftig vattenplaning vid regnväder.",
+      "Att vägen går genom en tunnel under vatten."
+    ],
+    "correctIndex": 0,
+    "explanation": "Märke A7 visar en bil som åker utför en kajkant ner i vatten och varnar för att vägen slutar mot en kaj, brygga eller strand. Det är särskilt viktigt att sänka farten tidigt i mörker eller dimma.",
+    "lawRef": "Vägmärkesförordningen (2007:90) 2 kap. 5 § (märke A7 Varning för kaj)."
+  },
+  {
+    "id": "m06-07",
+    "category": "trafikregler",
+    "level": "medel",
+    "sceneId": "scene-driver-focus",
+    "question": "Hur ser du direkt skillnad på märket Varning för stigning (A4) och märket Varning för nedförslutning (A3), och vad bör du tänka på vid kraftig stigning?",
+    "options": [
+      "Stigning har röd bakgrund, och du ska växla upp till högsta växeln direkt.",
+      "På A4 lutar backen uppåt från vänster till höger; var beredd på lägre växel och tunga fordon som tappar fart.",
+      "På A4 lutar backen nedåt från vänster till höger och procentsiffran saknas.",
+      "Stigning visas med en blå rund skylt med vit pil uppåt."
+    ],
+    "correctIndex": 1,
+    "explanation": "Båda märkena läses från vänster till höger: på A4 går sluttningen uppåt (stigning) och på A3 nedåt (nedförslutning). I kraftiga uppförsbackar behöver du ofta växla ner i tid och hålla extra avstånd till tunga lastbilar som rullar långsammare.",
+    "lawRef": "Vägmärkesförordningen (2007:90) 2 kap. 5 § (märkena A3 och A4)."
+  },
+  {
+    "id": "m06-08",
+    "category": "trafikregler",
+    "level": "medel",
+    "sceneId": "sign-priority-oncoming",
+    "question": "Du passerar vägmärket Varning för avsmalnande väg (A5) utan några andra skyltar, och längre fram smalnar vägen av på din högra sida samtidigt som du får möte. Vad gäller?",
+    "options": [
+      "Du har automatiskt företräde eftersom du kom först till skylten.",
+      "Den mötande bilen har alltid laglig väjningsplikt.",
+      "Märket innebär ovillkorlig stopplikt före det smala avsnittet.",
+      "A5 ger i sig ingen väjningsplikt – du ska sänka farten, planera mötet och vid behov väja om din sida har hindret eller smalnar av."
+    ],
+    "correctIndex": 3,
+    "explanation": "Ett varningsmärke (A5) reglerar aldrig ensamt vem som har väjningsplikt, utan visar bara att vägen blir smalare och från vilken sida. Planera mötet i god tid och håll låg fart – om vägen inte räcker till för båda ska ni under ömsesidig hänsyn lösa mötet säkert.",
+    "lawRef": "Vägmärkesförordningen (2007:90) 2 kap. 5 § (märke A5) samt Trafikförordningen (1998:1276) 3 kap. 30 §."
+  },
+  {
+    "id": "m06-09",
+    "category": "trafikregler",
+    "level": "medel",
+    "sceneId": "scene-driver-focus",
+    "question": "Vad är den juridiska skillnaden mellan märket Varning för ojämn väg (A8) och märket Varning för farthinder (A9)?",
+    "options": [
+      "A8 varnar för ojämnheter eller skador i vägbanan (t.ex. tjälskott), medan A9 varnar för en avsiktligt anlagd vägbula eller grop som ska dämpa farten.",
+      "A8 används bara på grusvägar och A9 bara på motorvägar.",
+      "A8 har två pucklar i symbolen som betyder högsta fart 30 km/h, medan A9 har en puckel som betyder 50 km/h.",
+      "Det finns ingen skillnad – A8 är bara den äldre varianten av A9."
+    ],
+    "correctIndex": 0,
+    "explanation": "A8 (två gupp) varnar för skador och ojämnheter i vägbanan där lägre hastighet är lämplig för att inte skada bilen eller tappa greppet. A9 (ett ensamt gupp eller en grop) varnar för ett fartdämpande farthinder.",
+    "lawRef": "Vägmärkesförordningen (2007:90) 2 kap. 5 § (märkena A8 Ojämn väg och A9 Farthinder)."
+  },
+  {
+    "id": "m06-10",
+    "category": "trafikregler",
+    "level": "medel",
+    "sceneId": "scene-driver-focus",
+    "question": "Vägmärket Varning för farthinder (A9) finns i två olika utföranden. Vad visar den variant där symbolen böjer sig nedåt istället för uppåt?",
+    "options": [
+      "Att vägen går ner i en underjordisk tunnel.",
+      "En brant nedförslutning utan angiven procent.",
+      "Att farthindret utgörs av en nedsänkning (grop) i vägbanan istället för en upphöjd vägbula.",
+      "Att det finns en djup vattenpöl som inte går att köra igenom."
+    ],
+    "correctIndex": 2,
+    "explanation": "Märke A9 finns både med en upphöjd bula och med en nedsänkt fördjupning i symbolen, eftersom fartdämpande åtgärder kan byggas antingen som gupp eller som nedsänkningar i körbanan.",
+    "lawRef": "Vägmärkesförordningen (2007:90) 2 kap. 5 § (märke A9 Varning för farthinder)."
+  },
+  {
+    "id": "m06-11",
+    "category": "trafikregler",
+    "level": "medel",
+    "sceneId": "scene-3sec-distance",
+    "question": "Du passerar märket Varning för stenskott (A11) på en nylagd vägsträcka. Hur kör du bäst för att minska risken för stenskott och sladd?",
+    "options": [
+      "Håll tätare avstånd till bilen framför så att stenarna flyger över ditt tak.",
+      "Sänk farten rejält och öka avståndet till fordonet framför dig.",
+      "Kör snabbare för att bli klar med sträckan så kort tid som möjligt.",
+      "Kör i mittlinjen med påslagna varningsblinkers."
+    ],
+    "correctIndex": 1,
+    "explanation": "Löst grus på asfalt ger både sämre väggrepp och stor risk för att däcken slungar upp stenar mot din och andras vindrutor. Sänkt hastighet och rejält ökat avstånd skyddar både dig själv och mötande trafikanter.",
+    "lawRef": "Vägmärkesförordningen (2007:90) 2 kap. 5 § (märke A11) samt Trafikförordningen (1998:1276) 3 kap. 2 och 14 §§."
+  },
+  {
+    "id": "m06-12",
+    "category": "trafikregler",
+    "level": "medel",
+    "sceneId": "scene-driver-focus",
+    "question": "Vad varnar vägmärket Varning för stenras (A12) för, och vad visar symbolens utformning?",
+    "options": [
+      "Att vägen är avstängd för all trafik tills stenarna röjts bort.",
+      "Att det pågår sprängningsarbete vid ett tillfälligt vägarbete.",
+      "Att vägen saknar beläggning och övergår i stening skogsväg.",
+      "Risk för både stenras och att nedfallna stenar kan ligga på körbanan, där symbolen visar från vilken sida rasrisken finns."
+    ],
+    "correctIndex": 3,
+    "explanation": "Märke A12 anpassas efter platsen så att bergväggen i symbolen sitter till höger eller vänster beroende på varifrån ras kan komma. Var extra uppmärksam på stenar som redan ligger på vägen och undvik att stanna på sträckan.",
+    "lawRef": "Vägmärkesförordningen (2007:90) 2 kap. 5 § (märke A12 Varning för stenras)."
+  },
+  {
+    "id": "m06-13",
+    "category": "trafikregler",
+    "level": "medel",
+    "sceneId": "scene-driver-focus",
+    "question": "Varför är det särskilt viktigt att hålla god marginal till högra kanten när du passerar märket Varning för svag vägkant eller hög körbanekant (A27)?",
+    "options": [
+      "Kanten kan ge vika eller haka fast i höger hjulpar så att bilen dras ut i diket eller får kraftig sladd.",
+      "Det är alltid totalt omkörningsförbud så fort A27 sitter uppe.",
+      "Vägkanten används enbart som cykelbana på sträckan.",
+      "Du riskerar enbart att däcken blir smutsiga utan påverkan på styrningen."
+    ],
+    "correctIndex": 0,
+    "explanation": "Om vägkanten är mjuk, underminerad eller har en skarp nivåskillnad mot asfalten kan bilen plötsligt dras nedåt om höger hjulpar går utanför kanten. Håll jämn placering på den fasta beläggningen och möt försiktigt.",
+    "lawRef": "Vägmärkesförordningen (2007:90) 2 kap. 5 § (märke A27 Varning för svag vägkant eller hög körbanekant)."
+  },
+  {
+    "id": "m06-14",
+    "category": "trafikregler",
+    "level": "prov",
+    "sceneId": "sign-roadworks",
+    "question": "På vilken typ av väg sätts vägmärket Varning för stenskott (A11) normalt INTE upp enligt Vägmärkesförordningen?",
+    "options": [
+      "På nyasfalterade landsvägar med löst ytlager.",
+      "På huvudleder där hastighetsgränsen är 70 km/h eller högre.",
+      "På vanliga grusvägar eller liknande vägar där stenskott är vanligt förekommande.",
+      "På tillfälliga omledningsvägar vid vägarbeten."
+    ],
+    "correctIndex": 2,
+    "explanation": "Enligt Vägmärkesförordningen används A11 inte på vanliga grusvägar där förare redan kan räkna med lösa stenar, utan sätts upp där stenskottsrisken är oväntad – exempelvis vid ny ytbehandling på en belagd väg.",
+    "lawRef": "Vägmärkesförordningen (2007:90) 2 kap. 5 § (närmare föreskrifter till märke A11)."
+  },
+  {
+    "id": "m06-15",
+    "category": "trafikregler",
+    "level": "prov",
+    "sceneId": "sign-slippery",
+    "question": "Enligt Vägmärkesförordningen finns en viktig begränsning för hur märket Varning för slirig väg (A10) används. Vilken?",
+    "options": [
+      "Märket får endast sitta uppe mellan 1 december och 31 mars.",
+      "Märket används bara om det finns särskilda skäl för att varna för halka orsakad av snö eller is – inte som allmän vintervarning.",
+      "Märket får bara användas i kombination med hastighetsgräns 30 km/h.",
+      "Märket varnar uteslutande för oljespill från tunga fordon."
+    ],
+    "correctIndex": 1,
+    "explanation": "A10 varnar för vägsträckor som kan vara oväntat hala (t.ex. lera, blöta löv eller hal asfalt). För vanlig vinterhalka med snö eller is sätts märket endast upp om det finns särskilda lokala skäl – frånvaro av skylt betyder aldrig att vägen är halkfri.",
+    "lawRef": "Vägmärkesförordningen (2007:90) 2 kap. 5 § (närmare föreskrifter till märke A10 Varning för slirig väg)."
+  },
+  {
+    "id": "m06-16",
+    "category": "trafikregler",
+    "level": "prov",
+    "sceneId": "scene-3sec-distance",
+    "question": "Du kör en tungt lastad bil utför en lång och brant backe efter märket Varning för nedförslutning (A3). Varför ska du inte hålla fotbromsen nertryckt hela vägen ner?",
+    "options": [
+      "ABS-systemet stängs av automatiskt efter tio sekunders bromsning.",
+      "Bränsleförbrukningen ökar kraftigt när bromsljusen lyser.",
+      "Styrservon kopplas ur om bromspedalen hålls intryckt länge.",
+      "Bromsskivor och bromsvätska kan överhettas så att bromsverkan kraftigt försämras eller helt uteblir – motorbromsa istället på lägre växel."
+    ],
+    "correctIndex": 3,
+    "explanation": "Långvarig fotbromsning i långa utförsbackar kan få bromsbeläggen och bromsvätskan att koka eller överhettas (så kallad bromsfading), vilket ger mycket dålig bromsverkan. Lägg i en lägre växel (eller högre regenerering i elbil) och bromsa hellre i korta, tydliga intervaller vid behov.",
+    "lawRef": "Vägmärkesförordningen (2007:90) 2 kap. 5 § (märke A3) samt Transportstyrelsens kursplan för behörighet B (TSFS 2011:20)."
+  },
+  {
+    "id": "m06-17",
+    "category": "trafikregler",
+    "level": "prov",
+    "sceneId": "scene-default-speed",
+    "question": "På en 80-väg passerar du märket Varning för ojämn väg (A8) utan någon ny hastighetsskylt. Hur påverkar märket din lagliga skyldighet kring hastigheten?",
+    "options": [
+      "Den högsta tillåtna hastigheten på skylt ändras inte, men du är ändå lagligt skyldig att anpassa och sänka farten till vad väglaget och trafiksäkerheten kräver.",
+      "Märket sänker automatiskt den lagliga hastighetsgränsen med 20 km/h till 60 km/h.",
+      "Så länge du håller högst 80 km/h uppfyller du alltid lagens krav på hastighet.",
+      "Varningsmärken är enbart frivilliga råd som saknar koppling till trafikförordningen."
+    ],
+    "correctIndex": 0,
+    "explanation": "Ett varningsmärke ändrar aldrig den skyltade hastighetsgränsen, men enligt Trafikförordningens grundregel om hastighet ska farten alltid anpassas till vad trafiksäkerheten kräver med hänsyn till bland annat vägens skick – oftast klart under den skyltade gränsen.",
+    "lawRef": "Trafikförordningen (1998:1276) 3 kap. 14 § (anpassning av hastighet) samt Vägmärkesförordningen (2007:90) 2 kap. 5 § (märke A8)."
+  },
+  {
+    "id": "m06-18",
+    "category": "trafikregler",
+    "level": "prov",
+    "sceneId": "scene-driver-focus",
+    "question": "Trots märket Varning för svag vägkant eller hög körbanekant (A27) glider dina högra hjul ner över den höga asfaltskanten i 70 km/h. Hur tar du dig säkrast upp på vägen igen?",
+    "options": [
+      "Vrid omedelbart kraftigt åt vänster och gasa så att hjulen klättrar över kanten.",
+      "Tvärbromsa allt vad du kan med hjulen vridna in mot vägen.",
+      "Släpp gasen utan att panikbromsa, håll ratten stadigt rakt fram och styr mjukt tillbaka upp på asfalten först när farten sjunkit ordentligt.",
+      "Sväng helt ner i diket direkt för att undvika asfaltskanten."
+    ],
+    "correctIndex": 2,
+    "explanation": "Om du i hög fart vrider hårt mot en hög asfaltskant kan däcket först haka emot och sedan plötsligt klättra upp i en okontrollerad kastning rakt över i mötande körfält. Låt farten sjunka lugnt rakt fram och styr sedan mjukt tillbaka upp i en tydlig men kontrollerad vinkel.",
+    "lawRef": "Vägmärkesförordningen (2007:90) 2 kap. 5 § (märke A27) samt Trafikförordningen (1998:1276) 3 kap. 14 §."
+  }
+]
