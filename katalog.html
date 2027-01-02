@@ -3,7 +3,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Grön Signal – Frågekatalog &amp; Kalkylarksexport</title>
+  <meta name="robots" content="noindex, nofollow, noarchive">
+  <meta name="googlebot" content="noindex, nofollow, noarchive">
+  <title>Grön Signal – Frågekatalog</title>
   <style>
     :root {
       --bg: #f6f8f7; --card: #ffffff; --border: #dce4e0;
@@ -12,6 +14,14 @@
     }
     * { box-sizing: border-box; }
     body { margin: 0; font-family: system-ui, -apple-system, sans-serif; background: var(--bg); color: var(--text); padding: 20px; }
+    .is-hidden { display: none !important; }
+    .lock-wrap { max-width: 380px; margin: 10vh auto 0; background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 24px; text-align: center; box-shadow: 0 10px 26px rgba(15, 23, 42, 0.06); }
+    .lock-icon { width: 48px; height: 48px; margin: 0 auto 12px; border-radius: 12px; background: var(--brand-soft); color: var(--brand); display: flex; align-items: center; justify-content: center; font-size: 1.4rem; }
+    .lock-wrap h1 { font-size: 1.2rem; margin: 0 0 6px; }
+    .lock-wrap p { font-size: 0.86rem; color: var(--muted); margin: 0 0 16px; line-height: 1.45; }
+    .lock-form { display: flex; flex-direction: column; gap: 10px; }
+    .lock-input { text-align: center; font-size: 1.15rem; letter-spacing: 0.18em; font-weight: 700; padding: 11px; }
+    .lock-err { color: #b91c1c; font-size: 0.83rem; font-weight: 600; min-height: 1.2em; margin-top: 4px; }
     .wrap { max-width: 1220px; margin: 0 auto; }
     .top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 16px; }
     h1 { margin: 0; font-size: 1.35rem; }
@@ -48,7 +58,19 @@
   </style>
 </head>
 <body>
-  <div class="wrap">
+
+  <div id="lock-screen" class="lock-wrap">
+    <div class="lock-icon">🔒</div>
+    <h1>Frågekatalog låst</h1>
+    <p>Ange din PIN-kod för att öppna frågekatalogen och kalkylarksexporten.</p>
+    <form id="pin-form" class="lock-form">
+      <input type="password" id="pin-input" class="lock-input" inputmode="numeric" autocomplete="off" placeholder="••••" maxlength="12" autofocus>
+      <button type="submit" class="btn-brand">Lås upp katalog</button>
+    </form>
+    <div id="pin-error" class="lock-err"></div>
+  </div>
+
+  <div id="catalog-app" class="wrap is-hidden">
     <div class="top">
       <div>
         <h1>Grön Signal – Frågekatalog &amp; Kalkylark</h1>
@@ -57,6 +79,7 @@
       <div class="actions">
         <button type="button" id="btn-copy-sheets" class="btn-brand">📋 Kopiera alla till Google Kalkylark</button>
         <button type="button" id="btn-download-csv" class="btn-soft">📥 Ladda ner .csv (Excel / Kalkylark)</button>
+        <button type="button" id="btn-lock">🔒 Lås</button>
         <a href="./index.html" class="btn-link">← Till appen</a>
       </div>
     </div>
@@ -119,6 +142,7 @@
       </table>
     </div>
   </div>
+
   <div id="toast" class="toast"></div>
 
   <script src="js/signs-svg.js"></script>
@@ -126,6 +150,10 @@
   <script>
     (function () {
       "use strict";
+
+      // === BYT TILL DIN EGEN PIN-KOD HAR ===
+      var PIN_CODE = "046060";
+      var AUTH_KEY = "gs_katalog_pin_ok";
 
       var CAT_NAMES = {
         trafikregler: "1. Trafikregler",
@@ -149,6 +177,7 @@
       ];
 
       var allRows = [];
+      var dataLoaded = false;
 
       function esc(s) {
         return String(s == null ? "" : s)
@@ -226,6 +255,156 @@
         return rows;
       }
 
+      function loadCatalogData() {
+        if (dataLoaded) return;
+        dataLoaded = true;
+
+        var stamp = "?t=" + Date.now();
+        fetch("data/index.json" + stamp, { cache: "no-cache" })
+          .then(function (r) { return r.json(); })
+          .then(function (manifest) {
+            var files = (manifest && manifest.files) || [];
+            return Promise.all(files.map(function (f) {
+              var path = f.indexOf("data/") === 0 ? f : "data/" + f;
+              return fetch(path + stamp, { cache: "no-cache" }).then(function (r) {
+                if (!r.ok) return { file: f, status: "missing", items: [] };
+                return r.text().then(function (txt) {
+                  try {
+                    var parsed = JSON.parse(txt);
+                    return { file: f, status: Array.isArray(parsed) ? "ok" : "broken", items: Array.isArray(parsed) ? parsed : [] };
+                  } catch (e) {
+                    return { file: f, status: "broken", error: e.message, items: [] };
+                  }
+                });
+              }).catch(function () {
+                return { file: f, status: "missing", items: [] };
+              });
+            }));
+          })
+          .then(function (results) {
+            var loadedFiles = [];
+            var missingCount = 0;
+            var brokenFiles = [];
+            var rawList = [];
+
+            results.forEach(function (res) {
+              if (res.status === "ok") {
+                loadedFiles.push({ name: res.file, count: res.items.length });
+                res.items.forEach(function (q) { rawList.push({ file: res.file, q: q }); });
+              } else if (res.status === "broken") {
+                brokenFiles.push(res.file);
+              } else {
+                missingCount += 1;
+              }
+            });
+
+            STARTER_QUESTIONS.forEach(function (q) {
+              rawList.push({ file: "js/app.js (start)", q: q });
+            });
+
+            var seenIds = {};
+            var seenTexts = {};
+            var dupWarnings = [];
+
+            rawList.forEach(function (entry) {
+              var q = entry.q;
+              if (!q || !q.id || !q.question || !Array.isArray(q.options)) return;
+              if (seenIds[q.id]) {
+                dupWarnings.push("Dubblett-ID bortfiltrerat: " + q.id + " i " + entry.file + " (finns redan i " + seenIds[q.id] + ")");
+                return;
+              }
+              var nt = normText(q.question);
+              if (seenTexts[nt]) {
+                dupWarnings.push("Identisk frågetext bortfiltrerad: " + q.id + " (" + entry.file + ") är likadan som " + seenTexts[nt]);
+                return;
+              }
+              seenIds[q.id] = entry.file;
+              seenTexts[nt] = q.id;
+
+              allRows.push({
+                id: q.id,
+                file: entry.file,
+                category: q.category || "",
+                level: q.level || "",
+                sceneId: q.sceneId || "",
+                animated: isAnimated(q.sceneId),
+                question: q.question,
+                options: q.options,
+                rightAnswer: q.options[q.correctIndex] || "",
+                explanation: q.explanation || "",
+                lawRef: q.lawRef || ""
+              });
+            });
+
+            var animCount = allRows.filter(function (r) { return r.animated; }).length;
+            var catCounts = {};
+            allRows.forEach(function (r) { catCounts[r.category] = (catCounts[r.category] || 0) + 1; });
+
+            document.getElementById("kpi-total").textContent = allRows.length;
+            document.getElementById("kpi-cats").textContent =
+              "TR: " + (catCounts.trafikregler || 0) + " • TS: " + (catCounts.trafiksakerhet || 0) +
+              " • FO: " + (catCounts.fordon || 0) + " • MI: " + (catCounts.miljo || 0) + " • PE: " + (catCounts.person || 0);
+            document.getElementById("kpi-anim").textContent = animCount + " st";
+            document.getElementById("kpi-static").textContent = (allRows.length - animCount) + " st med stillbild/skylt";
+            document.getElementById("kpi-files").textContent = loadedFiles.length + " JSON-filer";
+            document.getElementById("kpi-missing").textContent = missingCount + " framtida moduler väntar på att skapas";
+
+            document.getElementById("files-box").innerHTML =
+              "<strong>Inlästa källor just nu:</strong> " +
+              "<span class='pill pill-ok'>js/app.js (10)</span>" +
+              loadedFiles.map(function (f) {
+                return "<span class='pill pill-ok'>" + esc(f.name) + " (" + f.count + ")</span>";
+              }).join("");
+
+            var fileSel = document.getElementById("f-file");
+            [{ name: "js/app.js (start)", count: 10 }].concat(loadedFiles).forEach(function (f) {
+              var opt = document.createElement("option");
+              opt.value = f.name;
+              opt.textContent = f.name + " (" + f.count + ")";
+              fileSel.appendChild(opt);
+            });
+
+            var alertsHtml = "";
+            if (brokenFiles.length > 0) {
+              alertsHtml += "<div class='alert alert-err'><strong>⚠️ Ogiltig JSON upptäckt i:</strong> " + esc(brokenFiles.join(", ")) + " – öppna filen på GitHub och kontrollera kommatecken och avslutande <code>]</code>.</div>";
+            }
+            if (dupWarnings.length > 0) {
+              alertsHtml += "<div class='alert alert-warn'><strong>Dubblettkontroll:</strong><br>" + dupWarnings.map(esc).join("<br>") + "</div>";
+            }
+            document.getElementById("alerts-area").innerHTML = alertsHtml;
+
+            renderTable();
+          });
+      }
+
+      function showUnlockedView() {
+        document.getElementById("lock-screen").classList.add("is-hidden");
+        document.getElementById("catalog-app").classList.remove("is-hidden");
+        loadCatalogData();
+      }
+
+      document.getElementById("pin-form").addEventListener("submit", function (e) {
+        e.preventDefault();
+        var val = document.getElementById("pin-input").value.trim();
+        if (val === PIN_CODE) {
+          document.getElementById("pin-error").textContent = "";
+          try { sessionStorage.setItem(AUTH_KEY, PIN_CODE); } catch (err) {}
+          showUnlockedView();
+        } else {
+          document.getElementById("pin-error").textContent = "Fel PIN-kod – försök igen.";
+          document.getElementById("pin-input").value = "";
+          document.getElementById("pin-input").focus();
+        }
+      });
+
+      document.getElementById("btn-lock").addEventListener("click", function () {
+        try { sessionStorage.removeItem(AUTH_KEY); } catch (err) {}
+        document.getElementById("catalog-app").classList.add("is-hidden");
+        document.getElementById("lock-screen").classList.remove("is-hidden");
+        document.getElementById("pin-input").value = "";
+        document.getElementById("pin-input").focus();
+      });
+
       document.getElementById("btn-copy-sheets").addEventListener("click", function () {
         var tsv = buildExportRows().map(function (row) { return row.join("\t"); }).join("\n");
         if (navigator.clipboard && navigator.clipboard.writeText) {
@@ -262,122 +441,11 @@
         document.getElementById(id).addEventListener("change", renderTable);
       });
 
-      var stamp = "?t=" + Date.now();
-      fetch("data/index.json" + stamp, { cache: "no-cache" })
-        .then(function (r) { return r.json(); })
-        .then(function (manifest) {
-          var files = (manifest && manifest.files) || [];
-          return Promise.all(files.map(function (f) {
-            var path = f.indexOf("data/") === 0 ? f : "data/" + f;
-            return fetch(path + stamp, { cache: "no-cache" }).then(function (r) {
-              if (!r.ok) return { file: f, status: "missing", items: [] };
-              return r.text().then(function (txt) {
-                try {
-                  var parsed = JSON.parse(txt);
-                  return { file: f, status: Array.isArray(parsed) ? "ok" : "broken", items: Array.isArray(parsed) ? parsed : [] };
-                } catch (e) {
-                  return { file: f, status: "broken", error: e.message, items: [] };
-                }
-              });
-            }).catch(function () {
-              return { file: f, status: "missing", items: [] };
-            });
-          }));
-        })
-        .then(function (results) {
-          var loadedFiles = [];
-          var missingCount = 0;
-          var brokenFiles = [];
-          var rawList = [];
-
-          results.forEach(function (res) {
-            if (res.status === "ok") {
-              loadedFiles.push({ name: res.file, count: res.items.length });
-              res.items.forEach(function (q) { rawList.push({ file: res.file, q: q }); });
-            } else if (res.status === "broken") {
-              brokenFiles.push(res.file);
-            } else {
-              missingCount += 1;
-            }
-          });
-
-          STARTER_QUESTIONS.forEach(function (q) {
-            rawList.push({ file: "js/app.js (start)", q: q });
-          });
-
-          var seenIds = {};
-          var seenTexts = {};
-          var dupWarnings = [];
-
-          rawList.forEach(function (entry) {
-            var q = entry.q;
-            if (!q || !q.id || !q.question || !Array.isArray(q.options)) return;
-            if (seenIds[q.id]) {
-              dupWarnings.push("Dubblett-ID bortfiltrerat: " + q.id + " i " + entry.file + " (finns redan i " + seenIds[q.id] + ")");
-              return;
-            }
-            var nt = normText(q.question);
-            if (seenTexts[nt]) {
-              dupWarnings.push("Identisk frågetext bortfiltrerad: " + q.id + " (" + entry.file + ") är likadan som " + seenTexts[nt]);
-              return;
-            }
-            seenIds[q.id] = entry.file;
-            seenTexts[nt] = q.id;
-
-            allRows.push({
-              id: q.id,
-              file: entry.file,
-              category: q.category || "",
-              level: q.level || "",
-              sceneId: q.sceneId || "",
-              animated: isAnimated(q.sceneId),
-              question: q.question,
-              options: q.options,
-              rightAnswer: q.options[q.correctIndex] || "",
-              explanation: q.explanation || "",
-              lawRef: q.lawRef || ""
-            });
-          });
-
-          var animCount = allRows.filter(function (r) { return r.animated; }).length;
-          var catCounts = {};
-          allRows.forEach(function (r) { catCounts[r.category] = (catCounts[r.category] || 0) + 1; });
-
-          document.getElementById("kpi-total").textContent = allRows.length;
-          document.getElementById("kpi-cats").textContent =
-            "TR: " + (catCounts.trafikregler || 0) + " • TS: " + (catCounts.trafiksakerhet || 0) +
-            " • FO: " + (catCounts.fordon || 0) + " • MI: " + (catCounts.miljo || 0) + " • PE: " + (catCounts.person || 0);
-          document.getElementById("kpi-anim").textContent = animCount + " st";
-          document.getElementById("kpi-static").textContent = (allRows.length - animCount) + " st med stillbild/skylt";
-          document.getElementById("kpi-files").textContent = loadedFiles.length + " JSON-filer";
-          document.getElementById("kpi-missing").textContent = missingCount + " framtida moduler väntar på att skapas";
-
-          document.getElementById("files-box").innerHTML =
-            "<strong>Inlästa källor just nu:</strong> " +
-            "<span class='pill pill-ok'>js/app.js (10)</span>" +
-            loadedFiles.map(function (f) {
-              return "<span class='pill pill-ok'>" + esc(f.name) + " (" + f.count + ")</span>";
-            }).join("");
-
-          var fileSel = document.getElementById("f-file");
-          [{ name: "js/app.js (start)", count: 10 }].concat(loadedFiles).forEach(function (f) {
-            var opt = document.createElement("option");
-            opt.value = f.name;
-            opt.textContent = f.name + " (" + f.count + ")";
-            fileSel.appendChild(opt);
-          });
-
-          var alertsHtml = "";
-          if (brokenFiles.length > 0) {
-            alertsHtml += "<div class='alert alert-err'><strong>⚠️ Ogiltig JSON upptäckt i:</strong> " + esc(brokenFiles.join(", ")) + " – öppna filen på GitHub och kontrollera kommatecken och avslutande <code>]</code>.</div>";
-          }
-          if (dupWarnings.length > 0) {
-            alertsHtml += "<div class='alert alert-warn'><strong>Dubblettkontroll:</strong><br>" + dupWarnings.map(esc).join("<br>") + "</div>";
-          }
-          document.getElementById("alerts-area").innerHTML = alertsHtml;
-
-          renderTable();
-        });
+      try {
+        if (sessionStorage.getItem(AUTH_KEY) === PIN_CODE) {
+          showUnlockedView();
+        }
+      } catch (err) {}
     })();
   </script>
 </body>
