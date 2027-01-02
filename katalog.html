@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Grön Signal – Frågekatalog &amp; Kalkylarksexport</title>
+  <style>
+    :root {
+      --bg: #f6f8f7; --card: #ffffff; --border: #dce4e0;
+      --brand: #0d7a5f; --brand-soft: #e6f4ef; --text: #0f172a; --muted: #475569;
+      --warn-bg: #fffbeb; --warn-border: #f59e0b; --err-bg: #fef2f2; --err-border: #ef4444;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: system-ui, -apple-system, sans-serif; background: var(--bg); color: var(--text); padding: 20px; }
+    .wrap { max-width: 1220px; margin: 0 auto; }
+    .top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 16px; }
+    h1 { margin: 0; font-size: 1.35rem; }
+    .actions { display: flex; flex-wrap: wrap; gap: 8px; }
+    button, a.btn-link, select, input {
+      font: inherit; font-size: 0.88rem; border-radius: 10px; padding: 9px 13px; border: 1px solid var(--border); background: #fff; color: var(--text);
+    }
+    button { cursor: pointer; font-weight: 700; }
+    .btn-brand { background: var(--brand); color: #fff; border-color: var(--brand); }
+    .btn-soft { background: var(--brand-soft); color: var(--brand); border-color: #b7dfd3; }
+    a.btn-link { text-decoration: none; font-weight: 600; }
+    .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin-bottom: 14px; }
+    .kpi { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 13px 15px; }
+    .kpi-label { font-size: 0.78rem; color: var(--muted); text-transform: uppercase; font-weight: 700; }
+    .kpi-val { font-size: 1.5rem; font-weight: 800; margin-top: 4px; color: var(--brand); }
+    .kpi-sub { font-size: 0.8rem; color: var(--muted); margin-top: 2px; }
+    .alert { padding: 12px 14px; border-radius: 12px; margin-bottom: 12px; font-size: 0.86rem; line-height: 1.45; }
+    .alert-err { background: var(--err-bg); border: 1px solid var(--err-border); color: #991b1b; }
+    .alert-warn { background: var(--warn-bg); border: 1px solid var(--warn-border); color: #92400e; }
+    .files-box { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 12px 14px; margin-bottom: 14px; font-size: 0.83rem; }
+    .pill { display: inline-block; padding: 3px 8px; border-radius: 999px; font-size: 0.75rem; font-weight: 700; margin: 2px; }
+    .pill-ok { background: var(--brand-soft); color: var(--brand); }
+    .pill-anim { background: #fef3c7; color: #b45309; }
+    .pill-static { background: #f1f5f9; color: #475569; }
+    .filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+    .filters input { flex: 1 1 240px; }
+    .table-wrap { background: var(--card); border: 1px solid var(--border); border-radius: 12px; overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
+    th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--border); vertical-align: top; }
+    th { background: #f8faf9; font-size: 0.78rem; text-transform: uppercase; color: var(--muted); }
+    tr:hover td { background: #fafcfb; }
+    .ans { color: var(--brand); font-weight: 700; }
+    .toast { position: fixed; bottom: 20px; right: 20px; background: #0f172a; color: #fff; padding: 10px 16px; border-radius: 999px; font-size: 0.85rem; font-weight: 700; display: none; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="top">
+      <div>
+        <h1>Grön Signal – Frågekatalog &amp; Kalkylark</h1>
+        <div id="status-line" style="font-size:0.85rem;color:var(--muted);">Läser in frågefiler från GitHub...</div>
+      </div>
+      <div class="actions">
+        <button type="button" id="btn-copy-sheets" class="btn-brand">📋 Kopiera alla till Google Kalkylark</button>
+        <button type="button" id="btn-download-csv" class="btn-soft">📥 Ladda ner .csv (Excel / Kalkylark)</button>
+        <a href="./index.html" class="btn-link">← Till appen</a>
+      </div>
+    </div>
+
+    <div id="alerts-area"></div>
+
+    <div class="kpis">
+      <div class="kpi">
+        <div class="kpi-label">Totalt unika frågor</div>
+        <div id="kpi-total" class="kpi-val">–</div>
+        <div id="kpi-cats" class="kpi-sub">Läser in...</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">▶ Med rörlig animering</div>
+        <div id="kpi-anim" class="kpi-val">–</div>
+        <div id="kpi-static" class="kpi-sub">–</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">Inlästa modulfiler</div>
+        <div id="kpi-files" class="kpi-val">–</div>
+        <div id="kpi-missing" class="kpi-sub">–</div>
+      </div>
+    </div>
+
+    <div id="files-box" class="files-box"></div>
+
+    <div class="filters">
+      <input type="search" id="f-search" placeholder="Sök på ID (t.ex. m07-03), frågeord, svar, lagstöd eller sceneId...">
+      <select id="f-anim">
+        <option value="all">Alla bildtyper</option>
+        <option value="yes">▶ Endast med animering</option>
+        <option value="no">🖼️ Endast stillbild / skylt</option>
+      </select>
+      <select id="f-cat">
+        <option value="all">Alla 5 områden</option>
+        <option value="trafikregler">1. Trafikregler</option>
+        <option value="trafiksakerhet">2. Trafiksäkerhet</option>
+        <option value="fordon">3. Fordon &amp; manövrering</option>
+        <option value="miljo">4. Miljö</option>
+        <option value="person">5. Personligt</option>
+      </select>
+      <select id="f-file">
+        <option value="all">Alla inlästa filer</option>
+      </select>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Fil</th>
+            <th>Område / Nivå</th>
+            <th>Bild / Animering</th>
+            <th>Fråga</th>
+            <th>Rätt svar</th>
+          </tr>
+        </thead>
+        <tbody id="table-body"></tbody>
+      </table>
+    </div>
+  </div>
+  <div id="toast" class="toast"></div>
+
+  <script src="js/signs-svg.js"></script>
+  <script src="js/whiteboard.js"></script>
+  <script>
+    (function () {
+      "use strict";
+
+      var CAT_NAMES = {
+        trafikregler: "1. Trafikregler",
+        trafiksakerhet: "2. Trafiksäkerhet",
+        fordon: "3. Fordon",
+        miljo: "4. Miljö",
+        person: "5. Personligt"
+      };
+
+      var STARTER_QUESTIONS = [
+        { id: "tr-001", category: "trafikregler", level: "prov", sceneId: "signal-left-yield", question: "Du kör blå bil (A) och ska svänga vänster. Trafikljuset visar vanligt grönt ljus (ingen grön pil), men under ljuset sitter en väjningspliktsskylt. Mötande bil (B) har också grönt och kör rakt fram. Vad gäller?", options: ["Skylten gäller samtidigt – du måste stanna och släppa fram all korsande trafik.", "Trafikljus och skylt tar ut varandra, så högerregeln gäller istället.", "Grönt ljus ger dig fri väg genom hela vänstersvängen före mötande bil (B).", "Trafikljuset gäller före skylten, men vid vänstersväng måste du släppa förbi mötande bil (B)."], correctIndex: 3, explanation: "Ett fungerande trafikljus gäller före vägmärken om väjningsplikt, men vid vänstersväng måste du släppa förbi mötande bil (B).", lawRef: "Trafikförordningen (1998:1276) 2 kap. 2 § samt 3 kap. 24 §." },
+        { id: "tr-002", category: "trafikregler", level: "medel", sceneId: "parking-exit", question: "Du kör rakt fram på en vanlig gata (inte huvudled). Från en parkeringsplats på din högra sida rullar en röd bil ut mot gatan. Vem ska lämna företräde?", options: ["Du ska väja, eftersom den röda bilen kommer från höger.", "Den röda bilen ska väja för dig enligt utfartsregeln.", "Den som hinner först ut i körfältet har företräde.", "Högerregeln gäller alltid när det saknas väjningspliktsskylt."], correctIndex: 1, explanation: "När någon kör ut från en parkeringsplats gäller utfartsregeln – föraren som kör ut har väjningsplikt.", lawRef: "Trafikförordningen (1998:1276) 3 kap. 21 § andra stycket." },
+        { id: "tr-003", category: "trafikregler", level: "grund", sceneId: "bus-50", question: "Du kör på en väg där hastighetsgränsen är 50 km/h. Framför dig står en buss vid en hållplats och blinkar vänster för att köra ut. Vad måste du göra?", options: ["Köra om snabbt så att bussen kan åka ut direkt bakom dig.", "Sakta ner och stanna om det behövs så att bussen kan lämna hållplatsen.", "Fortsätta i samma fart – bussen har alltid väjningsplikt vid hållplats.", "Tuta kort för att varna busschauffören innan du passerar."], correctIndex: 1, explanation: "På vägar med högst 50 km/h ska du sakta ner och vid behov stanna så att bussen kan lämna hållplatsen.", lawRef: "Trafikförordningen (1998:1276) 3 kap. 45 §." },
+        { id: "tr-004", category: "trafikregler", level: "medel", sceneId: "roundabout", question: "Du närmar dig en cirkulationsplats (rondell) och ska köra ut vid andra utfarten (rakt fram). Vilka två regler gäller för väjning och blinkers?", options: ["Du har företräde in i rondellen och behöver inte blinka när du kör rakt fram.", "Väj för trafiken inne i rondellen när du kör in, och blinka höger när du kör ut.", "Väj bara för bilar som kommer från höger och blinka vänster före infart.", "Stanna alltid helt före linjen även om rondellen är helt tom."], correctIndex: 1, explanation: "Vid infart har du väjningsplikt mot fordon i cirkulationen, och vid utfart ska du blinka höger.", lawRef: "Trafikförordningen (1998:1276) 3 kap. 22 § och 65 §." },
+        { id: "ts-001", category: "trafiksakerhet", level: "medel", sceneId: "sign-speed-90", question: "Du ökar farten från 30 km/h till 90 km/h på samma torra asfaltväg. Hur mycket längre blir själva bromssträckan?", options: ["Ungefär 3 gånger längre.", "Ungefär 6 gånger längre.", "Ungefär 9 gånger längre.", "Ungefär 12 gånger längre."], correctIndex: 2, explanation: "När farten tredubblas (3×) ökar bromssträckan med 3 × 3 = 9 gånger.", lawRef: "Trafikförordningen (1998:1276) 3 kap. 14 §." },
+        { id: "ts-002", category: "trafiksakerhet", level: "grund", sceneId: "sign-wildlife", question: "När på dygnet är risken för viltolyckor med älg och rådjur som störst, och hur minskar du risken bäst?", options: ["Mitt på dagen – håll dig nära mittlinjen i full fart.", "I gryning och skymning – sänk farten och låt blicken svepa längs skogsbryn och diken.", "Bara efter midnatt – kör med varningsblinkers tända genom skogen.", "Risken är lika stor hela dygnet – tuta vid varje viltvarningsskylt."], correctIndex: 1, explanation: "Älg och rådjur rör sig mest i gryning och skymning. Sänk farten och sök av skogsbryn och diken.", lawRef: "Vägmärkesförordningen (2007:90) 2 kap. 5 § samt Trafikförordningen 3 kap. 14–15 §§." },
+        { id: "fo-001", category: "fordon", level: "grund", sceneId: "sign-slippery", question: "Det är vinterväglag i januari och du kör en vanlig personbil. Vilket är det minsta tillåtna mönsterdjupet i vinterdäcken?", options: ["Minst 1,6 millimeter.", "Minst 3 millimeter.", "Minst 4 millimeter.", "Minst 5 millimeter."], correctIndex: 1, explanation: "Vid vinterväglag (1 dec–31 mars) krävs minst 3,0 mm mönsterdjup på personbil.", lawRef: "Trafikförordningen (1998:1276) 4 kap. 18 a §." },
+        { id: "fo-002", category: "fordon", level: "prov", sceneId: "sign-trailer", question: "Med vanligt B-körkort får du alltid dra ett lätt släp (totalvikt högst 750 kg). När får du även dra ett släp med totalvikt över 750 kg på vanligt B-körkort?", options: ["Aldrig – släp över 750 kg kräver alltid utökat B (B96) eller BE-körkort.", "När bilens och släpets sammanlagda totalvikt är högst 3 500 kg.", "Bara om släpet är olastat när du kör.", "När släpets tjänstevikt är lägre än halva bilens vikt."], correctIndex: 1, explanation: "Med vanligt B-körkort får bilens + släpets sammanlagda totalvikt vara högst 3 500 kg.", lawRef: "Körkortslagen (1998:488) 2 kap. 5 §." },
+        { id: "mi-001", category: "miljo", level: "grund", sceneId: "sign-eco", question: "Du ser långt fram att trafikljuset slår om till rött. Hur saktar du in för att spara mest bränsle i en modern bil?", options: ["Tryck ner kopplingen direkt och rulla i friläge fram till ljuset.", "Släpp gasen tidigt och låt bilen rulla med växeln i (motorbromsa).", "Håll farten uppe och bromsa bestämt de sista 20 metrarna.", "Stäng av tändningen medan bilen rullar."], correctIndex: 1, explanation: "Vid motorbromsning stängs bränsletillförseln av (0,0 liter/mil).", lawRef: "Kursplan för B-körkort (TSFS 2011:20) område Miljö." },
+        { id: "pe-001", category: "person", level: "medel", sceneId: "sign-alcohol", question: "Var går den lagliga gränsen för rattfylleri i Sverige, och går det att skynda på kroppens förbränning av alkohol?", options: ["0,5 promille – starkt kaffe och en promenad snabbar på förbränningen.", "0,2 promille – och varken kaffe, bastu eller motion gör att alkoholen försvinner snabbare.", "0,0 promille – kall dusch och mycket vatten halverar tiden.", "0,2 promille – men en rejäl måltid efteråt sänker promillen direkt."], correctIndex: 1, explanation: "Gränsen är 0,2 promille i blodet (0,10 mg/l i utandningsluften) och bara tid sänker promillen.", lawRef: "Lag (1951:649) om straff för vissa trafikbrott 4 §." }
+      ];
+
+      var allRows = [];
+
+      function esc(s) {
+        return String(s == null ? "" : s)
+          .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+      }
+
+      function cleanCell(s) {
+        return String(s == null ? "" : s).replace(/[\t\r\n]+/g, " ").trim();
+      }
+
+      function toast(msg) {
+        var el = document.getElementById("toast");
+        el.textContent = msg;
+        el.style.display = "block";
+        setTimeout(function () { el.style.display = "none"; }, 3200);
+      }
+
+      function isAnimated(sceneId) {
+        return Boolean(window.Whiteboard && typeof window.Whiteboard.hasAnimation === "function" && window.Whiteboard.hasAnimation(sceneId));
+      }
+
+      function normText(s) {
+        return String(s || "").toLowerCase().replace(/[\u00e5\u00e4]/g, "a").replace(/\u00f6/g, "o").replace(/[^a-z0-9]+/g, " ").trim();
+      }
+
+      function renderTable() {
+        var qSearch = document.getElementById("f-search").value.toLowerCase().trim();
+        var fAnim = document.getElementById("f-anim").value;
+        var fCat = document.getElementById("f-cat").value;
+        var fFile = document.getElementById("f-file").value;
+
+        var filtered = allRows.filter(function (r) {
+          if (fAnim === "yes" && !r.animated) return false;
+          if (fAnim === "no" && r.animated) return false;
+          if (fCat !== "all" && r.category !== fCat) return false;
+          if (fFile !== "all" && r.file !== fFile) return false;
+          if (qSearch) {
+            var hay = (r.id + " " + r.file + " " + r.sceneId + " " + r.question + " " + r.rightAnswer + " " + r.lawRef).toLowerCase();
+            if (hay.indexOf(qSearch) === -1) return false;
+          }
+          return true;
+        });
+
+        document.getElementById("status-line").textContent =
+          "Visar " + filtered.length + " av " + allRows.length + " unika frågor i appen.";
+
+        document.getElementById("table-body").innerHTML = filtered.map(function (r) {
+          return (
+            "<tr>" +
+              "<td><strong>" + esc(r.id) + "</strong></td>" +
+              "<td>" + esc(r.file) + "</td>" +
+              "<td>" + esc(CAT_NAMES[r.category] || r.category) + "<br><span style='color:var(--muted);font-size:0.78rem;'>" + esc(r.level) + "</span></td>" +
+              "<td>" +
+                (r.animated ? "<span class='pill pill-anim'>▶ Animerad</span>" : "<span class='pill pill-static'>Stillbild</span>") +
+                "<div style='color:var(--muted);font-size:0.75rem;margin-top:3px;'>" + esc(r.sceneId) + "</div>" +
+              "</td>" +
+              "<td>" + esc(r.question) + "</td>" +
+              "<td class='ans'>" + esc(r.rightAnswer) + "</td>" +
+            "</tr>"
+          );
+        }).join("");
+      }
+
+      function buildExportRows() {
+        var headers = ["ID", "Fil", "Område", "Nivå", "Animering", "SceneId", "Fråga", "Rätt svar", "Alternativ A", "Alternativ B", "Alternativ C", "Alternativ D", "Förklaring", "Lagstöd"];
+        var rows = [headers];
+        allRows.forEach(function (r) {
+          rows.push([
+            r.id, r.file, CAT_NAMES[r.category] || r.category, r.level,
+            r.animated ? "Ja" : "Nej", r.sceneId, r.question, r.rightAnswer,
+            r.options[0] || "", r.options[1] || "", r.options[2] || "", r.options[3] || "",
+            r.explanation, r.lawRef
+          ].map(cleanCell));
+        });
+        return rows;
+      }
+
+      document.getElementById("btn-copy-sheets").addEventListener("click", function () {
+        var tsv = buildExportRows().map(function (row) { return row.join("\t"); }).join("\n");
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(tsv).then(function () {
+            toast("Kopierat! Öppna Google Kalkylark och tryck Ctrl + V i ruta A1.");
+          });
+        } else {
+          var ta = document.createElement("textarea");
+          ta.value = tsv;
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand("copy");
+          ta.remove();
+          toast("Kopierat! Öppna Google Kalkylark och tryck Ctrl + V i ruta A1.");
+        }
+      });
+
+      document.getElementById("btn-download-csv").addEventListener("click", function () {
+        var csv = "\uFEFF" + buildExportRows().map(function (row) {
+          return row.map(function (cell) { return '"' + cell.replace(/"/g, '""') + '"'; }).join(";");
+        }).join("\r\n");
+        var blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+        var url = URL.createObjectURL(blob);
+        var a = document.createElement("a");
+        a.href = url;
+        a.download = "gron-signal-fragebank.csv";
+        a.click();
+        URL.revokeObjectURL(url);
+        toast("Laddade ner gron-signal-fragebank.csv!");
+      });
+
+      ["f-search", "f-anim", "f-cat", "f-file"].forEach(function (id) {
+        document.getElementById(id).addEventListener("input", renderTable);
+        document.getElementById(id).addEventListener("change", renderTable);
+      });
+
+      var stamp = "?t=" + Date.now();
+      fetch("data/index.json" + stamp, { cache: "no-cache" })
+        .then(function (r) { return r.json(); })
+        .then(function (manifest) {
+          var files = (manifest && manifest.files) || [];
+          return Promise.all(files.map(function (f) {
+            var path = f.indexOf("data/") === 0 ? f : "data/" + f;
+            return fetch(path + stamp, { cache: "no-cache" }).then(function (r) {
+              if (!r.ok) return { file: f, status: "missing", items: [] };
+              return r.text().then(function (txt) {
+                try {
+                  var parsed = JSON.parse(txt);
+                  return { file: f, status: Array.isArray(parsed) ? "ok" : "broken", items: Array.isArray(parsed) ? parsed : [] };
+                } catch (e) {
+                  return { file: f, status: "broken", error: e.message, items: [] };
+                }
+              });
+            }).catch(function () {
+              return { file: f, status: "missing", items: [] };
+            });
+          }));
+        })
+        .then(function (results) {
+          var loadedFiles = [];
+          var missingCount = 0;
+          var brokenFiles = [];
+          var rawList = [];
+
+          results.forEach(function (res) {
+            if (res.status === "ok") {
+              loadedFiles.push({ name: res.file, count: res.items.length });
+              res.items.forEach(function (q) { rawList.push({ file: res.file, q: q }); });
+            } else if (res.status === "broken") {
+              brokenFiles.push(res.file);
+            } else {
+              missingCount += 1;
+            }
+          });
+
+          STARTER_QUESTIONS.forEach(function (q) {
+            rawList.push({ file: "js/app.js (start)", q: q });
+          });
+
+          var seenIds = {};
+          var seenTexts = {};
+          var dupWarnings = [];
+
+          rawList.forEach(function (entry) {
+            var q = entry.q;
+            if (!q || !q.id || !q.question || !Array.isArray(q.options)) return;
+            if (seenIds[q.id]) {
+              dupWarnings.push("Dubblett-ID bortfiltrerat: " + q.id + " i " + entry.file + " (finns redan i " + seenIds[q.id] + ")");
+              return;
+            }
+            var nt = normText(q.question);
+            if (seenTexts[nt]) {
+              dupWarnings.push("Identisk frågetext bortfiltrerad: " + q.id + " (" + entry.file + ") är likadan som " + seenTexts[nt]);
+              return;
+            }
+            seenIds[q.id] = entry.file;
+            seenTexts[nt] = q.id;
+
+            allRows.push({
+              id: q.id,
+              file: entry.file,
+              category: q.category || "",
+              level: q.level || "",
+              sceneId: q.sceneId || "",
+              animated: isAnimated(q.sceneId),
+              question: q.question,
+              options: q.options,
+              rightAnswer: q.options[q.correctIndex] || "",
+              explanation: q.explanation || "",
+              lawRef: q.lawRef || ""
+            });
+          });
+
+          var animCount = allRows.filter(function (r) { return r.animated; }).length;
+          var catCounts = {};
+          allRows.forEach(function (r) { catCounts[r.category] = (catCounts[r.category] || 0) + 1; });
+
+          document.getElementById("kpi-total").textContent = allRows.length;
+          document.getElementById("kpi-cats").textContent =
+            "TR: " + (catCounts.trafikregler || 0) + " • TS: " + (catCounts.trafiksakerhet || 0) +
+            " • FO: " + (catCounts.fordon || 0) + " • MI: " + (catCounts.miljo || 0) + " • PE: " + (catCounts.person || 0);
+          document.getElementById("kpi-anim").textContent = animCount + " st";
+          document.getElementById("kpi-static").textContent = (allRows.length - animCount) + " st med stillbild/skylt";
+          document.getElementById("kpi-files").textContent = loadedFiles.length + " JSON-filer";
+          document.getElementById("kpi-missing").textContent = missingCount + " framtida moduler väntar på att skapas";
+
+          document.getElementById("files-box").innerHTML =
+            "<strong>Inlästa källor just nu:</strong> " +
+            "<span class='pill pill-ok'>js/app.js (10)</span>" +
+            loadedFiles.map(function (f) {
+              return "<span class='pill pill-ok'>" + esc(f.name) + " (" + f.count + ")</span>";
+            }).join("");
+
+          var fileSel = document.getElementById("f-file");
+          [{ name: "js/app.js (start)", count: 10 }].concat(loadedFiles).forEach(function (f) {
+            var opt = document.createElement("option");
+            opt.value = f.name;
+            opt.textContent = f.name + " (" + f.count + ")";
+            fileSel.appendChild(opt);
+          });
+
+          var alertsHtml = "";
+          if (brokenFiles.length > 0) {
+            alertsHtml += "<div class='alert alert-err'><strong>⚠️ Ogiltig JSON upptäckt i:</strong> " + esc(brokenFiles.join(", ")) + " – öppna filen på GitHub och kontrollera kommatecken och avslutande <code>]</code>.</div>";
+          }
+          if (dupWarnings.length > 0) {
+            alertsHtml += "<div class='alert alert-warn'><strong>Dubblettkontroll:</strong><br>" + dupWarnings.map(esc).join("<br>") + "</div>";
+          }
+          document.getElementById("alerts-area").innerHTML = alertsHtml;
+
+          renderTable();
+        });
+    })();
+  </script>
+</body>
+</html>
