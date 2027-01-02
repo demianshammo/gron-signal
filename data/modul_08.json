@@ -1,0 +1,290 @@
+[
+  {
+    "id": "m08-01",
+    "category": "trafikregler",
+    "level": "grund",
+    "sceneId": "scene-solid-line",
+    "question": "Hur känner du normalt igen ett påbudsmärke i D-serien och vad innebär märket för dig som trafikant?",
+    "options": [
+      "Fyrkantigt blått märke som ger en rekommendation om lämpligaste färdväg",
+      "Runt blått märke med vit symbol som anger påbjuden riktning eller bana",
+      "Runt blått märke med röd bård som förbjuder både stannande och parkering",
+      "Trekantigt märke med vit botten som varnar för en fara längre fram på vägen"
+    ],
+    "correctIndex": 1,
+    "explanation": "Påbudsmärken är normalt runda och blå med vita symboler och vit bård. De anger något du måste följa, exempelvis en påbjuden körriktning eller att en viss bana är avsedd för ett bestämt trafikslag fram till slutmärke eller där banan tydligt upphör.",
+    "lawRef": "Vägmärkesförordningen (2007:90), 2 kap.; Trafikförordningen (1998:1276), 2 kap. 2 §"
+  },
+  {
+    "id": "m08-02",
+    "category": "trafikregler",
+    "level": "grund",
+    "sceneId": "scene-solid-line",
+    "question": "På en refug mitt i körbanan sitter ett runt blått märke med två vita pilar som pekar snett nedåt åt var sitt håll (D2). Vad gäller?",
+    "options": [
+      "Du måste svänga antingen åt vänster eller åt höger i nästa vägkorsning",
+      "Endast höger sida får användas av personbilar och vänster av linjebuss",
+      "Mötande fordon kan komma mot dig på båda sidorna om refugen samtidigt",
+      "Du får passera på valfri sida om refugen eller hindret i din riktning"
+    ],
+    "correctIndex": 3,
+    "explanation": "Märket påbjuden körbana (D2) har snett nedåtriktade pilar. En enkel pil snett nedåt åt höger eller vänster visar vilken sida om hindret du måste passera på, medan dubbelpilen anger att du får passera på valfri sida i din färdriktning.",
+    "lawRef": "Vägmärkesförordningen (2007:90), 2 kap.; Trafikförordningen (1998:1276), 2 kap. 2 §"
+  },
+  {
+    "id": "m08-03",
+    "category": "trafikregler",
+    "level": "grund",
+    "sceneId": "scene-bicycle-passage",
+    "question": "Hur ser du skillnad på märket för gemensam gång- och cykelbana (D6) och märket för delad gång- och cykelbana (D7)?",
+    "options": [
+      "D6 har symbolerna över varandra, medan D7 skiljer sidorna med lodrätt streck",
+      "D6 har röd bård runt märket, medan D7 har vit bård och dubbla cykelsymboler",
+      "D6 tillåter mopeder klass I på banan, medan D7 enbart gäller vanliga cyklar",
+      "D6 gäller enbart i tätbebyggt område, medan D7 bara används längs landsvägar"
+    ],
+    "correctIndex": 0,
+    "explanation": "På D6 sitter symbolerna ovanför varandra med ett vågrätt streck, vilket betyder att gående och cyklande delar på samma gemensamma bana. På D7 står symbolerna bredvid varandra med ett lodrätt streck som visar vilken sida som är gångbana respektive cykelbana.",
+    "lawRef": "Vägmärkesförordningen (2007:90), 2 kap.; Trafikförordningen (1998:1276), 7 kap. 1 §"
+  },
+  {
+    "id": "m08-04",
+    "category": "trafikregler",
+    "level": "grund",
+    "sceneId": "sign-crosswalk",
+    "question": "Vilka trafikanter får använda en bana som är utmärkt med märket påbjuden gångbana (D5)?",
+    "options": [
+      "Gående samt cyklister och elsparkcyklar som håller högst 15 km/tim",
+      "Gående samt förare av tvåhjulig moped klass II som kör i låg gångfart",
+      "Gående samt den som leder en cykel eller för en rullstol i gångfart",
+      "Alla oskyddade trafikanter utom registrerade mopeder klass I och hästar"
+    ],
+    "correctIndex": 2,
+    "explanation": "En påbjuden gångbana (D5) är avsedd för gående. Som gående räknas även den som leder en cykel eller moped samt den som för en rullstol i gångfart, medan det är förbjudet att cykla, köra elsparkcykel eller köra moped på gångbanan.",
+    "lawRef": "Vägmärkesförordningen (2007:90), 2 kap.; Trafikförordningen (1998:1276), 1 kap. 4 § & 2 kap. 2 §"
+  },
+  {
+    "id": "m08-05",
+    "category": "trafikregler",
+    "level": "grund",
+    "sceneId": "scene-bicycle-passage",
+    "question": "Längs en cykelbana passerar man ett runt blått märke med en vit cykel och ett rött snedstreck över (D11). Vad innebär märket?",
+    "options": [
+      "Det är förbjudet att cykla vidare och cykeln måste ledas till fots",
+      "Den påbjudna cykelbanan upphör från den plats där märket är uppsatt",
+      "Cykelbanan övergår här till en påbjuden gångbana enbart för gående",
+      "Mopeder klass II förbjuds här medan vanliga cyklar har egen cykelbana"
+    ],
+    "correctIndex": 1,
+    "explanation": "Märket D11 anger att en påbjuden bana som märkts ut med något av märkena D4–D9 upphör. Det innebär inte cykel- eller gångförbud, utan att banans särskilda reglering som påbjuden bana slutar gälla där.",
+    "lawRef": "Vägmärkesförordningen (2007:90), 2 kap.; Trafikförordningen (1998:1276), 2 kap. 2 §"
+  },
+  {
+    "id": "m08-06",
+    "category": "trafikregler",
+    "level": "grund",
+    "sceneId": "sign-no-vehicles",
+    "question": "Vid ett skogsparti ansluter två leder, den ena med påbudsmärket ridväg (D8) och den andra med terrängled (D9). Vad gäller för dig med personbil?",
+    "options": [
+      "Du får köra personbil i högst 20 km/tim på båda lederna om du lämnar fri väg",
+      "Du får använda terrängleden med fyrhjulsdriven personbil men aldrig ridvägen",
+      "Ingen av lederna får användas med personbil om inte tilläggstavla anger det",
+      "Ridvägen är öppen för boende med bil medan terrängleden kräver grova vinterdäck"
+    ],
+    "correctIndex": 2,
+    "explanation": "Påbjuden ridväg (D8) är avsedd för ridande och påbjuden terrängled (D9) för terrängmotorfordon och terrängsläp, exempelvis snöskotrar. Vanliga personbilar får inte köras på någon av dem om det inte särskilt tillåts på en tilläggstavla.",
+    "lawRef": "Vägmärkesförordningen (2007:90), 2 kap.; Trafikförordningen (1998:1276), 2 kap. 2 §"
+  },
+  {
+    "id": "m08-07",
+    "category": "trafikregler",
+    "level": "medel",
+    "sceneId": "scene-bicycle-passage",
+    "question": "Du kör på en rak stadsgata och närmar dig en korsande cykelbana som är utmärkt med märket cykelöverfart (B8) och vägmarkering för väjningslinje. Vad gäller?",
+    "options": [
+      "Du ska väja för cykel och moped klass II på eller just på väg ut på överfarten",
+      "Du har bara väjningsplikt mot cyklister om du precis har svängt i en korsning",
+      "Cyklisten måste stanna helt före körbanan eftersom din bil kör på en rak gata",
+      "Väjningsplikten vid märket omfattar även registrerade mopeder klass I på banan"
+    ],
+    "correctIndex": 0,
+    "explanation": "Vid en cykelöverfart (B8) har fordonsförare på körbanan väjningsplikt mot cyklande och förare av moped klass II som är ute på eller just ska färdas ut på överfarten – även på rak väg. Moped klass I får däremot inte föras på cykelbanan.",
+    "lawRef": "Vägmärkesförordningen (2007:90), 2 kap.; Trafikförordningen (1998:1276), 3 kap. 61 a §"
+  },
+  {
+    "id": "m08-08",
+    "category": "trafikregler",
+    "level": "medel",
+    "sceneId": "sign-priority-oncoming",
+    "question": "Före en smal viadukt sitter det blå rektangulära märket med vit pil i din riktning och röd pil för mötande (B7). En mötande husbil har redan kört in i viadukten där två fordon inte får plats i bredd. Vad gäller?",
+    "options": [
+      "Du har rätt att köra in direkt så att husbilen får backa ut ur viadukten",
+      "Du ska blinka med helljuset och rulla fram till mitten av den smala sträckan",
+      "Märket ger dig förtur endast om du kör ett tungt fordon eller drar släpvagn",
+      "Du måste vänta med att köra in tills husbilen har lämnat den smala sträckan"
+    ],
+    "correctIndex": 3,
+    "explanation": "Märket B7 anger visserligen att mötande trafik har väjningsplikt, men du får inte köra in på den smala vägsträckan om ett mötande fordon redan har kommit in där och möte inte kan ske utan fara eller hinder.",
+    "lawRef": "Vägmärkesförordningen (2007:90), 2 kap.; Trafikförordningen (1998:1276), 2 kap. 2 § & 3 kap. 30 §"
+  },
+  {
+    "id": "m08-09",
+    "category": "trafikregler",
+    "level": "medel",
+    "sceneId": "scene-t-junction",
+    "question": "Vad är skillnaden mellan ett påbudsmärke för körriktning (D1) med en böjd pil åt höger och ett motsvarande märke med en rak vågrät pil åt höger?",
+    "options": [
+      "Böjd pil gäller enbart i rondeller medan rak pil gäller i vanliga korsningar",
+      "Vid böjd pil svänger du efter märket och vid rak pil svänger du före märket",
+      "Vid böjd pil måste du använda blinkers men vid rak pil krävs inget tecken",
+      "Böjd pil anger en rekommenderad omväg medan rak pil anger tvingande sväng"
+    ],
+    "correctIndex": 1,
+    "explanation": "En böjd pil på D1 placeras före korsningen och innebär att du ska svänga i pilens riktning efter att du passerat märket. En rak pil som pekar vågrätt åt höger eller vänster sitter i korsningen och innebär att du ska svänga före märket.",
+    "lawRef": "Vägmärkesförordningen (2007:90), 2 kap.; Trafikförordningen (1998:1276), 2 kap. 2 §"
+  },
+  {
+    "id": "m08-10",
+    "category": "trafikregler",
+    "level": "medel",
+    "sceneId": "scene-bicycle-passage",
+    "question": "Vilka mopeder får köras på en påbjuden cykelbana (D4) när ingen tilläggstavla anger något annat?",
+    "options": [
+      "Både moped klass I och moped klass II om hastigheten hålls under 25 km/tim",
+      "Samtliga mopeder klass II, även trehjuliga flakmopeder och små mopedbilar",
+      "Endast tvåhjuliga mopeder klass II, medan moped klass I är förbjuden där",
+      "Inga mopeder alls om det inte sitter en tilläggstavla som tillåter moped"
+    ],
+    "correctIndex": 2,
+    "explanation": "På en påbjuden cykelbana (D4) får tvåhjuliga mopeder klass II köras om inte en tilläggstavla förbjuder mopedtrafik. Moped klass I (EU-moped med registreringsskylt) samt tre- eller fyrhjuliga mopeder får inte köras på cykelbanan.",
+    "lawRef": "Vägmärkesförordningen (2007:90), 2 kap.; Trafikförordningen (1998:1276), 3 kap. 6 §"
+  },
+  {
+    "id": "m08-11",
+    "category": "trafikregler",
+    "level": "medel",
+    "sceneId": "scene-right-rule",
+    "question": "Du närmar dig en korsning där märket väjningsplikt (B1) är kompletterat med tilläggstavlan ”Flervägsväjning” (T13). Vad innebär kombinationen?",
+    "options": [
+      "Alla tillfarter har väjningsplikt och du samspelar utan krav på fullt stopp",
+      "Du måste alltid stanna helt vid väjningslinjen även om korsningen är helt tom",
+      "Endast den korsande vägen har väjningsplikt medan din väg fungerar som huvudled",
+      "Högerregeln gäller enbart för tung trafik medan personbilar kör efter turordning"
+    ],
+    "correctIndex": 0,
+    "explanation": "Tilläggstavlan flervägsväjning (T13) under B1 visar att förare på samtliga tillfarter i korsningen har väjningsplikt. Till skillnad från flervägsstopp (B2 med T14) behöver du inte stanna helt om det inte krävs, utan sänker farten tydligt och samspelar med övriga förare.",
+    "lawRef": "Vägmärkesförordningen (2007:90), 2 kap.; Trafikförordningen (1998:1276), 2 kap. 2 § & 3 kap. 15 §"
+  },
+  {
+    "id": "m08-12",
+    "category": "trafikregler",
+    "level": "medel",
+    "sceneId": "scene-bus-70",
+    "question": "Det högra körfältet på en gata är utmärkt med påbudsmärket för fordon i linjetrafik m.fl. (D10) utan tilläggstavla. Vilka fordon får färdas i körfältet utöver bussar i linjetrafik?",
+    "options": [
+      "Taxibilar, rena elbilar samt personbilar med minst tre passagerare i bilen",
+      "Registrerade mopeder klass I samt lätta motorcyklar som håller skyltad fart",
+      "Alla tvåhjuliga motorcyklar samt personbilar som ska köra om långsam trafik",
+      "Cyklar och mopeder klass II eftersom körfältet är placerat längst till höger"
+    ],
+    "correctIndex": 3,
+    "explanation": "I ett körfält för fordon i linjetrafik m.fl. (D10) får bussar i linjetrafik köras samt – när körfältet ligger längst till höger i färdriktningen – även cykel och moped klass II. Taxi, motorcyklar eller elbilar får bara använda fältet om det särskilt anges på en tilläggstavla.",
+    "lawRef": "Vägmärkesförordningen (2007:90), 2 kap.; Trafikförordningen (1998:1276), 8 kap. 2 §"
+  },
+  {
+    "id": "m08-13",
+    "category": "trafikregler",
+    "level": "medel",
+    "sceneId": "scene-load-overhang",
+    "question": "Före en korsning sitter märket D12 (orange fält med lastbil ovanför en blå påbudspil åt höger). Du kör personbil med en godkänd femliters reservdunk bensin i bagaget. Vad gäller?",
+    "options": [
+      "Du måste svänga höger eftersom bensin räknas som brandfarlig vätska i bil",
+      "Påbudet gäller inte dig utan fordon med krav på orange skylt för farligt gods",
+      "Du får bara köra rakt fram om reservdunken är helt tömd på bränsle och ångor",
+      "Märket förbjuder all personbilstrafik åt höger på grund av tung kemikalietrafik"
+    ],
+    "correctIndex": 1,
+    "explanation": "Märket D12 styr endast transporter av farligt gods som omfattas av krav på märkning med orangefärgad skylt. En privatperson som medför en vanlig reservdunk drivmedel för personbilens bruk omfattas inte av påbudet och väljer väg som vanligt.",
+    "lawRef": "Vägmärkesförordningen (2007:90), 2 kap.; Lag (2006:263) om transport av farligt gods"
+  },
+  {
+    "id": "m08-14",
+    "category": "trafikregler",
+    "level": "prov",
+    "sceneId": "sign-stop",
+    "question": "Du rullar fram som bil nummer två mot en korsning med stopplikt (B2) och tilläggstavlan ”Flervägsstopp” (T14). När bilen framför dig stannar vid stopplinjen stannar även du bakom den. På gatan från vänster står redan en annan bil stilla vid sin stopplinje. När bilen framför dig kör ut i korsningen, hur ska du agera?",
+    "options": [
+      "Följ direkt efter bilen framför dig eftersom du redan stått stilla och kommer från höger",
+      "Stanna en andra gång vid stopplinjen men kör före bilen från vänster enligt högerregeln",
+      "Rulla fram, stanna helt vid stopplinjen och samspela så att bilen som väntat får köra",
+      "Rulla sakta över stopplinjen utan nytt stopp och släpp fram bilen från vänster först"
+    ],
+    "correctIndex": 2,
+    "explanation": "Att du stannat bakom bilen framför räknas inte som ditt stopp, utan du måste själv rulla fram och stanna helt vid stopplinjen. Eftersom samtliga tillfarter har stopplikt vid flervägsstopp (T14) gäller samspel i turordning, vilket innebär att bilen från vänster som redan stannat före dig normalt passerar först.",
+    "lawRef": "Vägmärkesförordningen (2007:90), 2 kap.; Trafikförordningen (1998:1276), 2 kap. 1–2 §§"
+  },
+  {
+    "id": "m08-15",
+    "category": "trafikregler",
+    "level": "prov",
+    "sceneId": "scene-bicycle-passage",
+    "question": "Du kör på en rak 50-gata där en påbjuden cykelbana först upphör med märket D11 och en cyklist svänger ut från banans slut in på din körbana. Hundratalet meter längre fram korsas gatan av en annan cykelbana som är utmärkt med märket cykelöverfart (B8), där en cyklist just ska korsa körbanan. Vem har väjningsplikt vid de två platserna?",
+    "options": [
+      "Cyklisten har väjningsplikt där banan upphör vid D11, men du har väjningsplikt vid B8",
+      "Du har väjningsplikt mot cyklisterna på båda platserna eftersom cykelbanorna är påbjudna",
+      "Cyklisterna har väjningsplikt på båda platserna eftersom du kör rakt fram utan att svänga",
+      "Du har väjningsplikt där banan upphör vid D11, men vid B8 gäller enbart ömsesidigt samspel"
+    ],
+    "correctIndex": 0,
+    "explanation": "En cyklist som från en cykelbana kör ut på en körbana där cykelbanan upphör (D11) har väjningsplikt enligt utfartsregeln, även om du som bilist alltid ska hålla beredskap. Vid en skyltad cykelöverfart (B8) gäller det omvända: där har du som bilist väjningsplikt mot cyklande och moped klass II som är ute på eller just ska ut på överfarten.",
+    "lawRef": "Vägmärkesförordningen (2007:90), 2 kap.; Trafikförordningen (1998:1276), 3 kap. 21 § & 61 a §"
+  },
+  {
+    "id": "m08-16",
+    "category": "trafikregler",
+    "level": "prov",
+    "sceneId": "scene-right-rule",
+    "question": "Du kör på en gata som inte är huvudled. Strax före en fyrvägskorsning utan väjningsmärken eller trafiksignaler sitter påbudsmärket D1 med en vit pil rakt upp. Samtidigt närmar sig en personbil från den korsande gatan till höger. Vad gäller i korsningen?",
+    "options": [
+      "Påbudsmärket ger dig förtur rakt fram så att bilen från höger måste väja för dig",
+      "Du får svänga höger om du vill undvika korsningen men inte svänga vänster där",
+      "Båda gatorna räknas som enkelriktade leder där den som når korsningen först kör",
+      "Du måste köra rakt fram genom korsningen men ska väja för fordonet från höger"
+    ],
+    "correctIndex": 3,
+    "explanation": "Påbudsmärket D1 med pil rakt upp innebär bara att du måste fortsätta rakt fram i korsningen och inte får svänga. Märket gör inte din gata till huvudled och påverkar inte väjningsreglerna, så i en obevakad korsning ska du fortfarande väja för fordon som närmar sig från höger.",
+    "lawRef": "Vägmärkesförordningen (2007:90), 2 kap.; Trafikförordningen (1998:1276), 2 kap. 2 § & 3 kap. 18 §"
+  },
+  {
+    "id": "m08-17",
+    "category": "trafikregler",
+    "level": "prov",
+    "sceneId": "scene-blind-spot",
+    "question": "På en gata med två körfält i din riktning är det högra utmärkt med märket D10 (påbjudet körfält för fordon i linjetrafik m.fl.) och avgränsat med heldragen linje som övergår i streckad linje kort före en korsning. Du ska svänga höger i korsningen när en moped klass II närmar sig rakt fram bakifrån i kollektivkörfältet. Hur ska du agera?",
+    "options": [
+      "Byt in i kollektivkörfältet redan vid D10-märket så att mopeden stannar bakom dig",
+      "Vänta till den streckade linjen och släpp förbi mopeden klass II före din sväng",
+      "Sväng direkt framför mopeden eftersom inga mopeder får köras i kollektivkörfält",
+      "Stanna i vänstra fältet och sväng tvärt höger över den heldragna linjen före mopeden"
+    ],
+    "correctIndex": 1,
+    "explanation": "Du får inte köra med personbil i kollektivkörfältet längs sträckan med D10 och heldragen linje, utan väntar tills den streckade linjen inför korsningen börjar. Eftersom körfältet ligger längst till höger har mopeden klass II rätt att köra rakt fram där, så du måste kontrollera döda vinkeln och släppa förbi den före högersvängen.",
+    "lawRef": "Vägmärkesförordningen (2007:90), 2 kap.; Trafikförordningen (1998:1276), 2 kap. 2 § & 8 kap. 2 §"
+  },
+  {
+    "id": "m08-18",
+    "category": "trafikregler",
+    "level": "prov",
+    "sceneId": "scene-driver-focus",
+    "question": "Du ska köra ut med personbil från en skymd fastighetsutfart och måste först korsa en dubbelriktad bana med märket påbjuden gång- och cykelbana (D6) innan du når bilvägen, där trafiken är tät. Hur ska du hantera utfarten?",
+    "options": [
+      "Rulla ut och stanna tvärs över D6-banan så att du ser biltrafiken bättre åt båda håll",
+      "Se främst åt vänster på D6-banan eftersom mopeder aldrig får köras på en gemensam bana",
+      "Väja för gående, cyklar och tvåhjuliga mopeder klass II utan att bli stående på banan",
+      "Ge kort ljudsignal före utfarten så att trafikanter på D6-banan har väjningsplikt mot dig"
+    ],
+    "correctIndex": 2,
+    "explanation": "På en gemensam gång- och cykelbana (D6) kan både gående, cyklister och tvåhjuliga mopeder klass II närma sig snabbt från båda håll. Enligt utfartsregeln har du väjningsplikt både mot samtliga trafikanter på banan och mot trafiken på bilvägen, så kryp fram med god uppsikt och rulla inte ut så att du blir stående och blockerar D6-banan.",
+    "lawRef": "Vägmärkesförordningen (2007:90), 2 kap.; Trafikförordningen (1998:1276), 2 kap. 1 § & 3 kap. 21 §"
+  }
+]
