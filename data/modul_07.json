@@ -1,0 +1,290 @@
+[
+  {
+    "id": "m07-01",
+    "category": "trafikregler",
+    "level": "grund",
+    "sceneId": "scene-right-rule",
+    "question": "Du passerar varningsmärket med ett svart kryss (A28, varning för vägkorsning). Vilken väjningsregel gäller i den kommande korsningen?",
+    "options": [
+      "Du kör på huvudled och korsande trafik har väjningsplikt",
+      "Korsande trafik har alltid stopplikt innan den kör ut",
+      "Högerregeln gäller i den kommande korsningen",
+      "Utfartsregeln gäller för alla fordon på den korsande vägen"
+    ],
+    "correctIndex": 2,
+    "explanation": "Märket A28 varnar för en vägkorsning där högerregeln gäller. Du ska alltså väja för fordon som närmar sig från höger och anpassa farten i god tid inför korsningen.",
+    "lawRef": "Vägmärkesförordningen (2007:90), 2 kap.; Trafikförordningen (1998:1276), 3 kap. 18 §"
+  },
+  {
+    "id": "m07-02",
+    "category": "trafikregler",
+    "level": "grund",
+    "sceneId": "scene-solid-line",
+    "question": "Du kör på en enkelriktad körbana och ser varningsmärket med två lodräta pilar i motsatt riktning (A25). Vad innebär märket?",
+    "options": [
+      "Körbanan övergår snart till att ha mötande trafik i samma körbana",
+      "Du har väjningsplikt mot mötande trafik vid ett smalt vägavsnitt",
+      "Vägen delas upp i två separata enkelriktade körfält i din riktning",
+      "Omkörning blir tillåten i båda riktningarna på nästa vägsträcka"
+    ],
+    "correctIndex": 0,
+    "explanation": "Märket A25 varnar för dubbelriktad trafik och sätts upp där en enkelriktad körbana övergår i en körbana med trafik i båda riktningarna. Håll till höger och var beredd på mötande fordon direkt där sträckan börjar.",
+    "lawRef": "Vägmärkesförordningen (2007:90), 2 kap.; Trafikförordningen (1998:1276), 3 kap. 30 §"
+  },
+  {
+    "id": "m07-03",
+    "category": "trafikregler",
+    "level": "grund",
+    "sceneId": "sign-crosswalk",
+    "question": "Vad är skillnaden mellan varningsmärket A13 (gående på markeringar) och A14 (gående utan markeringar)?",
+    "options": [
+      "A14 innebär att du har lagstadgad väjningsplikt vid ett övergångsställe",
+      "A13 används enbart vid ljusreglerade övergångsställen i tätort",
+      "Båda märkena betyder att ett markerat övergångsställe kommer längre fram",
+      "A13 avser ett kommande övergångsställe, A14 gående på eller vid vägen"
+    ],
+    "correctIndex": 3,
+    "explanation": "A13 förvarnar om ett fast övergångsställe längre fram, ofta där sikten är skymd eller hastigheten är högre. A14 varnar i stället för att gående ofta uppehåller sig på eller korsar vägen där övergångsställe saknas.",
+    "lawRef": "Vägmärkesförordningen (2007:90), 2 kap.; Trafikförordningen (1998:1276), 3 kap. 61 §"
+  },
+  {
+    "id": "m07-04",
+    "category": "trafikregler",
+    "level": "grund",
+    "sceneId": "sign-railway",
+    "question": "Före en järnvägskorsning (A35 eller A36) står tre vita rektangulära märken med tre, två respektive ett rött snedstreck (A39). Vad anger snedstrecken?",
+    "options": [
+      "Antalet järnvägsspår som korsar vägen längre fram",
+      "Nedräkning i tredjedelar av sträckan fram till plankorsningen",
+      "Exakt 300, 200 och 100 meter kvar oavsett vägtyp",
+      "Att korsningen saknar både bommar och ljussignaler"
+    ],
+    "correctIndex": 1,
+    "explanation": "Avståndsmärkena A39 delar in sträckan mellan det första varningsmärket (med eller utan bommar) och plankorsningen i tre lika långa delar. Tre streck sitter vid varningsmärket, två streck efter en tredjedel och ett streck när sista tredjedelen återstår.",
+    "lawRef": "Vägmärkesförordningen (2007:90), 2 kap.; Trafikförordningen (1998:1276), 2 kap. 7 §"
+  },
+  {
+    "id": "m07-05",
+    "category": "trafikregler",
+    "level": "grund",
+    "sceneId": "scene-default-speed",
+    "question": "Du ser ett varningsmärke med ett lodrätt svart streck i mitten (A40, varning för annan fara). Hur får du normalt reda på vad faran består av?",
+    "options": [
+      "Hastigheten sänks automatiskt till 30 km/tim efter märket",
+      "Märket betyder att en trafikolycka nyss har inträffat",
+      "Farans art anges normalt på en tilläggstavla under märket",
+      "Högerregeln gäller tillfälligt på en annars skyddad huvudled"
+    ],
+    "correctIndex": 2,
+    "explanation": "A40 används för en fara som saknar ett eget specifikt varningsmärke i A-serien (till skillnad från exempelvis skidåkare A16). Vilken fara som avses anges normalt på en tilläggstavla under märket.",
+    "lawRef": "Vägmärkesförordningen (2007:90), 2 kap.; Trafikförordningen (1998:1276), 2 kap. 2 §"
+  },
+  {
+    "id": "m07-06",
+    "category": "trafikregler",
+    "level": "grund",
+    "sceneId": "scene-driver-focus",
+    "question": "Varför sätts varningsmärket för lågt flygande flygplan (A23) upp vid vägar i närheten av flygplatser?",
+    "options": [
+      "Du måste släcka strålkastarna så att piloter under inflygning inte bländas",
+      "Plötsligt buller och låga flygplan kan skrämma förare och stjäla fokus",
+      "Flygplan kan korsa vägbanan på marken och har alltid fri väg",
+      "Lufttrycket innebär stoppförbud längs rullbanans förlängning"
+    ],
+    "correctIndex": 1,
+    "explanation": "Lågt flygande flygplan och plötsligt kraftigt motorbuller kan överraska förare eller få dem att titta upp från vägbanan. Behåll blicken på trafiken och undvik ryckiga rattrörelser eller onödiga inbromsningar.",
+    "lawRef": "Vägmärkesförordningen (2007:90), 2 kap.; Trafikförordningen (1998:1276), 2 kap. 1 §"
+  },
+  {
+    "id": "m07-07",
+    "category": "trafikregler",
+    "level": "medel",
+    "sceneId": "scene-t-junction",
+    "question": "Du kör på en landsväg som inte är huvudled och passerar varningsmärket A29 (bred pil i färdriktningen med smalare sidostreck). Vad innebär märket?",
+    "options": [
+      "Korsande trafik i just den korsningen har väjnings- eller stopplikt mot dig",
+      "Vägen övergår till huvudled med parkeringsförbud fram till nästa slutmärke",
+      "Du har väjningsplikt mot trafik som svänger ut från den anslutande sidovägen",
+      "Högerregeln gäller om den anslutande vägen ansluter från din högra sida"
+    ],
+    "correctIndex": 0,
+    "explanation": "Märket A29 varnar för en vägkorsning där trafikanter på den anslutande vägen har väjningsplikt eller stopplikt. Det gör inte hela din väg till huvudled, och du ska fortfarande hålla en anpassad hastighet inför korsningen.",
+    "lawRef": "Vägmärkesförordningen (2007:90), 2 kap.; Trafikförordningen (1998:1276), 3 kap. 15 §"
+  },
+  {
+    "id": "m07-08",
+    "category": "trafikregler",
+    "level": "medel",
+    "sceneId": "scene-reaction-stop",
+    "question": "På en 80-väg passerar du varningsmärket med tre böjda pilar i en cirkel (A30). Vad innebär märket för din fortsatta körning?",
+    "options": [
+      "Fordon inne i cirkulationen har väjningsplikt mot dig eftersom du kommer från höger",
+      "Du ska stanna helt vid cirkulationsplatsens infart även när körbanan är fri",
+      "Märket sitter direkt i refugen och ersätter väjningspliktsmärket vid infarten",
+      "En cirkulationsplats kommer längre fram så att du i god tid kan sänka farten"
+    ],
+    "correctIndex": 3,
+    "explanation": "A30 förvarnar om en cirkulationsplats längre fram, vilket ofta behövs där hastigheten är hög eller sikten skymd. Du kan då sänka hastigheten mjukt i tid och förbereda dig på väjningsplikten mot fordon inne i cirkulationen.",
+    "lawRef": "Vägmärkesförordningen (2007:90), 2 kap.; Trafikförordningen (1998:1276), 3 kap. 22 §"
+  },
+  {
+    "id": "m07-09",
+    "category": "trafikregler",
+    "level": "medel",
+    "sceneId": "sign-trailer",
+    "question": "Du kör med tillkopplad husvagn och passerar varningsmärket med en vindstrut (A24, sidvind). I vilket läge är risken för en plötslig sidoförflyttning störst?",
+    "options": [
+      "Mitt inne i tät skog där vinden pressas nedåt mot asfalten mellan träden",
+      "När du lämnar lä från skog eller passerar ett stort fordon ut på öppen yta",
+      "Endast om vägbanan samtidigt är våt, eftersom torr asfalt hindrar sidodrift",
+      "Främst för låga personbilar utan släp, eftersom tunga släp stabiliserar kursen"
+    ],
+    "correctIndex": 1,
+    "explanation": "Sidvinden påverkar kursen mest när vindtrycket ändras tvärt – till exempel när du kör ut på en bro eller ett öppet fält efter skog eller bergsskärning, eller när du passerar en buss eller lastbil. Ekipage med stor sidoyta, som husvagn, är särskilt känsliga.",
+    "lawRef": "Vägmärkesförordningen (2007:90), 2 kap.; Trafikförordningen (1998:1276), 3 kap. 14 §"
+  },
+  {
+    "id": "m07-10",
+    "category": "trafikregler",
+    "level": "medel",
+    "sceneId": "scene-dark-headlights",
+    "question": "En solig sommardag närmar du dig en tunnel som förvarnas med märket A26. Bilen går på varselljus och du bär mörka solglasögon. Hur bör du agera före infarten?",
+    "options": [
+      "Slå på helljuset vid tunnelmynningen och behåll solglasögonen på",
+      "Kör vidare på varselljus men stanna vid kanten inne i tunneln vid kö",
+      "Tänd halvljuset, ta av solglasögonen och öka avståndet till framförvarande fordon",
+      "Tänd dimbakljuset före infarten så att trafiken bakom dig ser bilen"
+    ],
+    "correctIndex": 2,
+    "explanation": "Ögat behöver tid för att ställa om från starkt dagsljus till mörkret i tunnelöppningen, så ta av solglasögonen före infarten. I tunnel krävs halvljus med tända baklyktor i stället för varselljus, och att stanna i en tunnel utan trafikskäl är förbjudet.",
+    "lawRef": "Vägmärkesförordningen (2007:90), 2 kap.; Trafikförordningen (1998:1276), 3 kap. 14 § & 53 §"
+  },
+  {
+    "id": "m07-11",
+    "category": "trafikregler",
+    "level": "medel",
+    "sceneId": "scene-default-speed",
+    "question": "På en smal landsväg passerar du varningsmärket med en ryttare till häst (A17) och hinner snart ikapp ett ridande ekipage. Hur passerar du säkrast?",
+    "options": [
+      "Sänk farten tidigt, håll väl ut i sidled och undvik gaspådrag precis bredvid hästen",
+      "Ge en kort ljudsignal i god tid så att ryttaren vet från vilket håll bilen närmar sig",
+      "Passera snabbt med högt motorvarv så att tiden du befinner dig nära hästen minimeras",
+      "Blinka med helljuset och ligg nära vägens mittlinje i oförändrad landsvägsfart"
+    ],
+    "correctIndex": 0,
+    "explanation": "Hästar är flyktdjur som kan reagera häftigt på plötsliga ljud eller fordon som passerar nära. Sänk farten tidigt, lämna rejält sidoavstånd, använd inte ljudsignal och vänta med att accelerera tills du har passerat med god marginal.",
+    "lawRef": "Vägmärkesförordningen (2007:90), 2 kap.; Trafikförordningen (1998:1276), 2 kap. 1 § & 3 kap. 15 §"
+  },
+  {
+    "id": "m07-12",
+    "category": "trafikregler",
+    "level": "medel",
+    "sceneId": "scene-bicycle-passage",
+    "question": "På en rak gata ser du varningsmärket med en cykelsymbol (A15) före en obevakad cykelpassage utan väjningspliktsmärke. Vad gäller?",
+    "options": [
+      "Du behöver inte sänka farten då cyklister har full väjningsplikt",
+      "Märket gäller bara cyklar medan mopeder räknas som bilar på gatan",
+      "Samma ovillkorliga väjningsplikt gäller som vid en skyltad cykelöverfart med hajtänder",
+      "Anpassa farten och ge cyklande och mopedförare ute på passagen chans att passera"
+    ],
+    "correctIndex": 3,
+    "explanation": "A15 varnar för både cyklande och mopedförare som korsar eller färdas ut på vägen. Vid en obevakad cykelpassage på rak väg ska du anpassa hastigheten så att det inte uppstår fara och lämna trafikanter som är ute på passagen tillfälle att passera.",
+    "lawRef": "Vägmärkesförordningen (2007:90), 2 kap.; Trafikförordningen (1998:1276), 3 kap. 61 §"
+  },
+  {
+    "id": "m07-13",
+    "category": "trafikregler",
+    "level": "medel",
+    "sceneId": "scene-3sec-distance",
+    "question": "På en kuperad 80-väg passerar du märket A31 (varning för långsamtgående fordon). Vilken risk bör du främst anpassa körningen efter?",
+    "options": [
+      "Omkörningsförbud gäller bakom fordon med LGF-skylt även vid fri sikt",
+      "Stor fartskillnad och breda fordon som kan dyka upp kort framför dig vid skymd sikt",
+      "Långsamtgående fordon behöver bara hålla till höger under mörker",
+      "Hastighetsgränsen sänks tillfälligt till 40 km/tim för alla fordon"
+    ],
+    "correctIndex": 1,
+    "explanation": "Traktorer, motorredskap och A-traktorer kör ofta i 30–40 km/tim och kan bära breda redskap eller svänga vid åkerutfarter. Eftersom fartskillnaden på en 80-väg är stor krymper avståndet snabbt, och du ska kunna stanna på den vägsträcka du överblickar.",
+    "lawRef": "Vägmärkesförordningen (2007:90), 2 kap.; Trafikförordningen (1998:1276), 3 kap. 7 § & 14 §"
+  },
+  {
+    "id": "m07-14",
+    "category": "trafikregler",
+    "level": "prov",
+    "sceneId": "sign-roadworks",
+    "question": "På en 70-väg har hastigheten sänkts med märket 50 km/tim före ett vägarbete. Efter arbetsplatsen passerar du enbart märket A21 (slut på sträcka med vägarbete). Vilken högsta tillåtna hastighet gäller direkt efter A21?",
+    "options": [
+      "70 km/tim, eftersom vägens bashastighet automatiskt återgår när vägarbetet tar slut",
+      "80 km/tim, så snart vägbanan är helt fri från koner, arbetsfordon och personal",
+      "30 km/tim i ytterligare 150 meter efter märket på grund av risk för löst grus",
+      "50 km/tim, tills ett nytt hastighetsmärke eller slutmärke anger något annat"
+    ],
+    "correctIndex": 3,
+    "explanation": "Märket A21 informerar bara om att själva vägarbetssträckan har upphört. Ett varningsmärke upphäver inte en skyltad hastighetsbegränsning, så 50 km/tim gäller vidare tills ett nytt vägmärke ändrar den tillåtna hastigheten.",
+    "lawRef": "Vägmärkesförordningen (2007:90), 2 kap.; Trafikförordningen (1998:1276), 2 kap. 2 §"
+  },
+  {
+    "id": "m07-15",
+    "category": "trafikregler",
+    "level": "prov",
+    "sceneId": "scene-police-priority",
+    "question": "Efter märket A18 (varning för flerfärgssignal) når du en korsning där trafiksignalerna är helt släckta. På din signalstolpe sitter märket väjningsplikt och en bil närmar sig från vänster på den korsande vägen. Vad gäller?",
+    "options": [
+      "Du ska väja för bilen från vänster eftersom vägmärket gäller när signalen är släckt",
+      "Bilen från vänster ska väja då högerregeln alltid gäller vid släckt signal",
+      "Du måste stanna helt vid stopplinjen som vid stopplikt innan du får rulla in i korsningen",
+      "Vägmärken på signalstolpar upphör att gälla när signalen är släckt"
+    ],
+    "correctIndex": 0,
+    "explanation": "A18 förvarnar om en signalreglerad plats där extra beredskap behövs. När en trafiksignal är ur funktion och helt släckt träder uppsatta vägmärken in före generella trafikregler – högerregeln gäller först om väjningsmärken också saknas.",
+    "lawRef": "Vägmärkesförordningen (2007:90), 2 kap.; Trafikförordningen (1998:1276), 2 kap. 3 §"
+  },
+  {
+    "id": "m07-16",
+    "category": "trafikregler",
+    "level": "prov",
+    "sceneId": "scene-reaction-stop",
+    "question": "Du har passerat märket A6 (varning för öppningsbar bro) och anpassat farten. Strax före bron börjar ljussignalen visa rött sken, men bommarna är fortfarande helt uppfällda och en bil ligger nära bakom dig. Hur ska du agera?",
+    "options": [
+      "Kör snabbt över innan bommarna börjar fällas så att bilen bakom inte riskerar att köra på dig",
+      "Rulla förbi signalen fram till klaffskarven och stanna där om bommen går ned",
+      "Bromsa mjukt och stanna före stopplinjen eller signalen trots att bommarna ännu är öppna",
+      "Fortsätt i jämn låg fart om du inte ser något fartyg i farleden, eftersom rött bara förvarnar"
+    ],
+    "correctIndex": 2,
+    "explanation": "Rött sken vid en öppningsbar bro innebär att du ska stanna före stopplinjen – eller före signalen om stopplinje saknas – även innan bommarna har börjat röra sig. Eftersom du sänkt farten efter A6 kan du bromsa mjukt och tydligt för bilen bakom.",
+    "lawRef": "Vägmärkesförordningen (2007:90), 2 kap.; Trafikförordningen (1998:1276), 2 kap. 2 § & 3 kap. 14 §"
+  },
+  {
+    "id": "m07-17",
+    "category": "trafikregler",
+    "level": "prov",
+    "sceneId": "scene-accident-warn",
+    "question": "På en motorväg tänds ett digitalt varningsmärke för olycka (A38) tillsammans med varning för kö (A34) före en kurva. Runt dig håller trafiken ännu 110 km/tim, men bakom kurvan står båda körfälten stilla och sirener hörs bakifrån. Vad är rätt strategi?",
+    "options": [
+      "Håll 110 km/tim fram till kön och sväng sedan ut på vägrenen förbi olyckan",
+      "Sänk farten före kurvan, bromsa tidigt som varning bakåt och håll ut mot kanten för utryckningen",
+      "Stanna genast före kurvan i ditt körfält med varningsblinkers på tills utryckningsfordonet har passerat",
+      "Byt till vägrenen före kurvan och kör i låg fart förbi kön till nästa avfart"
+    ],
+    "correctIndex": 1,
+    "explanation": "När A38 och A34 visas kan stillastående fordon dyka upp direkt efter en kurva. Sänk hastigheten redan före den skymda kurvan så att du kan bromsa in i tid och varna bakomvarande, och håll ut mot körfältets ytterkant så att utryckningsfordon får fri väg.",
+    "lawRef": "Vägmärkesförordningen (2007:90), 2 kap.; Trafikförordningen (1998:1276), 2 kap. 5 § & 3 kap. 15 §"
+  },
+  {
+    "id": "m07-18",
+    "category": "trafikregler",
+    "level": "prov",
+    "sceneId": "scene-right-rule",
+    "question": "I en stad passerar du märket A37 (varning för korsning med spårväg) före en korsning utan vare sig trafiksignaler eller väjningsmärken. Du ska köra rakt fram när en spårvagn kommer rakt fram från vänster och en personbil kommer rakt fram från höger på samma korsande gata. Vem ska du släppa fram?",
+    "options": [
+      "Endast personbilen från höger, eftersom spårvagnen från vänster omfattas av högerregeln",
+      "Endast spårvagnen, eftersom märket A37 ger din gata företräde mot vanliga personbilar",
+      "Både spårvagnen från vänster och personbilen från höger innan du korsar gatan",
+      "Ingen av dem om du hinner fram till spårområdet först och håller jämn stadshastighet"
+    ],
+    "correctIndex": 2,
+    "explanation": "Spårvagnar omfattas inte av högerregeln – i en obevakad korsning ska du lämna fri väg åt spårvagnen även när den närmar sig från vänster. Mot personbilen som kommer från höger gäller samtidigt högerregeln som vanligt.",
+    "lawRef": "Vägmärkesförordningen (2007:90), 2 kap.; Trafikförordningen (1998:1276), 2 kap. 5 § & 3 kap. 18 §"
+  }
+]
